@@ -1,0 +1,2885 @@
+// Nav Scroll effect 
+window.addEventListener("scroll", () => {
+  const navbar = document.querySelector(".navbar");
+  const searchBox = document.querySelector(".search-box");
+  const row2 = document.querySelector(".navbar .container-fluid:nth-child(2)");
+  const center = document.querySelector(".center");
+  const pills = document.querySelector(".mobile-category-pills");
+  const isMobile = window.innerWidth <= 767;
+
+  if (isMobile) {
+    navbar.classList.remove("scrolled");
+    if (searchBox) searchBox.classList.remove("compact");
+    if (pills) {
+      pills.style.opacity = "1";
+      pills.style.pointerEvents = "auto";
+    }
+    return;
+  }
+
+  if (window.scrollY > 80) {
+    navbar.classList.add("scrolled");
+    if (searchBox) searchBox.classList.add("compact");
+    if (center) center.after(searchBox);
+    if (pills) {
+      pills.style.opacity = "0";
+      pills.style.pointerEvents = "none";
+    }
+  } else {
+    navbar.classList.remove("scrolled");
+    if (searchBox) searchBox.classList.remove("compact");
+    if (row2 && searchBox) row2.appendChild(searchBox);
+    if (pills) {
+      pills.style.opacity = "1";
+      pills.style.pointerEvents = "auto";
+    }
+  }
+});
+
+// left right movemnet
+
+$(".property-section").each(function () {
+  const $section = $(this);
+  const $row = $section.find(".property-row");
+  const $arrows = $section.find(".section-arrows button");
+
+  if (!$row.length || $arrows.length < 2) return;
+
+  const $leftBtn = $arrows.eq(0);
+  const $rightBtn = $arrows.eq(1);
+  const scrollAmount = 600;
+  const row = $row[0];
+
+  function updateArrowState() {
+    if (!row.clientWidth) return;
+
+    const maxScroll = Math.max(0, row.scrollWidth - row.clientWidth);
+    const atStart = row.scrollLeft <= 0;
+    const atEnd = maxScroll === 0 ? true : row.scrollLeft >= maxScroll - 1;
+
+    $leftBtn.toggleClass("is-active", !atStart);
+    $rightBtn.toggleClass("is-active", !atEnd);
+
+    const totalPages = Math.max(1, Math.ceil(row.scrollWidth / row.clientWidth));
+    const currentPage = Math.min(totalPages, Math.round(row.scrollLeft / row.clientWidth) + 1);
+    $section.find(".po-sleep-counter").text(currentPage + " / " + totalPages);
+  }
+
+  $leftBtn.on("click", function () {
+    $row.animate({ scrollLeft: row.scrollLeft - scrollAmount }, 400, updateArrowState);
+  });
+
+  $rightBtn.on("click", function () {
+    $row.animate({ scrollLeft: row.scrollLeft + scrollAmount }, 400, updateArrowState);
+  });
+
+  $row.on("scroll", updateArrowState);
+
+  // re-check once everything (including images) has actually loaded/sized
+  $(window).on("load", updateArrowState);
+  updateArrowState();
+});
+
+//movemenrt of line
+function moveUnderlineTo(item) {
+  const underline = document.getElementById("navUnderline");
+  if (!underline || !item) return;
+  underline.style.width = item.offsetWidth + "px";
+  underline.style.transform = `translateX(${item.offsetLeft}px)`;
+}
+
+window.addEventListener("DOMContentLoaded", function () {
+  moveUnderlineTo(document.querySelector(".top-nav-item.active"));
+});
+
+window.addEventListener("resize", function () {
+  moveUnderlineTo(document.querySelector(".top-nav-item.active"));
+});
+
+
+//footer
+const footerData = {
+  popular: [
+    ["Dallas", "Apartment rentals"],
+    ["North Myrtle Beach", "Flat rentals"],
+    ["Portland", "House rentals"],
+    ["Nice", "House rentals"],
+    ["Barcelona", "Apartment rentals"],
+    ["Cleveland", "Flat rentals"],
+
+    ["Galveston", "Cottage rentals"],
+    ["Kauai", "Villa rentals"],
+    ["Portland", "Monthly Rentals"],
+    ["Minneapolis", "Holiday rentals"],
+    ["Raleigh", "House rentals"],
+    ["Amsterdam", "House rentals"],
+
+    ["Philadelphia", "House rentals"],
+    ["Orange Beach", "Villa rentals"],
+    ["Gulf Shores", "Flat rentals"],
+    ["Niagara Falls", "Cabin rentals"],
+    ["Tokyo", "Apartment rentals"]
+  ],
+
+  arts: [
+    ["Paris", "Apartment rentals"],
+    ["Île de Ré", "Holiday rentals"],
+    ["Lake Wawasee", "House rentals"],
+    ["Lake Como", "Flat rentals"],
+    ["Príncipe Real", "Apartment rentals"],
+    ["Coronado Islands", "Cottage rentals"],
+
+    ["Covent Garden", "Holiday rentals"],
+    ["Assateague Island", "Cottage rentals"],
+    ["Lido Key", "Villa rentals"],
+    ["Sand Key Beach", "Flat rentals"],
+    ["Gozo", "House rentals"],
+    ["North Cascades National Park", "Cabin rentals"],
+
+    ["Amalfi Coast", "House rentals"],
+    ["Lake Gregory", "Cabin rentals"],
+    ["The White House", "House rentals"],
+    ["Olympic National Park", "Cottage rentals"],
+    ["SoFi Stadium", "Holiday rentals"]
+  ],
+
+  beach: [
+    ["Long Branch Beach", "Beachfront rentals"],
+    ["Carmel Beach", "Holiday rentals"],
+    ["Mondello Beach", "Pet-friendly rentals"],
+    ["North Beach", "Holiday rentals"],
+    ["Bridgetown", "Holiday rentals"],
+    ["Sanur", "House rentals"],
+
+    ["Belmar Beach", "Pet-friendly rentals"],
+    ["Seacrest Beach", "House rentals"],
+    ["Goose Rocks Beach", "House rentals"],
+    ["Bradley Beach", "Pet-friendly rentals"],
+    ["Cabo San Lucas", "Flat rentals"],
+    ["Misquamicut State Beach", "Beachfront rentals"],
+
+    ["Punta Rucia", "Holiday rentals"],
+    ["Pipa Beach", "Flat rentals"],
+    ["Bean Point Beach", "Holiday rentals"],
+    ["Grace Bay Beach", "Apartment rentals"],
+    ["Buyé Beach", "Villa rentals"]
+  ],
+
+  mountains: [
+    ["San Bernardino", "Apartment rentals"],
+    ["Pigeon Forge", "Apartment rentals"],
+    ["Waynesville", "Cabin rentals"],
+    ["Palo Alto", "Holiday rentals"],
+    ["Whitefish", "House rentals"],
+    ["Tucson", "Monthly Rentals"],
+
+    ["Idaho Springs", "Pet-friendly rentals"],
+    ["Bristol", "Apartment rentals"],
+    ["Fredericksburg", "Villa rentals"],
+    ["Mesa", "House rentals"],
+    ["Reno", "Cabin rentals"],
+    ["Fullerton", "House rentals"],
+
+    ["Ozark", "Pet-friendly rentals"],
+    ["San Mateo", "Monthly Rentals"],
+    ["Bentonville", "Apartment rentals"],
+    ["Cody", "Flat rentals"],
+    ["Durango", "Cabin rentals"]
+  ],
+
+  outdoors: [
+    ["Niagara Falls", "Cottage rentals"],
+    ["Grindelwald", "House rentals"],
+    ["Dana Point", "Holiday rentals"],
+    ["Stowe", "Apartment rentals"],
+    ["Mammoth Lakes", "Flat rentals"],
+    ["Tarpon Springs", "Holiday rentals"],
+
+    ["Key Largo", "Flat rentals"],
+    ["Albufeira", "Apartment rentals"],
+    ["Banff", "Cabin rentals"],
+    ["Comal River", "Apartment rentals"],
+    ["Island Park", "Flat rentals"],
+    ["Hurricane", "Apartment rentals"],
+
+    ["Bradenton Beach", "Cottage rentals"],
+    ["Kihei", "Flat rentals"],
+    ["Uvita", "House rentals"],
+    ["Morro Bay", "Apartment rentals"],
+    ["Phoenix", "Holiday rentals"]
+  ],
+
+  things: [
+    ["Durham", "Things to do"],
+    ["Apennine Mountains", "Sports activities"],
+    ["Norfolk", "Entertainment"],
+    ["Mexico City", "Wellness"],
+    ["Seine", "Tours"],
+    ["Rome", "Sightseeing"],
+
+    ["San Juan", "Entertainment"],
+    ["Taranto", "Entertainment"],
+    ["Honshu", "Nature and outdoors"],
+    ["Plainview", "Art and culture"],
+    ["Elgin", "Things to do"],
+    ["Florence", "Things to do"],
+
+    ["7th Arrondissement", "Things to do"],
+    ["Great Britain", "Entertainment"],
+    ["Nomós Kykládon", "Entertainment"],
+    ["Francavilla al Mare", "Art and culture"],
+    ["Tokyo", "Entertainment"]
+  ]
+};
+
+
+function renderFooter(tab) {
+  const container = document.getElementById("footerContent");
+  let html = "";
+  footerData[tab].forEach(item => {
+    html += `<div class="footer-item">
+                <h5>${item[0]}</h5>
+                <p>${item[1]}</p>
+            </div>`;
+  });
+  html += `<div class="footer-item">
+            <h5>Show more <i class="bi bi-chevron-down"></i></h5>
+        </div>`;
+  container.innerHTML = html;
+}
+
+renderFooter("popular");
+document.querySelectorAll(".footer-tab").forEach(tab => {
+  tab.addEventListener("click", function () {
+    document.querySelector(".footer-tab.active").classList.remove("active");
+    this.classList.add("active");
+    renderFooter(this.dataset.tab);
+  });
+});
+
+// Map tab names to icon paths
+const tabIcons = {
+  home: "images/icons/home.avif",
+  ballons: "images/icons/ballons.avif",
+  bell: "images/icons/bell.avif"
+};
+
+const tabLabels = {
+  0: "Add guests",
+  1: "Add guests",
+  2: "Add service"
+};
+
+document.querySelectorAll(".top-nav-item").forEach((item, index) => {
+  item.addEventListener("click", function () {
+    document.querySelector(".top-nav-item.active").classList.remove("active");
+    this.classList.add("active");
+    moveUnderlineTo(this);
+
+    // Show/hide sections based on which tab
+    // index 0 = "All", 1 = "Homes", 2 = "Experiences", 3 = "Services"
+    document.getElementById("homes-content").style.display = (index === 0 || index === 1) ? "block" : "none";
+    document.getElementById("experiences-content").style.display = index === 2 ? "block" : "none";
+    document.getElementById("services-content").style.display = index === 3 ? "block" : "none";
+
+    // Update compact search icon
+    const iconImg = this.querySelector("img");
+    document.getElementById("searchTabImg").src = iconImg.src;
+
+    // Update search box data-tab for "Add guests / Add service" label swap
+    document.querySelector(".search-box").dataset.tab = index;
+  });
+});
+
+const becomeHostLink = document.getElementById("becomeHostLink");
+const loginOverlay = document.getElementById("loginOverlay");
+
+becomeHostLink.addEventListener("click", function (e) {
+  e.preventDefault();
+  loginOverlay.style.display = "block";
+  document.body.style.overflow = "hidden";
+});
+
+
+const loginPhoneInput = document.getElementById("loginPhoneInput");
+const loginDisclaimer = document.getElementById("loginDisclaimer");
+loginPhoneInput.addEventListener("focus", function () {
+  loginDisclaimer.classList.add("show");
+});
+
+// Language & Region / Currency Modal
+const globeBtn = document.getElementById("globeBtn");
+const mainGlobe = document.querySelector(".navbar .globe");
+const langOverlay = document.getElementById("langOverlay");
+const closeLangModal = document.getElementById("closeLangModal");
+
+globeBtn.addEventListener("click", function (e) {
+  e.preventDefault();
+  langOverlay.style.display = "flex";
+});
+
+mainGlobe.addEventListener("click", function (e) {
+  e.preventDefault();
+  langOverlay.style.display = "flex";
+});
+
+closeLangModal.addEventListener("click", function () {
+  langOverlay.style.display = "none";
+});
+
+langOverlay.addEventListener("click", function (e) {
+  if (e.target === langOverlay) {
+    langOverlay.style.display = "none";
+  }
+});
+
+// Tab switching
+document.querySelectorAll(".lang-tab").forEach(tab => {
+  tab.addEventListener("click", function () {
+    document.querySelector(".lang-tab.active").classList.remove("active");
+    this.classList.add("active");
+
+    const isLanguage = this.dataset.tab === "language";
+    document.getElementById("languageTabContent").style.display = isLanguage ? "block" : "none";
+    document.getElementById("currencyTabContent").style.display = isLanguage ? "none" : "block";
+  });
+});
+
+// Selecting a language/region or currency
+document.querySelectorAll(".lang-full-grid .lang-item").forEach(item => {
+  item.addEventListener("click", function () {
+    const grid = this.closest(".lang-full-grid");
+    const current = grid.querySelector(".lang-item.selected");
+    if (current) current.classList.remove("selected");
+    this.classList.add("selected");
+  });
+});
+
+
+//Menu DropDown
+const menuBtn = document.getElementById("menuBtn");
+const menuDropdownLoggedOut = document.getElementById("menuDropdownLoggedOut");
+const menuDropdownLoggedIn = document.getElementById("menuDropdownLoggedIn");
+
+function getActiveMenuDropdown() {
+  return isLoggedIn ? menuDropdownLoggedIn : menuDropdownLoggedOut;
+}
+
+menuBtn.addEventListener("click", function (e) {
+  e.preventDefault();
+  e.stopPropagation();
+  getActiveMenuDropdown().classList.toggle("open");
+});
+
+document.addEventListener("click", function (e) {
+  if (!menuBtn.contains(e.target) &&
+    !menuDropdownLoggedOut.contains(e.target) &&
+    !menuDropdownLoggedIn.contains(e.target)) {
+    menuDropdownLoggedOut.classList.remove("open");
+    menuDropdownLoggedIn.classList.remove("open");
+  }
+});
+
+document.getElementById("becomeHostMenuItem").addEventListener("click", function () {
+  menuDropdownLoggedOut.classList.remove("open");
+  document.getElementById("loginOverlay").style.display = "block";
+  document.body.style.overflow = "hidden";
+});
+
+
+// where items
+const whereItem = document.querySelector(".search-item");
+const whereDropdown = document.getElementById("whereDropdown");
+
+whereItem.addEventListener("click", function (e) {
+  e.stopPropagation();
+  const isOpen = whereDropdown.classList.contains("open");
+  closeAllDropdowns(whereDropdown);
+  if (!isOpen) {
+    whereDropdown.classList.add("open");
+    this.classList.add("active");
+  }
+});
+
+document.addEventListener("click", function (e) {
+  if (!whereDropdown.contains(e.target) && !whereItem.contains(e.target)) {
+    whereDropdown.classList.remove("open");
+    whereItem.classList.remove("active");
+  }
+});
+
+window.addEventListener("scroll", function () {
+  if (whereDropdown.classList.contains("open")) {
+    whereDropdown.classList.remove("open");
+    whereItem.classList.remove("active");
+  }
+});
+
+// When dropdown
+const whenItem = document.querySelectorAll(".search-item")[1];
+const whenDropdown = document.getElementById("whenDropdown");
+const whenDays = document.getElementById("whenDays");
+const whenMonthLabel = document.getElementById("whenMonthLabel");
+const whenPrevMonth = document.getElementById("whenPrevMonth");
+const whenNextMonth = document.getElementById("whenNextMonth");
+const whenSpan = whenItem.querySelector("span");
+
+let viewYear = 2026;
+let viewMonth = 5;
+const todayDate = new Date(2026, 5, 20);
+let selectedDate = null;
+
+const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function formatShort(date) {
+  return date.getDate() + " " + monthNames[date.getMonth()].slice(0, 3);
+}
+
+function clearPresetSelection() {
+  document.querySelectorAll(".when-preset").forEach(p => p.classList.remove("selected"));
+}
+
+function renderCalendar() {
+  whenMonthLabel.textContent = monthNames[viewMonth] + " " + viewYear;
+
+  const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+  whenDays.innerHTML = "";
+
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement("div");
+    empty.className = "when-day empty";
+    whenDays.appendChild(empty);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cell = document.createElement("div");
+    cell.className = "when-day";
+    cell.textContent = d;
+
+    const cellDate = new Date(viewYear, viewMonth, d);
+
+    if (cellDate < todayDate) {
+      cell.classList.add("disabled");
+    } else {
+      cell.addEventListener("click", function (e) {
+        e.stopPropagation();
+        selectDate(cellDate);
+      });
+    }
+
+    if (selectedDate && cellDate.getTime() === selectedDate.getTime()) {
+      cell.classList.add("selected");
+    }
+
+    whenDays.appendChild(cell);
+  }
+
+  whenPrevMonth.disabled = (viewYear === todayDate.getFullYear() && viewMonth === todayDate.getMonth());
+}
+
+function selectDate(date) {
+  selectedDate = date;
+  whenSpan.textContent = formatShort(date);
+  clearPresetSelection();
+  renderCalendar();
+}
+
+whenPrevMonth.addEventListener("click", function (e) {
+  e.stopPropagation();
+  if (this.disabled) return;
+  viewMonth--;
+  if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+  renderCalendar();
+});
+
+whenNextMonth.addEventListener("click", function (e) {
+  e.stopPropagation();
+  viewMonth++;
+  if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+  renderCalendar();
+});
+
+document.querySelectorAll(".when-preset").forEach(preset => {
+  preset.addEventListener("click", function (e) {
+    e.stopPropagation();
+    clearPresetSelection();
+    this.classList.add("selected");
+
+    const type = this.dataset.preset;
+
+    if (type === "today") {
+      selectedDate = new Date(todayDate);
+      whenSpan.textContent = "Today";
+    } else if (type === "tomorrow") {
+      const t = new Date(todayDate);
+      t.setDate(t.getDate() + 1);
+      selectedDate = t;
+      whenSpan.textContent = "Tomorrow";
+    } else if (type === "weekend") {
+      selectedDate = new Date(todayDate);
+      whenSpan.textContent = "This weekend";
+    }
+
+    viewYear = selectedDate.getFullYear();
+    viewMonth = selectedDate.getMonth();
+    renderCalendar();
+  });
+});
+
+whenItem.addEventListener("click", function (e) {
+  e.stopPropagation();
+  const isOpen = whenDropdown.classList.contains("open");
+  closeAllDropdowns(whenDropdown);
+  if (!isOpen) {
+    whenDropdown.classList.add("open");
+    this.classList.add("active");
+    renderCalendar();
+  }
+});
+
+document.addEventListener("click", function (e) {
+  if (!whenDropdown.contains(e.target) && !whenItem.contains(e.target)) {
+    whenDropdown.classList.remove("open");
+    whenItem.classList.remove("active");
+  }
+});
+
+window.addEventListener("scroll", function () {
+  if (whenDropdown.classList.contains("open")) {
+    whenDropdown.classList.remove("open");
+    whenItem.classList.remove("active");
+  }
+});
+
+// who section
+const whoItem = document.querySelectorAll(".search-item")[2];
+const whoDropdown = document.getElementById("whoDropdown");
+const whoSpan = whoItem.querySelector("span");
+
+const guestCounts = { adults: 0, children: 0, infants: 0, pets: 0 };
+const guestMax = { adults: 16, children: 10, infants: 5, pets: 5 };
+const guestLabel = { adults: "Adults", children: "Children", infants: "Infants", pets: "Pets" };
+
+function updateWhoDisplay() {
+  document.getElementById("countAdults").textContent = guestCounts.adults;
+  document.getElementById("countChildren").textContent = guestCounts.children;
+  document.getElementById("countInfants").textContent = guestCounts.infants;
+  document.getElementById("countPets").textContent = guestCounts.pets;
+
+  document.querySelectorAll(".who-minus").forEach(btn => {
+    const key = btn.dataset.target;
+    btn.disabled = guestCounts[key] <= 0;
+  });
+
+  document.querySelectorAll(".who-plus").forEach(btn => {
+    const key = btn.dataset.target;
+    btn.disabled = guestCounts[key] >= guestMax[key];
+  });
+
+  const totalGuests = guestCounts.adults + guestCounts.children;
+
+  if (totalGuests === 0) {
+    whoSpan.textContent = "Add guests";
+  } else {
+    let parts = [];
+    parts.push(totalGuests + (totalGuests === 1 ? " guest" : " guests"));
+    if (guestCounts.infants > 0) parts.push(guestCounts.infants + (guestCounts.infants === 1 ? " infant" : " infants"));
+    if (guestCounts.pets > 0) parts.push(guestCounts.pets + (guestCounts.pets === 1 ? " pet" : " pets"));
+    whoSpan.textContent = parts.join(", ");
+  }
+}
+
+document.querySelectorAll(".who-minus").forEach(btn => {
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const key = this.dataset.target;
+    if (guestCounts[key] > 0) {
+      guestCounts[key]--;
+      updateWhoDisplay();
+    }
+  });
+});
+
+document.querySelectorAll(".who-plus").forEach(btn => {
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const key = this.dataset.target;
+    if (guestCounts[key] < guestMax[key]) {
+      guestCounts[key]++;
+      updateWhoDisplay();
+    }
+  });
+});
+
+whoItem.addEventListener("click", function (e) {
+  e.stopPropagation();
+  const isOpen = whoDropdown.classList.contains("open");
+  closeAllDropdowns(whoDropdown);
+  if (!isOpen) {
+    whoDropdown.classList.add("open");
+    this.classList.add("active");
+  }
+});
+
+document.addEventListener("click", function (e) {
+  if (!whoDropdown.contains(e.target) && !whoItem.contains(e.target)) {
+    whoDropdown.classList.remove("open");
+    whoItem.classList.remove("active");
+  }
+});
+
+window.addEventListener("scroll", function () {
+  if (whoDropdown.classList.contains("open")) {
+    whoDropdown.classList.remove("open");
+    whoItem.classList.remove("active");
+  }
+});
+
+updateWhoDisplay();
+
+function closeAllDropdowns(except) {
+  if (except !== whereDropdown) { whereDropdown.classList.remove("open"); whereItem.classList.remove("active"); }
+  if (except !== whenDropdown) { whenDropdown.classList.remove("open"); whenItem.classList.remove("active"); }
+  if (except !== whoDropdown) { whoDropdown.classList.remove("open"); whoItem.classList.remove("active"); }
+}
+
+// === MOBILE SEARCH PILL: tap to expand the real search box ===
+const searchBoxMobile = document.getElementById("searchBoxMobile");
+const realSearchBox = document.querySelector(".search-box");
+
+searchBoxMobile.addEventListener("click", function (e) {
+  e.stopPropagation();
+  if (window.innerWidth <= 644) {
+    realSearchBox.style.display = "flex";
+    realSearchBox.classList.add("mobile-expanded");
+    whereDropdown.classList.add("open");
+    whereItem.classList.add("active");
+  }
+});
+
+// Tapping outside the expanded mobile search box collapses it back to the pill
+document.addEventListener("click", function (e) {
+  if (
+    window.innerWidth <= 644 &&
+    realSearchBox.classList.contains("mobile-expanded") &&
+    !realSearchBox.contains(e.target) &&
+    !searchBoxMobile.contains(e.target)
+  ) {
+    realSearchBox.classList.remove("mobile-expanded");
+    realSearchBox.style.display = "";
+    whereDropdown.classList.remove("open");
+    whenDropdown.classList.remove("open");
+    whoDropdown.classList.remove("open");
+    whereItem.classList.remove("active");
+    whenItem.classList.remove("active");
+    whoItem.classList.remove("active");
+  }
+});
+
+// === MOBILE BOTTOM TAB BAR: Log in tab opens login overlay ===
+document.getElementById("mobileLoginTab").addEventListener("click", function () {
+  document.getElementById("loginOverlay").style.display = "block";
+  document.body.style.overflow = "hidden";
+});
+
+document.querySelectorAll(".mobile-tab").forEach(tab => {
+  tab.addEventListener("click", function () {
+    const current = document.querySelector(".mobile-tab.active");
+    if (current) current.classList.remove("active");
+    this.classList.add("active");
+  });
+});
+
+
+// Tablet category pills
+document.querySelectorAll(".mobile-category-pills .pill").forEach((pill, index) => {
+  pill.addEventListener("click", function () {
+    document.querySelectorAll(".mobile-category-pills .pill")
+      .forEach(p => p.classList.remove("active"));
+    this.classList.add("active");
+
+    document.getElementById("homes-content").style.display =
+      (index === 0 || index === 1) ? "block" : "none";
+    document.getElementById("experiences-content").style.display =
+      index === 2 ? "block" : "none";
+    document.getElementById("services-content").style.display =
+      index === 3 ? "block" : "none";
+  });
+});
+
+// Help Centre
+$(document).on("click", "#helpCentreItem", function () {
+  $("#menuDropdown").removeClass("open");
+  $("#helpCenter").show();
+  $("body").css("overflow", "hidden");
+});
+
+// Help Centre login button
+$("#helpLoginBtn").on("click", function () {
+  $("#helpCenter").hide();
+  $("#loginOverlay").show();
+});
+
+// Help Centre tabs
+$(".help-tab").on("click", function () {
+  $(".help-tab.active").removeClass("active");
+  $(this).addClass("active");
+});
+
+// Close help centre - logo click
+$(".help-nav-left").on("click", function () {
+  $("#helpCenter").hide();
+  $("body").css("overflow", "");
+});
+
+// Help search dropdown
+$(document).on("click", "#helpSearchInput", function (e) {
+  e.stopPropagation();
+  $("#helpSearchBox").addClass("expanded");
+  $("#helpSearchDropdown").addClass("open");
+});
+
+$(document).on("click", function (e) {
+  if (!$(e.target).closest(".help-search-wrapper").length) {
+    $("#helpSearchBox").removeClass("expanded");
+    $("#helpSearchDropdown").removeClass("open");
+  }
+});
+
+$(document).on("click", "#helpSearchBtn", function () {
+  $("#helpSearchBox").removeClass("expanded");
+  $("#helpSearchDropdown").removeClass("open");
+});
+
+
+// Property card click === open overlay
+function openPropertyOverlay(card) {
+  const title = card.dataset.title || card.querySelector('.title')?.textContent?.trim() || 'Property';
+  const rating = card.dataset.rating || '4.9';
+  const img = card.querySelector('img')?.src || '';
+  const loc = card.dataset.location || (title.includes(' in ') ? title.split(' in ')[1] : 'India');
+  const mapIframe = document.getElementById('poMapIframe');
+  if (mapIframe) {
+    mapIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(loc)}&z=12&output=embed`;
+  }
+  const host = card.dataset.host || 'Arbaaz';
+
+  const mhHostName = document.getElementById('mh-host-name');
+  if (mhHostName) mhHostName.textContent = host;
+
+  const mhSuperTitle = document.getElementById('mh-superhost-title');
+  if (mhSuperTitle) mhSuperTitle.textContent = host + ' is a Superhost';
+
+  const mhHostImg = document.getElementById('mh-host-img');
+  if (mhHostImg) mhHostImg.src = img;
+
+  document.getElementById('od-title').textContent = title;
+  document.getElementById('od-subtitle').textContent = 'Entire place in ' + loc;
+  document.getElementById('od-meta').textContent = '6 guests · 3 bedrooms · 3 beds · 4 bathrooms';
+  document.getElementById('od-rating2').textContent = rating;
+  document.getElementById('od-location').textContent = loc + ', India';
+  document.getElementById('od-cal-loc').textContent = loc;
+  document.getElementById('od-host').textContent = host;
+
+  const fullLocation = card.dataset.location || (loc + ', Maharashtra, India');
+  renderBreadcrumb(fullLocation);
+
+  ['od-main-img', 'od-img2', 'od-img3', 'od-img4', 'od-img5'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.src = img;
+  });
+
+  // --- old price / discount price line ---
+  const oldPriceEl = document.getElementById('od-old-price');
+  const priceRaw = card.dataset.price || '0';
+  const priceNum = parseInt(priceRaw.replace(/,/g, ''), 10) || 0;
+  const PRICE_THRESHOLD = 20000;
+
+  if (oldPriceEl) {
+    if (priceNum > PRICE_THRESHOLD) {
+      const fakeOldPrice = Math.round(priceNum * 1.3 / 100) * 100;
+      oldPriceEl.textContent = '₹' + fakeOldPrice.toLocaleString('en-IN');
+      oldPriceEl.classList.remove('po-hidden');
+    } else {
+      oldPriceEl.textContent = '';
+      oldPriceEl.classList.add('po-hidden');
+    }
+  }
+
+  // --- guest favourite box ---
+  const guestFavBox = document.getElementById('poGuestFavBox');
+  const GUEST_FAV_THRESHOLD = 4.9;
+
+  if (guestFavBox) {
+    const ratingNum = parseFloat(rating) || 0;
+    if (ratingNum >= GUEST_FAV_THRESHOLD) {
+      guestFavBox.style.display = 'flex';
+      document.getElementById('poGuestFavRating').textContent = rating;
+      const reviewCount = card.dataset.reviews || '4';
+      document.getElementById('poGuestFavReviewCount').textContent = reviewCount;
+    } else {
+      guestFavBox.style.display = 'none';
+    }
+  }
+
+  // --- listing badge ---
+  const badgeEl = document.getElementById('poListingBadge');
+  const badgeIconEl = document.getElementById('poListingBadgeIcon');
+  const badgeTextEl = document.getElementById('poListingBadgeText');
+
+  if (badgeEl && badgeIconEl && badgeTextEl) {
+    badgeEl.style.display = 'flex';
+    if (priceNum > PRICE_THRESHOLD) {
+      badgeEl.classList.remove('rare');
+      badgeEl.classList.add('discount');
+      badgeIconEl.className = 'bi bi-tag-fill';
+      badgeTextEl.textContent = 'This host is offering a discount';
+    } else {
+      badgeEl.classList.remove('discount');
+      badgeEl.classList.add('rare');
+      badgeIconEl.className = 'bi bi-gem';
+      badgeTextEl.textContent = 'Rare find! This place is usually booked';
+    }
+  }
+
+  const overlay = document.getElementById('propertyOverlay');
+  const navbar = document.getElementById('poNavbar');
+
+  navbar.classList.remove('scrolled');
+  if (typeof renderCalendars === "function") {
+    renderCalendars();
+  }
+  overlay.style.display = 'block';
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+
+  overlay.removeEventListener('scroll', handlePoScroll);
+  overlay.addEventListener('scroll', handlePoScroll);
+}
+
+function handlePoScroll() {
+  const navbar = document.getElementById('poNavbar');
+  const photoGrid = document.getElementById('po-photos');
+  if (!photoGrid) return;
+  const gridBottom = photoGrid.getBoundingClientRect().bottom;
+  navbar.classList.toggle('scrolled', gridBottom < 70);
+}
+
+document.addEventListener('click', function (e) {
+  const card = e.target.closest('.property-card');
+  if (!card) return;
+  if (e.target.closest('.heart-icon')) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+  openPropertyOverlay(card);
+});
+
+
+
+
+/* ============================================
+   ADD AT THE END OF THE FILE (alongside your other
+   one-time event listener setups, e.g. near
+   closePropertyOverlay's listener):
+============================================ */
+
+// Share button — uses native share sheet if available, else just logs
+const poShareBtn = document.getElementById('poShareBtn');
+if (poShareBtn) {
+  poShareBtn.addEventListener('click', function () {
+    const title = document.getElementById('od-title')?.textContent || 'Check out this place';
+    if (navigator.share) {
+      navigator.share({ title, url: window.location.href }).catch(() => { });
+    } else {
+      // Fallback: copy link
+      navigator.clipboard?.writeText(window.location.href);
+    }
+  });
+}
+
+// Save button — toggles saved state (heart fill + red)
+const poSaveBtn = document.getElementById('poSaveBtn');
+if (poSaveBtn) {
+  poSaveBtn.addEventListener('click', function () {
+    this.classList.toggle('saved');
+  });
+}
+
+
+const closePropertyOverlayBtn = document.getElementById('closePropertyOverlay');
+if (closePropertyOverlayBtn) {
+  closePropertyOverlayBtn.addEventListener('click', function () {
+    const overlay = document.getElementById('propertyOverlay');
+    overlay.style.display = 'none';
+    overlay.removeEventListener('scroll', handlePoScroll);
+    document.getElementById('poNavbar').classList.remove('scrolled');
+    document.body.style.overflow = '';
+  });
+}
+
+
+let renderCalendars;
+document.addEventListener("DOMContentLoaded", function () {
+  try {
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const weekdayLabels = ["S", "M", "T", "W", "T", "F", "S"];
+
+    let baseYear = 2026, baseMonth = 6; // July 2026
+    let checkIn = new Date(2026, 6, 3);
+    let checkOut = new Date(2026, 6, 5);
+    const todayDate = new Date(2026, 5, 20);
+
+    function buildMonthGrid(gridEl, year, month) {
+      gridEl.innerHTML = "";
+      weekdayLabels.forEach(w => {
+        const wd = document.createElement("div");
+        wd.className = "prc-weekday";
+        wd.textContent = w;
+        gridEl.appendChild(wd);
+      });
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "prc-day empty";
+        gridEl.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement("div");
+        cell.className = "prc-day";
+        cell.textContent = d;
+        const cellDate = new Date(year, month, d);
+
+        if (cellDate < todayDate) {
+          cell.classList.add("disabled");
+        } else {
+          cell.addEventListener("click", function (e) {
+            e.stopPropagation();
+            handleDayClick(cellDate);
+          });
+        }
+
+        if (checkIn && cellDate.getTime() === checkIn.getTime()) {
+          cell.classList.add("selected", "range-start");
+        }
+        if (checkOut && cellDate.getTime() === checkOut.getTime()) {
+          cell.classList.add("selected", "range-end");
+        }
+        if (checkIn && checkOut && cellDate > checkIn && cellDate < checkOut) {
+          cell.classList.add("in-range");
+        }
+
+        gridEl.appendChild(cell);
+      }
+    }
+
+    function renderCalendars() {
+      const grid1 = document.getElementById("prcGrid1");
+      const grid2 = document.getElementById("prcGrid2");
+      const label1 = document.getElementById("prcMonthLabel1");
+      const label2 = document.getElementById("prcMonthLabel2");
+
+      if (!grid1 || !grid2 || !label1 || !label2) return;
+
+      let m2year = baseYear, m2month = baseMonth + 1;
+      if (m2month > 11) { m2month = 0; m2year++; }
+
+      label1.textContent = monthNames[baseMonth] + " " + baseYear;
+      label2.textContent = monthNames[m2month] + " " + m2year;
+
+      buildMonthGrid(grid1, baseYear, baseMonth);
+      buildMonthGrid(grid2, m2year, m2month);
+
+      const prevBtn = document.getElementById("prcPrevMonth");
+      if (prevBtn) {
+        prevBtn.disabled = (baseYear === todayDate.getFullYear() && baseMonth === todayDate.getMonth());
+      }
+
+      updateHeadingText();
+    }
+
+    window.renderCalendars = renderCalendars;
+
+    function handleDayClick(date) {
+      if (!checkIn || (checkIn && checkOut)) {
+        checkIn = date;
+        checkOut = null;
+      } else if (date < checkIn) {
+        checkIn = date;
+        checkOut = null;
+      } else {
+        checkOut = date;
+      }
+      renderCalendars();
+    }
+
+    function updateHeadingText() {
+      const locEl = document.getElementById("od-cal-loc");
+      const headingEl = locEl ? locEl.closest("h3") : null;
+      const subEl = headingEl ? headingEl.nextElementSibling : null;
+
+      if (checkIn && checkOut) {
+        const nights = Math.round((checkOut - checkIn) / 86400000);
+        if (headingEl && headingEl.firstChild) {
+          headingEl.firstChild.textContent = nights + (nights === 1 ? " night in " : " nights in ");
+        }
+        if (subEl) subEl.textContent = formatDate(checkIn) + " - " + formatDate(checkOut);
+      } else if (checkIn) {
+        if (subEl) subEl.textContent = formatDate(checkIn) + " - Add checkout date";
+      }
+    }
+
+    function formatDate(d) {
+      return d.getDate() + " " + monthNames[d.getMonth()].slice(0, 3) + " " + d.getFullYear();
+    }
+
+    const prevBtn = document.getElementById("prcPrevMonth");
+    const nextBtn = document.getElementById("prcNextMonth");
+    const clearLink = document.getElementById("prcClearDates");
+
+    if (prevBtn) prevBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (this.disabled) return;
+      baseMonth--;
+      if (baseMonth < 0) { baseMonth = 11; baseYear--; }
+      renderCalendars();
+    });
+
+    if (nextBtn) nextBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      baseMonth++;
+      if (baseMonth > 11) { baseMonth = 0; baseYear++; }
+      renderCalendars();
+    });
+
+    if (clearLink) clearLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      checkIn = null;
+      checkOut = null;
+      renderCalendars();
+    });
+
+    renderCalendars();
+  } catch (err) {
+    console.error("Calendar init failed:", err);
+  }
+});
+
+(function () {
+  const pillsRow = document.getElementById('poRevPills');
+  const nextBtn = document.getElementById('poRevPillsNext');
+  if (!pillsRow || !nextBtn) return;
+
+  nextBtn.addEventListener('click', function () {
+    pillsRow.scrollBy({ left: 250, behavior: 'smooth' });
+  });
+
+  pillsRow.querySelectorAll('.po-rev-pill').forEach(pill => {
+    pill.addEventListener('click', function () {
+      pillsRow.querySelector('.po-rev-pill.active')?.classList.remove('active');
+      this.classList.add('active');
+    });
+  });
+})();
+
+// inside openPropertyOverlay(card), after the loc/host variables are defined:
+
+(function () {
+  const row = document.getElementById('moreStaysRow');
+  const prevBtn = document.querySelector('.more-stays-prev');
+  const nextBtn = document.querySelector('.more-stays-next');
+  const counter = document.getElementById('moreStaysCounter');
+
+  if (!row || !prevBtn || !nextBtn) return;
+
+  const scrollAmount = 3; // cards per click
+  let page = 1;
+  const totalPages = 2;
+
+  function updateButtons() {
+    prevBtn.disabled = row.scrollLeft <= 0;
+    nextBtn.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 5;
+    if (counter) counter.textContent = `${page} / ${totalPages}`;
+  }
+
+  prevBtn.addEventListener('click', () => {
+    row.scrollBy({ left: -row.clientWidth, behavior: 'smooth' });
+    page = Math.max(1, page - 1);
+    setTimeout(updateButtons, 300);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    row.scrollBy({ left: row.clientWidth, behavior: 'smooth' });
+    page = Math.min(totalPages, page + 1);
+    setTimeout(updateButtons, 300);
+  });
+
+  row.addEventListener('scroll', updateButtons);
+  updateButtons(); // initial state on load
+})();
+
+
+function renderBreadcrumb(locationString) {
+  // e.g. locationString = "Lonavala, Maharashtra, India"
+  const parts = locationString.split(',').map(p => p.trim());
+  const city = parts[0];
+  const state = parts[1] || '';
+  const country = parts[2] || 'India';
+
+  const slug = s => s.toLowerCase().replace(/\s+/g, '-');
+
+  const crumbs = [
+    { name: 'Airbnb', href: 'https://www.airbnb.co.in/' },
+    { name: country, href: `https://www.airbnb.co.in/${slug(country)}/stays` },
+    { name: state, href: `https://www.airbnb.co.in/${slug(state)}-${slug(country)}/stays` },
+    { name: city, href: `https://www.airbnb.co.in/${slug(city)}-${slug(country)}/stays` },
+  ].filter(c => c.name);
+
+  const breadcrumbEl = document.getElementById('poBreadcrumb');
+  breadcrumbEl.innerHTML = crumbs
+    .map((c, i) => `<a href="${c.href}">${c.name}</a>${i < crumbs.length - 1 ? '<span class="crumb-sep">&gt;</span>' : ''}`)
+    .join('');
+
+  document.getElementById('poExploreCity').textContent = city;
+}
+
+// Call this wherever you already set od-location, passing the same string, e.g.:
+// renderBreadcrumb(document.getElementById('od-location').textContent);
+
+
+// ===== DEMO LOGIN SIMULATION =====
+let isLoggedIn = false;
+
+const loginContinueBtn = document.getElementById("loginContinueBtn");
+const beforeLoginHost = document.getElementById("beforeLoginHost");
+const afterLoginSwitch = document.getElementById("afterLoginSwitch");
+const userAvatarItem = document.getElementById("userAvatarItem");
+const menuNotifDot = document.getElementById("menuNotifDot");
+const navbarGlobeLi = document.querySelector(".navbar .globe");
+const menuLoginItem = document.getElementById("menuLoginItem");
+const menuLogoutItem = document.getElementById("menuLogoutItem");
+
+
+function updateLoginUI() {
+  if (isLoggedIn) {
+    beforeLoginHost.classList.add("hide-logged-in");
+    afterLoginSwitch.classList.add("show-logged-in");
+    userAvatarItem.classList.add("show-logged-in");
+    menuNotifDot.classList.add("show-logged-in");
+    if (navbarGlobeLi) navbarGlobeLi.style.display = "none";
+
+    menuDropdownLoggedOut.classList.remove("open");
+    menuDropdownLoggedIn.classList.remove("open");
+  } else {
+    beforeLoginHost.classList.remove("hide-logged-in");
+    afterLoginSwitch.classList.remove("show-logged-in");
+    userAvatarItem.classList.remove("show-logged-in");
+    menuNotifDot.classList.remove("show-logged-in");
+    if (navbarGlobeLi) navbarGlobeLi.style.display = "flex";
+
+    menuDropdownLoggedIn.classList.remove("open");
+    menuDropdownLoggedOut.classList.remove("open");
+  }
+}
+
+updateLoginUI();
+
+if (loginContinueBtn) {
+  loginContinueBtn.addEventListener("click", function () {
+    const inputValue = document.getElementById("loginPhoneInput").value.trim();
+    if (inputValue === "") {
+      alert("Please enter a phone number or email to continue (demo).");
+      return;
+    }
+    isLoggedIn = true;
+    updateLoginUI();
+    document.getElementById("loginOverlay").style.display = "none";
+    document.body.style.overflow = "";
+  });
+}
+
+// SINGLE listener — handles both "log in" and "log out" cases
+if (menuLoginItem) {
+  menuLoginItem.addEventListener("click", function () {
+    menuDropdownLoggedOut.classList.remove("open");
+    document.getElementById("loginOverlay").style.display = "block";
+    document.body.style.overflow = "hidden";
+  });
+}
+
+if (menuLogoutItem) {
+  menuLogoutItem.addEventListener("click", function () {
+    menuDropdownLoggedIn.classList.remove("open");
+    isLoggedIn = false;
+    updateLoginUI();
+  });
+}
+
+const tripsMenuItem = document.getElementById('tripsMenuItem');
+if (tripsMenuItem) {
+  tripsMenuItem.addEventListener('click', function () {
+    const loggedInDropdown = document.getElementById('menuDropdownLoggedIn');
+    if (loggedInDropdown) loggedInDropdown.classList.remove('open');
+    document.getElementById('tripsPage').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  });
+} else {
+  console.warn('tripsMenuItem not found — check the id is on the HTML element');
+}
+
+
+const tripsGetStartedBtn = document.getElementById('tripsGetStartedBtn');
+if (tripsGetStartedBtn) {
+  tripsGetStartedBtn.addEventListener('click', function () {
+    // Hide the Trips page
+    document.getElementById('tripsPage').style.display = 'none';
+    document.body.style.overflow = '';
+
+    // Make sure any other overlays are closed too
+    const propertyOverlay = document.getElementById('propertyOverlay');
+    if (propertyOverlay) propertyOverlay.style.display = 'none';
+
+    const helpCenter = document.getElementById('helpCenter');
+    if (helpCenter) helpCenter.style.display = 'none';
+
+    // Scroll back to top of homepage
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    // Reset navbar state (in case it was scrolled/compact)
+    const navbar = document.querySelector('.navbar');
+    if (navbar) navbar.classList.remove('scrolled');
+  });
+}
+
+const tripsLogo = document.querySelector('.trips-logo');
+if (tripsLogo) {
+  tripsLogo.addEventListener('click', function () {
+    document.getElementById('tripsPage').style.display = 'none';
+    document.body.style.overflow = '';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const navbar = document.querySelector('.navbar');
+    if (navbar) navbar.classList.remove('scrolled');
+  });
+}
+
+// Open Messages page from menu
+const messagesMenuItem = document.getElementById('messagesMenuItem');
+if (messagesMenuItem) {
+  messagesMenuItem.addEventListener('click', function () {
+    const loggedOutDropdown = document.getElementById('menuDropdownLoggedOut');
+    if (loggedOutDropdown) loggedOutDropdown.classList.remove('open');
+
+    const loggedInDropdown = document.getElementById('menuDropdownLoggedIn');
+    if (loggedInDropdown) loggedInDropdown.classList.remove('open');
+
+    const messagesPage = document.getElementById('messagesPage');
+    if (messagesPage) {
+      messagesPage.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+  });
+}
+
+// Close on logo click (same pattern as help centre)
+const messagesPageLogo = document.querySelector('#messagesPage .help-nav-left');
+if (messagesPageLogo) {
+  messagesPageLogo.addEventListener('click', function () {
+    document.getElementById('messagesPage').style.display = 'none';
+    document.body.style.overflow = '';
+  });
+}
+
+// Open Profile page from menu
+const profileMenuItem = document.getElementById('profileMenuItem');
+if (profileMenuItem) {
+  profileMenuItem.addEventListener('click', function () {
+    const loggedOutDropdown = document.getElementById('menuDropdownLoggedOut');
+    if (loggedOutDropdown) loggedOutDropdown.classList.remove('open');
+
+    const loggedInDropdown = document.getElementById('menuDropdownLoggedIn');
+    if (loggedInDropdown) loggedInDropdown.classList.remove('open');
+
+    const profilePage = document.getElementById('profilePage');
+    if (profilePage) {
+      profilePage.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+  });
+}
+
+// Close Profile page on logo click (same pattern as messages/help centre)
+const profilePageLogo = document.querySelector('#profilePage .help-nav-left');
+if (profilePageLogo) {
+  profilePageLogo.addEventListener('click', function () {
+    document.getElementById('profilePage').style.display = 'none';
+    document.body.style.overflow = '';
+  });
+}
+
+// Profile sidebar tab switching (About me / Past trips / Connections)
+const profileTabs = [
+  { tabId: 'profileAboutTab', panelId: 'profileAboutPanel' },
+  { tabId: 'profileTripsTab', panelId: 'profileTripsPanel' },
+  { tabId: 'profileConnectionsTab', panelId: 'profileConnectionsPanel' }
+];
+
+function showProfileTab(activeTabId) {
+  profileTabs.forEach(function (t) {
+    const tabEl = document.getElementById(t.tabId);
+    const panelEl = document.getElementById(t.panelId);
+    if (!tabEl || !panelEl) return;
+
+    if (t.tabId === activeTabId) {
+      tabEl.classList.add('active');
+      panelEl.style.display = 'block';
+    } else {
+      tabEl.classList.remove('active');
+      panelEl.style.display = 'none';
+    }
+  });
+}
+
+profileTabs.forEach(function (t) {
+  const tabEl = document.getElementById(t.tabId);
+  if (tabEl) {
+    tabEl.addEventListener('click', function () {
+      showProfileTab(t.tabId);
+    });
+  }
+});
+
+// "Book a trip" buttons on Profile page jump to Trips page
+const profileTripsBookBtn = document.getElementById('profileTripsBookBtn');
+if (profileTripsBookBtn) {
+  profileTripsBookBtn.addEventListener('click', function () {
+    document.getElementById('profilePage').style.display = 'none';
+    const tripsPage = document.getElementById('tripsPage');
+    if (tripsPage) tripsPage.style.display = 'block';
+  });
+}
+
+const profileConnectionsBookBtn = document.getElementById('profileConnectionsBookBtn');
+if (profileConnectionsBookBtn) {
+  profileConnectionsBookBtn.addEventListener('click', function () {
+    document.getElementById('profilePage').style.display = 'none';
+    const tripsPage = document.getElementById('tripsPage');
+    if (tripsPage) tripsPage.style.display = 'block';
+  });
+}
+
+// Unread filter toggle
+const msgAllFilter = document.getElementById('msgAllFilter');
+const msgUnreadFilter = document.getElementById('msgUnreadFilter');
+const msgConvoList = document.getElementById('msgConvoList');
+const msgEmptyState = document.getElementById('msgEmptyState');
+const msgClearFilters = document.getElementById('msgClearFilters');
+
+if (msgUnreadFilter && msgAllFilter && msgConvoList && msgEmptyState) {
+  msgUnreadFilter.addEventListener('click', function () {
+    msgAllFilter.classList.remove('active');
+    msgUnreadFilter.classList.add('active');
+    msgConvoList.style.display = 'none';
+    msgEmptyState.style.display = 'block';
+  });
+
+  msgAllFilter.addEventListener('click', function () {
+    msgUnreadFilter.classList.remove('active');
+    msgAllFilter.classList.add('active');
+    msgConvoList.style.display = 'block';
+    msgEmptyState.style.display = 'none';
+  });
+}
+
+if (msgClearFilters && msgAllFilter) {
+  msgClearFilters.addEventListener('click', function () {
+    msgAllFilter.click();
+  });
+}
+
+// Open/close "In this conversation" info modal
+const msgThreadInfoBtn = document.querySelector('.msg-thread-info-btn');
+const msgInfoOverlay = document.getElementById('msgInfoOverlay');
+const msgInfoClose = document.getElementById('msgInfoClose');
+
+if (msgThreadInfoBtn && msgInfoOverlay) {
+  msgThreadInfoBtn.addEventListener('click', function () {
+    msgInfoOverlay.classList.add('open');
+  });
+}
+
+if (msgInfoClose && msgInfoOverlay) {
+  msgInfoClose.addEventListener('click', function () {
+    msgInfoOverlay.classList.remove('open');
+  });
+}
+
+// Close on backdrop click
+if (msgInfoOverlay) {
+  msgInfoOverlay.addEventListener('click', function (e) {
+    if (e.target === msgInfoOverlay) {
+      msgInfoOverlay.classList.remove('open');
+    }
+  });
+}
+
+
+// Open/close Messaging settings modal
+const msgSettingsBtn2 = document.getElementById('msgSettingsBtn');
+const msgSettingsOverlay = document.getElementById('msgSettingsOverlay');
+const msgSettingsClose = document.getElementById('msgSettingsClose');
+
+if (msgSettingsBtn2 && msgSettingsOverlay) {
+  msgSettingsBtn2.addEventListener('click', function () {
+    msgSettingsOverlay.classList.add('open');
+  });
+}
+
+if (msgSettingsClose && msgSettingsOverlay) {
+  msgSettingsClose.addEventListener('click', function () {
+    msgSettingsOverlay.classList.remove('open');
+  });
+}
+
+// Close on backdrop click
+if (msgSettingsOverlay) {
+  msgSettingsOverlay.addEventListener('click', function (e) {
+    if (e.target === msgSettingsOverlay) {
+      msgSettingsOverlay.classList.remove('open');
+    }
+  });
+}
+
+
+// Open Manage Quick Replies page
+const manageQuickRepliesItem = document.getElementById('manageQuickRepliesItem');
+const quickRepliesPage = document.getElementById('quickRepliesPage');
+const qrBackBtn = document.getElementById('qrBackBtn');
+
+if (manageQuickRepliesItem && quickRepliesPage) {
+  manageQuickRepliesItem.addEventListener('click', function () {
+    if (msgSettingsOverlay) msgSettingsOverlay.classList.remove('open');
+    quickRepliesPage.style.display = 'block';
+  });
+}
+
+if (qrBackBtn && quickRepliesPage) {
+  qrBackBtn.addEventListener('click', function () {
+    quickRepliesPage.style.display = 'none';
+  });
+}
+
+// Open/close Suggested replies modal
+const suggestedRepliesItem = document.getElementById('suggestedRepliesItem');
+const msgSuggestedOverlay = document.getElementById('msgSuggestedOverlay');
+const msgSuggestedClose = document.getElementById('msgSuggestedClose');
+
+if (suggestedRepliesItem && msgSuggestedOverlay) {
+  suggestedRepliesItem.addEventListener('click', function () {
+    if (msgSettingsOverlay) msgSettingsOverlay.classList.remove('open');
+    msgSuggestedOverlay.classList.add('open');
+  });
+}
+
+if (msgSuggestedClose && msgSuggestedOverlay) {
+  msgSuggestedClose.addEventListener('click', function () {
+    msgSuggestedOverlay.classList.remove('open');
+  });
+}
+
+// Close on backdrop click
+if (msgSuggestedOverlay) {
+  msgSuggestedOverlay.addEventListener('click', function (e) {
+    if (e.target === msgSuggestedOverlay) {
+      msgSuggestedOverlay.classList.remove('open');
+    }
+  });
+}
+
+
+// Open/close Archived view
+const archivedItem = document.getElementById('archivedItem');
+const msgArchivedSidebar = document.getElementById('msgArchivedSidebar');
+const msgSidebarEl = document.querySelector('.msg-sidebar');
+const archivedBackBtn = document.getElementById('archivedBackBtn');
+const archivedShowAllBtn = document.getElementById('archivedShowAllBtn');
+
+function showArchivedView() {
+  if (msgSettingsOverlay) msgSettingsOverlay.classList.remove('open');
+  if (msgSidebarEl) msgSidebarEl.style.display = 'none';
+  if (msgArchivedSidebar) msgArchivedSidebar.style.display = 'block';
+}
+
+function hideArchivedView() {
+  if (msgArchivedSidebar) msgArchivedSidebar.style.display = 'none';
+  if (msgSidebarEl) msgSidebarEl.style.display = 'block';
+}
+
+if (archivedItem) {
+  archivedItem.addEventListener('click', showArchivedView);
+}
+
+if (archivedBackBtn) {
+  archivedBackBtn.addEventListener('click', hideArchivedView);
+}
+
+if (archivedShowAllBtn) {
+  archivedShowAllBtn.addEventListener('click', hideArchivedView);
+}
+
+
+// Open/close Give Feedback modal
+const giveFeedbackItem = document.getElementById('giveFeedbackItem');
+const msgFeedbackOverlay = document.getElementById('msgFeedbackOverlay');
+const msgFeedbackClose = document.getElementById('msgFeedbackClose');
+const msgFeedbackText = document.getElementById('msgFeedbackText');
+const msgFeedbackSubmit = document.getElementById('msgFeedbackSubmit');
+const msgFeedbackBugCheckbox = document.getElementById('msgFeedbackBugCheckbox');
+
+if (giveFeedbackItem && msgFeedbackOverlay) {
+  giveFeedbackItem.addEventListener('click', function () {
+    if (msgSettingsOverlay) msgSettingsOverlay.classList.remove('open');
+    msgFeedbackOverlay.classList.add('open');
+  });
+}
+
+function closeFeedbackModal() {
+  msgFeedbackOverlay.classList.remove('open');
+  msgFeedbackText.value = '';
+  msgFeedbackBugCheckbox.checked = false;
+  msgFeedbackSubmit.disabled = true;
+  msgFeedbackSubmit.classList.remove('enabled');
+}
+
+if (msgFeedbackClose && msgFeedbackOverlay) {
+  msgFeedbackClose.addEventListener('click', closeFeedbackModal);
+}
+
+if (msgFeedbackOverlay) {
+  msgFeedbackOverlay.addEventListener('click', function (e) {
+    if (e.target === msgFeedbackOverlay) closeFeedbackModal();
+  });
+}
+
+// Enable submit only when textarea has content
+if (msgFeedbackText && msgFeedbackSubmit) {
+  msgFeedbackText.addEventListener('input', function () {
+    const hasText = msgFeedbackText.value.trim().length > 0;
+    msgFeedbackSubmit.disabled = !hasText;
+    msgFeedbackSubmit.classList.toggle('enabled', hasText);
+  });
+}
+
+// Submit feedback
+if (msgFeedbackSubmit) {
+  msgFeedbackSubmit.addEventListener('click', function () {
+    if (msgFeedbackSubmit.disabled) return;
+    console.log('Feedback submitted:', {
+      text: msgFeedbackText.value,
+      isBug: msgFeedbackBugCheckbox.checked
+    });
+    closeFeedbackModal();
+  });
+}
+
+
+
+// Sliding search bar
+const msgSidebarHeaderWrap = document.getElementById('msgSidebarHeaderWrap');
+const msgSearchCancel = document.getElementById('msgSearchCancel');
+const msgSearchInput = document.getElementById('msgSearchInput');
+
+if (msgSearchBtn && msgSidebarHeaderWrap) {
+  msgSearchBtn.addEventListener('click', function () {
+    msgSidebarHeaderWrap.classList.add('search-open');
+    setTimeout(function () {
+      if (msgSearchInput) msgSearchInput.focus();
+    }, 280);
+  });
+}
+
+if (msgSearchCancel && msgSidebarHeaderWrap) {
+  msgSearchCancel.addEventListener('click', function () {
+    msgSidebarHeaderWrap.classList.remove('search-open');
+    if (msgSearchInput) msgSearchInput.value = '';
+  });
+}
+
+
+
+// Open Edit Profile page from "Get started" (delegated - works even if button
+// is added dynamically or script runs before the button exists in the DOM)
+document.addEventListener('click', function (e) {
+  const btn = e.target.closest('#profileGetStartedBtn');
+  if (btn) {
+    const editProfilePage = document.getElementById('editProfilePage');
+    if (editProfilePage) {
+      editProfilePage.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    } else {
+      console.warn('editProfilePage element not found in the DOM.');
+    }
+  }
+});
+
+// Close on logo click
+const editProfilePageLogo = document.querySelector('#editProfilePage .help-nav-left');
+if (editProfilePageLogo) {
+  editProfilePageLogo.addEventListener('click', function () {
+    document.getElementById('editProfilePage').style.display = 'none';
+  });
+}
+
+// Done button closes the page
+const editProfileDoneBtn = document.getElementById('editProfileDoneBtn');
+if (editProfileDoneBtn) {
+  editProfileDoneBtn.addEventListener('click', function () {
+    document.getElementById('editProfilePage').style.display = 'none';
+  });
+}
+
+/* ============================================
+   PROFILE FIELD MODAL SYSTEM
+============================================ */
+
+const EDITP_FIELD_CONFIG = {
+  work: {
+    title: "What do you do for work?",
+    sub: "Tell us what your profession is. If you don't have a traditional job, tell us your life's calling. Example: Nurse, parent to four kids, or retired surfer. Where is this shown?",
+    placeholder: "My work:",
+    label: "My work"
+  },
+  travel: {
+    title: "Where have you always wanted to travel?",
+    sub: "Whether it's on your bucket list or your shortlist, tell us a place you can't wait to visit.",
+    placeholder: "Where I've always wanted to go:",
+    label: "Where I've always wanted to go"
+  },
+  skill: {
+    title: "What's your most useless skill?",
+    sub: "Share a surprising but pointless talent you have. Example: Shuffling cards with one hand.",
+    placeholder: "My most useless skill:",
+    label: "My most useless skill"
+  },
+  pets: {
+    title: "Do you have any pets in your life?",
+    sub: "Share any pets you have and their names. Example: My calico cat Whiskers or my speedy tortoise Leonardo.",
+    placeholder: "Pets:",
+    label: "Pets"
+  },
+  school: {
+    title: "Where did you go to school?",
+    sub: "Whether it's home school, secondary school or trade school, name the school that made you who you are.",
+    placeholder: "Where I went to school:",
+    label: "Where I went to school"
+  },
+  time: {
+    title: "What do you spend too much time doing?",
+    sub: "Share an activity or hobby you spend lots of free time on. Example: Watching cat videos or playing chess.",
+    placeholder: "I spend too much time:",
+    label: "I spend too much time"
+  },
+  funfact: {
+    title: "What's a fun fact about you?",
+    sub: "Share something unique or unexpected about you. Example: I was in a music video or I'm a juggler.",
+    placeholder: "My fun fact:",
+    label: "My fun fact"
+  },
+  song: {
+    title: "What was your favourite song in secondary school?",
+    sub: "However embarrassing, share the tune you listened to on repeat as a teenager.",
+    placeholder: "My favourite song in secondary school:",
+    label: "My favourite song in secondary school"
+  },
+  obsessed: {
+    title: "What are you obsessed with?",
+    sub: "Share whatever you can't get enough of – in a good way. Example: Baking rosemary focaccia.",
+    placeholder: "I'm obsessed with:",
+    label: "I'm obsessed with"
+  },
+  bio: {
+    title: "What would your biography title be?",
+    sub: "If someone wrote a book about your life, what would they call it? Example: Born to Roam or Chronicles of a Dog Mum.",
+    placeholder: "My biography title would be:",
+    label: "My biography title would be"
+  }
+};
+
+const editpFieldValues = {};
+let editpActiveFieldKey = null;
+
+function editpOpenFieldModal(key) {
+  const config = EDITP_FIELD_CONFIG[key];
+  if (!config) return;
+
+  editpActiveFieldKey = key;
+
+  document.getElementById('editpFieldModalTitle').textContent = config.title;
+  document.getElementById('editpFieldModalSub').textContent = config.sub;
+
+  const input = document.getElementById('editpFieldModalInput');
+  input.placeholder = config.placeholder;
+  input.value = editpFieldValues[key] || '';
+  input.maxLength = 40;
+
+  editpUpdateCharCount();
+
+  document.getElementById('editpFieldModalOverlay').classList.add('active');
+  input.focus();
+}
+
+function editpCloseFieldModal() {
+  document.getElementById('editpFieldModalOverlay').classList.remove('active');
+  editpActiveFieldKey = null;
+}
+
+function editpUpdateCharCount() {
+  const input = document.getElementById('editpFieldModalInput');
+  const left = input.maxLength - input.value.length;
+  document.getElementById('editpFieldModalCharsLeft').textContent = left;
+}
+
+document.getElementById('editpFieldModalInput').addEventListener('input', editpUpdateCharCount);
+
+document.getElementById('editpFieldModalClose').addEventListener('click', editpCloseFieldModal);
+document.getElementById('editpFieldModalOverlay').addEventListener('click', function (e) {
+  if (e.target === this) editpCloseFieldModal();
+});
+
+document.getElementById('editpFieldModalSave').addEventListener('click', function () {
+  if (!editpActiveFieldKey) return;
+  const value = document.getElementById('editpFieldModalInput').value.trim();
+  editpFieldValues[editpActiveFieldKey] = value;
+  editpRefreshFieldDisplay(editpActiveFieldKey, value);
+  editpCloseFieldModal();
+});
+
+function editpRefreshFieldDisplay(key, value) {
+  const config = EDITP_FIELD_CONFIG[key];
+  const el = document.querySelector(`.editp-field[data-field="${key}"]`);
+  if (!el) return;
+  const span = el.querySelector('.editp-field-text');
+  if (span) {
+    span.textContent = value ? value : config.label;
+  }
+}
+
+// Delegated click handler for all field rows
+document.addEventListener('click', function (e) {
+  const fieldEl = e.target.closest('.editp-field[data-field]');
+  if (!fieldEl) return;
+  const key = fieldEl.getAttribute('data-field');
+  if (key === 'languages') {
+    editpOpenLangModal();
+  } else {
+    editpOpenFieldModal(key);
+  }
+});
+
+/* ============================================
+   LANGUAGES MODAL
+============================================ */
+const EDITP_LANGUAGES = [
+  "English", "Afrikaans", "Albanian", "American Sign Language", "Arabic", "Armenian", "Azerbaijani",
+  "Basque", "Belarusian", "Bengali", "Bosnian", "Brazilian Sign Language", "British Sign Language",
+  "Bulgarian", "Burmese", "Catalan", "Chinese", "Chinese Sign Language", "Croatian", "Czech", "Danish",
+  "Dutch", "Estonian", "Filipino", "Finnish", "French", "French Sign Language", "Galician", "Georgian",
+  "German", "Greek", "Gujarati", "Haitian Creole", "Hebrew", "Hindi", "Hungarian", "Icelandic",
+  "Indonesian", "Irish", "Italian", "Japanese", "Kannada", "Khmer", "Korean", "Kyrgyz", "Lao", "Latvian",
+  "Lithuanian", "Macedonian", "Malay", "Maltese", "Marathi", "Norwegian", "Persian", "Polish",
+  "Portuguese", "Punjabi", "Romanian", "Russian", "Serbian", "Sign Language", "Slovak", "Slovenian",
+  "Spanish", "Spanish Sign Language", "Swahili", "Swedish", "Tagalog", "Tamil", "Telugu", "Thai",
+  "Turkish", "Ukrainian", "Urdu", "Vietnamese", "Xhosa", "Zulu"
+];
+
+let editpSelectedLanguages = new Set();
+
+function editpBuildLangList() {
+  const list = document.getElementById('editpLangList');
+  list.innerHTML = '';
+  EDITP_LANGUAGES.forEach(function (lang) {
+    const item = document.createElement('div');
+    item.className = 'editp-lang-item';
+    item.dataset.lang = lang.toLowerCase();
+
+    const label = document.createElement('span');
+    label.textContent = lang;
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = editpSelectedLanguages.has(lang);
+    checkbox.addEventListener('change', function () {
+      if (checkbox.checked) {
+        editpSelectedLanguages.add(lang);
+      } else {
+        editpSelectedLanguages.delete(lang);
+      }
+    });
+
+    item.addEventListener('click', function (e) {
+      if (e.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+        checkbox.dispatchEvent(new Event('change'));
+      }
+    });
+
+    item.appendChild(label);
+    item.appendChild(checkbox);
+    list.appendChild(item);
+  });
+}
+
+function editpOpenLangModal() {
+  editpBuildLangList();
+  document.getElementById('editpLangSearch').value = '';
+  document.getElementById('editpLangModalOverlay').classList.add('active');
+}
+
+function editpCloseLangModal() {
+  document.getElementById('editpLangModalOverlay').classList.remove('active');
+}
+
+document.getElementById('editpLangModalClose').addEventListener('click', editpCloseLangModal);
+document.getElementById('editpLangModalOverlay').addEventListener('click', function (e) {
+  if (e.target === this) editpCloseLangModal();
+});
+
+document.getElementById('editpLangSearch').addEventListener('input', function () {
+  const query = this.value.trim().toLowerCase();
+  document.querySelectorAll('.editp-lang-item').forEach(function (item) {
+    item.classList.toggle('hidden', !item.dataset.lang.includes(query));
+  });
+});
+
+document.getElementById('editpLangModalSave').addEventListener('click', function () {
+  const el = document.querySelector('.editp-field[data-field="languages"] .editp-field-text');
+  if (el) {
+    const selected = Array.from(editpSelectedLanguages);
+    el.textContent = selected.length ? selected.join(', ') : 'Languages I speak';
+  }
+  editpCloseLangModal();
+});
+
+// ADD THIS — new trigger for the logged-in menu
+const loggedInGlobeItem = document.getElementById('loggedInGlobeItem');
+loggedInGlobeItem.addEventListener('click', () => {
+  langOverlay.style.display = 'flex'; // reuse existing langOverlay variable, don't redeclare
+  menuDropdownLoggedIn.classList.remove('show');
+});
+
+/* ============================================
+   DECADE YOU WERE BORN MODAL
+============================================ */
+let editpDecadeVisible = false;
+
+
+document.addEventListener('click', function (e) {
+  const fieldEl = e.target.closest('.editp-field[data-field]');
+  if (!fieldEl) return;
+  const key = fieldEl.getAttribute('data-field');
+  if (key === 'birth-decade') {
+    document.getElementById('editpDecadeToggle').checked = editpDecadeVisible;
+    document.getElementById('editpDecadeModalOverlay').classList.add('active');
+  } else if (key === 'location') {
+    document.getElementById('editpLocationSearch').value = editpSelectedCity || '';
+    document.getElementById('editpLocationResults').innerHTML = '';
+    document.getElementById('editpLocationModalSave').disabled = !editpSelectedCity;
+    document.getElementById('editpLocationModalOverlay').classList.add('active');
+  }
+});
+
+document.getElementById('editpDecadeModalClose').addEventListener('click', function () {
+  document.getElementById('editpDecadeModalOverlay').classList.remove('active');
+});
+document.getElementById('editpDecadeModalOverlay').addEventListener('click', function (e) {
+  if (e.target === this) this.classList.remove('active');
+});
+
+document.getElementById('editpDecadeModalSave').addEventListener('click', function () {
+  editpDecadeVisible = document.getElementById('editpDecadeToggle').checked;
+  const el = document.querySelector('.editp-field[data-field="birth-decade"] .editp-field-text');
+  if (el) el.textContent = editpDecadeVisible ? 'Born in the 00s' : 'Decade I was born';
+  document.getElementById('editpDecadeModalOverlay').classList.remove('active');
+});
+
+/* ============================================
+   WHERE YOU LIVE MODAL (city search)
+============================================ */
+// Small static demo list — swap with a real geocoding API call if you have one
+const EDITP_CITIES = [
+  "Mumbai, India", "Pune, India", "Pimpri-Chinchwad, India", "Delhi, India", "Bengaluru, India",
+  "Hyderabad, India", "Chennai, India", "Kolkata, India", "Ahmedabad, India", "Jaipur, India",
+  "Lonavala, India", "Goa, India", "New York, USA", "London, UK", "Paris, France", "Dubai, UAE",
+  "Singapore", "Tokyo, Japan", "Sydney, Australia", "Toronto, Canada"
+];
+
+let editpSelectedCity = '';
+
+function editpRenderCityResults(query) {
+  const list = document.getElementById('editpLocationResults');
+  list.innerHTML = '';
+  if (!query) return;
+
+  const matches = EDITP_CITIES.filter(function (city) {
+    return city.toLowerCase().includes(query.toLowerCase());
+  });
+
+  matches.forEach(function (city) {
+    const item = document.createElement('div');
+    item.className = 'editp-location-item';
+    item.textContent = city;
+    if (city === editpSelectedCity) item.classList.add('selected');
+    item.addEventListener('click', function () {
+      editpSelectedCity = city;
+      document.getElementById('editpLocationSearch').value = city;
+      document.getElementById('editpLocationModalSave').disabled = false;
+      editpRenderCityResults(city);
+    });
+    list.appendChild(item);
+  });
+}
+
+document.getElementById('editpLocationSearch').addEventListener('input', function () {
+  editpRenderCityResults(this.value.trim());
+});
+
+document.getElementById('editpLocationModalClose').addEventListener('click', function () {
+  document.getElementById('editpLocationModalOverlay').classList.remove('active');
+});
+document.getElementById('editpLocationModalOverlay').addEventListener('click', function (e) {
+  if (e.target === this) this.classList.remove('active');
+});
+
+document.getElementById('editpLocationModalSave').addEventListener('click', function () {
+  const el = document.querySelector('.editp-field[data-field="location"] .editp-field-text');
+  if (el) el.textContent = editpSelectedCity || 'Where I live';
+  document.getElementById('editpLocationModalOverlay').classList.remove('active');
+});
+
+
+/* ============================================
+   ABOUT YOU MODAL (Add intro)
+============================================ */
+let editpAboutText = '';
+
+document.getElementById('editpAddIntroLink').addEventListener('click', function (e) {
+  e.preventDefault();
+  document.getElementById('editpAboutInput').value = editpAboutText;
+  editpUpdateAboutCharCount();
+  document.getElementById('editpAboutModalOverlay').classList.add('active');
+});
+
+document.getElementById('editpAboutModalClose').addEventListener('click', function () {
+  document.getElementById('editpAboutModalOverlay').classList.remove('active');
+});
+document.getElementById('editpAboutModalOverlay').addEventListener('click', function (e) {
+  if (e.target === this) this.classList.remove('active');
+});
+
+document.getElementById('editpAboutInput').addEventListener('input', editpUpdateAboutCharCount);
+
+function editpUpdateAboutCharCount() {
+  const input = document.getElementById('editpAboutInput');
+  const left = 500 - input.value.length;
+  document.getElementById('editpAboutCharsLeft').textContent = left;
+}
+
+document.getElementById('editpAboutModalSave').addEventListener('click', function () {
+  editpAboutText = document.getElementById('editpAboutInput').value.trim();
+  const box = document.querySelector('.editp-about-box');
+  if (editpAboutText) {
+    box.innerHTML = `<p style="color:#222;">${editpAboutText}</p><a href="#" id="editpAddIntroLink">Edit intro</a>`;
+    // rebind click since we replaced the link
+    document.getElementById('editpAddIntroLink').addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('editpAboutInput').value = editpAboutText;
+      editpUpdateAboutCharCount();
+      document.getElementById('editpAboutModalOverlay').classList.add('active');
+    });
+  }
+  document.getElementById('editpAboutModalOverlay').classList.remove('active');
+});
+
+/* ============================================
+   STAMPS TOGGLE — blue active state
+============================================ */
+document.getElementById('editpStampsToggle').addEventListener('change', function () {
+  const stampsWrap = document.getElementById('editpStamps');
+  const editBtn = document.getElementById('editpEditStampsBtn');
+  if (this.checked) {
+    stampsWrap.classList.add('active');
+    editBtn.disabled = false;
+  } else {
+    stampsWrap.classList.remove('active');
+    editBtn.disabled = true;
+  }
+});
+
+/* ============================================
+   INTERESTS — data
+============================================ */
+const EDITP_INTERESTS_SHOWN = [
+  { name: "Food scenes", icon: "bi-egg-fried" },
+  { name: "Outdoors", icon: "bi-tree" },
+  { name: "Live music", icon: "bi-music-note-beamed" },
+  { name: "Photography", icon: "bi-camera" },
+  { name: "Films", icon: "bi-film" },
+  { name: "Cooking", icon: "bi-cup-hot" },
+  { name: "Coffee", icon: "bi-cup-straw" },
+  { name: "Shopping", icon: "bi-bag" },
+  { name: "Nightlife", icon: "bi-moon-stars" },
+  { name: "Animals", icon: "bi-paw" },
+  { name: "Fitness", icon: "bi-heart-pulse" },
+  { name: "Local culture", icon: "bi-people" },
+  { name: "Swimming", icon: "bi-water" },
+  { name: "Reading", icon: "bi-book" },
+  { name: "Cars", icon: "bi-car-front" },
+  { name: "Live sports", icon: "bi-trophy" }
+];
+
+const EDITP_INTERESTS_ALL = [
+  "Adrenaline sports", "American football", "Animals", "Anime", "Archery", "Architecture", "Art",
+  "Artisanal crafts", "Aviation", "Badminton", "Baseball", "Basketball", "Basque pelota", "Billiards",
+  "Board games", "Bobsleighing", "Bocce ball", "Bowling", "Boxing", "Bridge", "Building things",
+  "Camping", "Canoeing", "Card games", "Cars", "Charreria", "Cheerleading", "Chess", "Climbing",
+  "Cocktails", "Coffee", "Comedy", "Content creation", "Cooking", "Crafting", "Cricket",
+  "Cultural heritage", "Curling", "Cycling", "Dance", "Darts", "Design", "Diving", "Dodgeball",
+  "Equestrian sports", "Fantasy sports", "Fashion", "Fencing", "Figure skating", "Films", "Fishing",
+  "Fitness", "Food scenes", "Football", "Gardening", "Golf", "Gymnastics", "Hair", "Handball", "Hiking",
+  "History", "Hockey", "Home improvement", "Horse racing", "Ice hockey", "Judo", "Karate", "Kayaking",
+  "Kickboxing", "Kung fu", "Lacrosse", "Live music", "Live sports", "Local culture", "Luge", "Make-up",
+  "Meditation", "Motor sports", "Museums", "Netball", "Nightlife", "Outdoors", "Padel", "Pentathlon",
+  "Photography", "Pickleball", "Plants", "Playing music", "Podcasts", "Poker", "Polo", "Puzzles",
+  "Racquetball", "Reading", "Rodeo", "Roller derby", "Rollerskating", "Rowing", "Rugby", "Running",
+  "Sailing", "Self-care", "Shooting sports", "Shopping", "Singing", "Skateboarding", "Skiing",
+  "Snorkelling", "Snowboarding", "Social activism", "Spa", "Squash", "Sumo wrestling", "Surfing",
+  "Sustainability", "Swimming", "Table tennis", "Taekwondo", "Tai chi", "Technology", "Tennis",
+  "Theatre", "Track & field", "Travel", "TV", "Ultimate frisbee", "Video games", "Volleyball",
+  "Volunteering", "Walking", "Water polo", "Water sports", "Weightlifting", "Wine", "Wrestling",
+  "Writing", "Yoga"
+];
+
+let editpSelectedInterests = new Set();
+const EDITP_INTERESTS_MAX = 20;
+
+/* ============================================
+   FIRST MODAL — pill grid
+============================================ */
+function editpBuildInterestPills() {
+  const grid = document.getElementById('editpInterestPillsGrid');
+  grid.innerHTML = '';
+  EDITP_INTERESTS_SHOWN.forEach(function (item) {
+    const pill = document.createElement('div');
+    pill.className = 'editp-interest-pill';
+    if (editpSelectedInterests.has(item.name)) pill.classList.add('selected');
+    pill.innerHTML = `<i class="bi ${item.icon}"></i><span>${item.name}</span>`;
+    pill.addEventListener('click', function () {
+      editpToggleInterest(item.name);
+      pill.classList.toggle('selected');
+      editpUpdateInterestsCount();
+    });
+    grid.appendChild(pill);
+  });
+  editpUpdateInterestsCount();
+}
+
+function editpToggleInterest(name) {
+  if (editpSelectedInterests.has(name)) {
+    editpSelectedInterests.delete(name);
+  } else {
+    if (editpSelectedInterests.size >= EDITP_INTERESTS_MAX) return;
+    editpSelectedInterests.add(name);
+  }
+}
+
+function editpUpdateInterestsCount() {
+  document.getElementById('editpInterestsCount').textContent =
+    `${editpSelectedInterests.size}/${EDITP_INTERESTS_MAX} selected`;
+}
+
+function editpOpenInterestsModal() {
+  editpBuildInterestPills();
+  document.getElementById('editpInterestsModalOverlay').classList.add('active');
+}
+
+// Open on any "+" pill click
+document.addEventListener('click', function (e) {
+  if (e.target.closest('.editp-interest-add')) {
+    editpOpenInterestsModal();
+  }
+});
+
+document.getElementById('editpInterestsModalClose').addEventListener('click', function () {
+  document.getElementById('editpInterestsModalOverlay').classList.remove('active');
+});
+document.getElementById('editpInterestsModalOverlay').addEventListener('click', function (e) {
+  if (e.target === this) this.classList.remove('active');
+});
+
+document.getElementById('editpInterestsModalSave').addEventListener('click', function () {
+  editpRenderSelectedInterestPills();
+  document.getElementById('editpInterestsModalOverlay').classList.remove('active');
+});
+
+/* ============================================
+   "Show all" -> second modal
+============================================ */
+document.getElementById('editpShowAllInterestsLink').addEventListener('click', function (e) {
+  e.preventDefault();
+  editpBuildFullInterestsList();
+  document.getElementById('editpInterestsFullModalOverlay').classList.add('active');
+});
+
+function editpBuildFullInterestsList() {
+  const list = document.getElementById('editpInterestsFullList');
+  list.innerHTML = '';
+  EDITP_INTERESTS_ALL.forEach(function (name) {
+    const item = document.createElement('div');
+    item.className = 'editp-lang-item';
+    item.dataset.name = name.toLowerCase();
+
+    const label = document.createElement('span');
+    label.textContent = name;
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = editpSelectedInterests.has(name);
+    checkbox.addEventListener('change', function () {
+      if (checkbox.checked) {
+        if (editpSelectedInterests.size >= EDITP_INTERESTS_MAX) {
+          checkbox.checked = false;
+          return;
+        }
+        editpSelectedInterests.add(name);
+      } else {
+        editpSelectedInterests.delete(name);
+      }
+    });
+
+    item.addEventListener('click', function (e) {
+      if (e.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+        checkbox.dispatchEvent(new Event('change'));
+      }
+    });
+
+    item.appendChild(label);
+    item.appendChild(checkbox);
+    list.appendChild(item);
+  });
+}
+
+document.getElementById('editpInterestsSearch').addEventListener('input', function () {
+  const query = this.value.trim().toLowerCase();
+  document.querySelectorAll('#editpInterestsFullList .editp-lang-item').forEach(function (item) {
+    item.classList.toggle('hidden', !item.dataset.name.includes(query));
+  });
+});
+
+document.getElementById('editpInterestsFullModalClose').addEventListener('click', function () {
+  document.getElementById('editpInterestsFullModalOverlay').classList.remove('active');
+});
+document.getElementById('editpInterestsFullModalOverlay').addEventListener('click', function (e) {
+  if (e.target === this) this.classList.remove('active');
+});
+
+document.getElementById('editpInterestsFullDone').addEventListener('click', function () {
+  editpBuildInterestPills(); // refresh first modal's selected state underneath
+  editpRenderSelectedInterestPills();
+  document.getElementById('editpInterestsFullModalOverlay').classList.remove('active');
+});
+
+/* ============================================
+   Render selected interests back on the profile page
+============================================ */
+function editpRenderSelectedInterestPills() {
+  const row = document.getElementById('editpInterestsRow');
+  row.innerHTML = '';
+  editpSelectedInterests.forEach(function (name) {
+    const pill = document.createElement('div');
+    pill.className = 'editp-interest-pill selected';
+    pill.textContent = name;
+    row.appendChild(pill);
+  });
+  // Keep at least one "+" add button always available
+  const addBtn = document.createElement('button');
+  addBtn.className = 'editp-interest-add';
+  addBtn.textContent = '+';
+  row.appendChild(addBtn);
+}
+
+document.getElementById('editpAddInterestsBtn').addEventListener('click', function () {
+  editpOpenInterestsModal();
+});
+
+document.getElementById('profileTripsBookBtn').addEventListener('click', function () {
+  document.getElementById('profilePage').style.display = 'none';
+  document.body.style.overflow = '';
+  window.scrollTo(0, 0);
+});
+
+
+
+document.getElementById('notificationsMenuItem').addEventListener('click', function () {
+  document.getElementById('notificationsPage').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  // close the menu dropdown if it's open
+  document.getElementById('menuDropdownLoggedIn').classList.remove('open');
+});
+
+// Close via logo click, same pattern as your other overlay pages
+document.getElementById('notifNavLogo').addEventListener('click', function () {
+  document.getElementById('notificationsPage').style.display = 'none';
+  document.body.style.overflow = '';
+});
+
+document.getElementById('accountSettingsMenuItem').addEventListener('click', function () {
+  document.getElementById('accountSettingsPage').style.display = 'flex';
+  document.getElementById('menuDropdownLoggedIn').classList.remove('open');
+});
+
+document.getElementById('accountSettingsDoneBtn').addEventListener('click', function () {
+  document.getElementById('accountSettingsPage').style.display = 'none';
+});
+
+// Sidebar nav switching (only "personal" has content for now; others just highlight)
+const panelMap = {
+  personal: 'asPersonalPanel',
+  login: 'asLoginPanel',
+  privacy: 'asPrivacyPanel',
+  notifications: 'asNotificationsPanel',
+  taxes: 'asTaxesPanel',
+  payments: 'asPaymentsPanel',
+  languages: 'asLanguagesPanel',
+  booking: 'asBookingPanel',
+  travel: 'asTravelPanel',
+  professional: 'asProfessionalPanel'
+};
+
+document.querySelectorAll('.as-nav-item').forEach(function (item) {
+  item.addEventListener('click', function () {
+    document.querySelectorAll('.as-nav-item').forEach(n => n.classList.remove('active'));
+    this.classList.add('active');
+
+    document.querySelectorAll('.as-panel').forEach(p => p.classList.remove('active'));
+    const panelId = panelMap[this.dataset.panel];
+    if (panelId) {
+      const panel = document.getElementById(panelId);
+      if (panel) panel.classList.add('active');
+    }
+  });
+});
+
+// Show personal panel by default when opened
+document.getElementById('asPersonalPanel').classList.add('active');
+
+document.getElementById('accountSettingsMenuItem').addEventListener('click', function () {
+  document.getElementById('accountSettingsPage').style.display = 'flex';
+  document.body.style.overflow = 'hidden';   // ADD THIS
+  document.getElementById('menuDropdownLoggedIn').classList.remove('open');
+});
+
+document.getElementById('accountSettingsDoneBtn').addEventListener('click', function () {
+  document.getElementById('accountSettingsPage').style.display = 'none';
+  document.body.style.overflow = '';   // ADD THIS
+});
+
+
+document.addEventListener('click', function (e) {
+  const actionLink = e.target.closest('.as-row-action[data-action]');
+  const cancelLink = e.target.closest('.as-expand-cancel[data-cancel]');
+  if (!actionLink && !cancelLink) return;
+  e.preventDefault();
+
+  if (cancelLink) {
+    const key = cancelLink.getAttribute('data-cancel');
+    document.getElementById('as-expand-' + key).classList.remove('active');
+    const row = document.querySelector(`.as-row[data-row="${key}"]`);
+    if (row) row.classList.remove('as-row-hidden');
+    document.querySelectorAll('.as-row, .as-info-card').forEach(function (el) {
+      el.classList.remove('as-dimmed');
+    });
+    return;
+  }
+
+  const key = actionLink.getAttribute('data-action');
+  const expandPanel = document.getElementById('as-expand-' + key);
+  const isOpen = expandPanel.classList.contains('active');
+
+  document.querySelectorAll('.as-expand.active').forEach(function (panel) {
+    panel.classList.remove('active');
+  });
+  document.querySelectorAll('.as-row.as-row-hidden').forEach(function (row) {
+    row.classList.remove('as-row-hidden');
+  });
+
+  if (!isOpen) {
+    expandPanel.classList.add('active');
+    document.querySelectorAll('.as-row').forEach(function (row) {
+      if (row.getAttribute('data-row') !== key) {
+        row.classList.add('as-dimmed');
+      } else {
+        row.classList.remove('as-dimmed');
+        row.classList.add('as-row-hidden');
+      }
+    });
+    const infoCard = document.querySelector('.as-info-card');
+    if (infoCard) infoCard.classList.add('as-dimmed');
+  } else {
+    document.querySelectorAll('.as-row, .as-info-card').forEach(function (el) {
+      el.classList.remove('as-dimmed');
+    });
+  }
+});
+
+
+// Save buttons just close the expand panel and restore state (wire real save logic later)
+document.addEventListener('click', function (e) {
+  const saveBtn = e.target.closest('.as-save-btn[data-save]');
+  if (!saveBtn || saveBtn.hasAttribute('disabled')) return;
+
+  const key = saveBtn.getAttribute('data-save');
+  document.getElementById('as-expand-' + key).classList.remove('active');
+
+  const row = document.querySelector(`.as-row[data-row="${key}"]`);
+  if (row) {
+    const rowText = row.querySelector('.as-row-text');
+    if (rowText) rowText.classList.remove('as-row-text-hidden');
+    row.classList.remove('as-row-collapsed');
+  }
+
+  const actionLink = document.querySelector(`.as-row-action[data-action="${key}"]`);
+  if (actionLink) {
+    const originalText = actionLink.getAttribute('data-original-text');
+    if (originalText) {
+      actionLink.textContent = originalText;
+      actionLink.removeAttribute('data-original-text');
+    }
+  }
+
+  document.querySelectorAll('.as-row, .as-info-card').forEach(function (el) {
+    el.classList.remove('as-dimmed');
+  });
+});
+
+document.addEventListener('click', function (e) {
+  const tab = e.target.closest('.ls-tab[data-lstab]');
+  if (!tab) return;
+  const parent = tab.closest('.as-panel');
+  if (!parent) return;
+
+  parent.querySelectorAll('.ls-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+
+  const tabName = tab.dataset.lstab;
+  const loginContent = parent.querySelector('#asLoginTabContent');
+  const sharedContent = parent.querySelector('#asSharedAccessTabContent');
+  if (loginContent) loginContent.style.display = tabName === 'login' ? 'block' : 'none';
+  if (sharedContent) sharedContent.style.display = tabName === 'sharedAccess' ? 'block' : 'none';
+});
+
+// Only Passkeys "Add" → show confirm modal
+document.addEventListener('click', function (e) {
+  const link = e.target.closest('.as-row-action');
+  if (!link) return;
+
+  const row = link.closest('.as-row');
+  if (!row) return;
+  const label = row.querySelector('.as-row-label')?.textContent?.trim();
+
+  if (label === 'Passkeys') {
+    e.preventDefault();
+    document.getElementById('confirmAccountModal').style.display = 'flex';
+  }
+});
+
+
+// Close confirm modal
+document.getElementById('closeConfirmModal')?.addEventListener('click', function () {
+  document.getElementById('confirmAccountModal').style.display = 'none';
+});
+
+document.addEventListener('click', function (e) {
+  const link = e.target.closest('.as-row-action');
+  if (!link) return;
+  const row = link.closest('.as-row');
+  if (!row) return;
+  const label = row.querySelector('.as-row-label')?.textContent?.trim();
+  if (label === 'Passkeys') {
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById('confirmAccountModal').style.display = 'flex';
+  }
+});
+
+
+// "Create" → hide row, show inline expand
+document.getElementById('asPasswordCreateBtn')?.addEventListener('click', function (e) {
+  e.preventDefault();
+  document.getElementById('asPasswordRow').style.display = 'none';
+  document.getElementById('asPasswordExpand').style.display = 'block';
+});
+
+// "Cancel" → show row, hide expand
+document.getElementById('asPasswordCancelBtn')?.addEventListener('click', function (e) {
+  e.preventDefault();
+  document.getElementById('asPasswordExpand').style.display = 'none';
+  document.getElementById('asPasswordRow').style.display = 'flex';
+  document.getElementById('newPasswordInput').value = '';
+  document.getElementById('confirmPasswordInput').value = '';
+});
+
+// "Update password"
+document.getElementById('updatePasswordBtn')?.addEventListener('click', function () {
+  const np = document.getElementById('newPasswordInput').value;
+  const cp = document.getElementById('confirmPasswordInput').value;
+  if (!np || !cp) { alert('Please fill both fields.'); return; }
+  if (np !== cp) { alert('Passwords do not match.'); return; }
+  // success
+  document.getElementById('asPasswordExpand').style.display = 'none';
+  document.getElementById('asPasswordRow').style.display = 'flex';
+  document.querySelector('#asPasswordRow .as-row-value').textContent = 'Added';
+  document.querySelector('#asPasswordRow .as-row-action').textContent = 'Edit';
+  document.getElementById('newPasswordInput').value = '';
+  document.getElementById('confirmPasswordInput').value = '';
+});
+
+
+document.getElementById('asRequestDataOpen')?.addEventListener('click', function () {
+  document.querySelectorAll('.as-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('asRequestDataPanel').classList.add('active');
+});
+
+document.getElementById('asRequestDataBack')?.addEventListener('click', function () {
+  document.querySelectorAll('.as-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('asPrivacyPanel').classList.add('active');
+});
+
+function asCheckRequestDataFormValid() {
+  const country = document.getElementById('asRequestCountry').value;
+  const format = document.getElementById('asRequestFormat').value;
+  const btn = document.getElementById('asRequestDataSubmitBtn');
+  btn.disabled = !(country && format);
+}
+document.getElementById('asRequestCountry')?.addEventListener('change', asCheckRequestDataFormValid);
+document.getElementById('asRequestFormat')?.addEventListener('change', asCheckRequestDataFormValid);
+
+
+document.addEventListener('click', function (e) {
+  const tab = e.target.closest('.ls-tab[data-nstab]');
+  if (!tab) return;
+  const parent = tab.closest('.as-panel');
+  if (!parent) return;
+
+  parent.querySelectorAll('.ls-tab[data-nstab]').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+
+  const tabName = tab.dataset.nstab;
+  const offersContent = parent.querySelector('#asNotifOffersTab');
+  const accountContent = parent.querySelector('#asNotifAccountTab');
+  if (offersContent) offersContent.style.display = tabName === 'offers' ? 'block' : 'none';
+  if (accountContent) accountContent.style.display = tabName === 'account' ? 'block' : 'none';
+});
+
+const notifEditData = {
+  'Recognition and achievements': {
+    sub: 'Get recognised for reaching hosting milestones and Superhost status.',
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false },
+      { label: 'Phone calls', checked: false }
+    ]
+  },
+  'Insights and tips': {
+    sub: 'Reach your hosting goals with data-backed tips and insights.',
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false },
+      { label: 'Phone calls', checked: false }
+    ]
+  },
+  'Pricing trends and suggestions': {
+    sub: 'Optimise your price with data-backed tips and insights.',
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false },
+      { label: 'Phone calls', checked: false }
+    ]
+  },
+  'Hosting perks': {
+    sub: 'Take advantage of Airbnb perks like discounts on partner products and special promotions.',
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false },
+      { label: 'Phone calls', checked: false }
+    ]
+  },
+  'News and updates': {
+    sub: 'Be first to know about new tools and changes to the app and our service.',
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false },
+      { label: 'Phone calls', checked: false }
+    ]
+  },
+  'Local laws and regulations': {
+    sub: 'Get updates on short-term rental laws in your area.',
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false },
+      { label: 'Phone calls', checked: false }
+    ]
+  },
+  'Inspiration and offers': {
+    sub: 'Inspiring stays, experiences, and deals.',
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false }
+    ]
+  },
+  'Trip planning': {
+    sub: 'Personalised recommendations for your trip.',
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false }
+    ]
+  },
+  'News and programmes': {
+    sub: 'Stay in the know about brand-new programmes and announcements.',
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false }
+    ]
+  },
+  'Feedback': {
+    sub: "Let us know how we're doing and how we can improve.",
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false }
+    ]
+  },
+  'Travel regulations': {
+    sub: 'Travel smart with updates about regulations.',
+    channels: [
+      { label: 'Email', checked: false },
+      { label: 'SMS', checked: false }
+    ]
+  },
+
+  // ===== ACCOUNT TAB =====
+  'Account activity': {
+    sub: 'Stay on top of your reservations, account activity, and legal info, such as our Terms of Service.',
+    channels: [
+      { label: 'Email', checked: true, disabled: true },
+      { label: 'SMS', checked: false }
+    ]
+  },
+  'Listing activity': {
+    sub: 'Stay organised with notifications about all your bookings.',
+    channels: [
+      { label: 'Email', checked: true, disabled: true },
+      { label: 'SMS', checked: true }
+    ]
+  },
+  'Guest policies': {
+    sub: 'Keep up to date on important info about using Airbnb.',
+    channels: [
+      { label: 'Email', checked: true, disabled: true },
+      { label: 'SMS', checked: false }
+    ]
+  },
+  'Host policies': {
+    sub: 'Get updates about changes to Airbnb rules and policies, plus tax and regulatory updates.',
+    channels: [
+      { label: 'Email', checked: true, disabled: true },
+      { label: 'SMS', checked: false }
+    ]
+  },
+  'Reminders': {
+    sub: 'Never miss important reminders about your reservations and account activity.',
+    channels: [
+      { label: 'Email', checked: true },
+      { label: 'SMS', checked: false }
+    ]
+  },
+  'Messages': {
+    sub: 'Never miss important messages from your Hosts or guests.',
+    channels: [
+      { label: 'Email', checked: true },
+      { label: 'SMS', checked: false }
+    ]
+  }
+};
+
+document.addEventListener('click', function (e) {
+  const editLink = e.target.closest('.as-notif-edit');
+  if (!editLink) return;
+  e.preventDefault();
+
+  const item = editLink.closest('.as-notif-item');
+  const label = item.querySelector('.as-notif-label').textContent.trim();
+  const data = notifEditData[label];
+  if (!data) return;
+
+  document.getElementById('notifEditModalTitle').textContent = label;
+  document.getElementById('notifEditModalSub').textContent = data.sub;
+
+  const togglesWrap = document.getElementById('notifEditModalToggles');
+  togglesWrap.innerHTML = '';
+  data.channels.forEach(function (channel) {
+    const row = document.createElement('div');
+    row.className = 'notif-modal-toggle-row';
+    const checkedAttr = channel.checked ? 'checked' : '';
+    const disabledAttr = channel.disabled ? 'disabled' : '';
+    const labelClass = channel.disabled ? 'notif-modal-toggle-label notif-modal-toggle-label-disabled' : 'notif-modal-toggle-label';
+    row.innerHTML = `
+      <span class="${labelClass}">${channel.label}</span>
+      <label class="as-toggle">
+        <input type="checkbox" ${checkedAttr} ${disabledAttr}>
+        <span class="as-toggle-slider"></span>
+      </label>
+    `;
+    togglesWrap.appendChild(row);
+  });
+
+  document.getElementById('notifEditModal').style.display = 'flex';
+});
+
+document.getElementById('notifEditModalClose')?.addEventListener('click', function () {
+  document.getElementById('notifEditModal').style.display = 'none';
+});
+
+
+document.addEventListener('click', function (e) {
+  const tab = e.target.closest('.ls-tab[data-taxtab]');
+  if (!tab) return;
+  const parent = tab.closest('.as-panel');
+  if (!parent) return;
+
+  parent.querySelectorAll('.ls-tab[data-taxtab]').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+
+  const tabName = tab.dataset.taxtab;
+  const taxpayersContent = parent.querySelector('#asTaxTaxpayersTab');
+  const documentsContent = parent.querySelector('#asTaxDocumentsTab');
+  if (taxpayersContent) taxpayersContent.style.display = tabName === 'taxpayers' ? 'block' : 'none';
+  if (documentsContent) documentsContent.style.display = tabName === 'documents' ? 'block' : 'none';
+});
+
+
+// ===== Open flows from Taxes panel buttons =====
+document.getElementById('openTaxInfoFlowBtn')?.addEventListener('click', function () {
+  document.getElementById('taxInfoFlow').style.display = 'flex';
+});
+document.getElementById('openVatFlowBtn')?.addEventListener('click', function () {
+  document.getElementById('vatFlow').style.display = 'flex';
+});
+
+// ===== Open tax info modal =====
+document.getElementById('openTaxInfoFlowBtn')?.addEventListener('click', function () {
+  document.getElementById('taxInfoModal').style.display = 'flex';
+});
+
+document.getElementById('openVatFlowBtn')?.addEventListener('click', function () {
+  document.getElementById('vatFlow').style.display = 'flex';
+});
+
+// ===== TAX INFO MODAL STEPS =====
+function taxInfoGoToStep(stepId) {
+  document.querySelectorAll('#taxInfoModal .tax-flow-step').forEach(s => s.classList.remove('active'));
+  document.getElementById(stepId).classList.add('active');
+  taxInfoUpdateNextState();
+}
+
+function taxInfoUpdateNextState() {
+  const step1Active = document.getElementById('taxInfoStep1').classList.contains('active');
+  const nextBtn = document.getElementById('taxInfoNextBtn');
+  if (step1Active) {
+    nextBtn.disabled = !document.querySelector('input[name="taxInfoCountry"]:checked');
+    nextBtn.textContent = 'Continue';
+  } else {
+    nextBtn.disabled = !document.querySelector('input[name="taxInfoForm"]:checked');
+    nextBtn.textContent = 'Continue';
+  }
+}
+
+document.querySelectorAll('input[name="taxInfoCountry"], input[name="taxInfoForm"]').forEach(function (input) {
+  input.addEventListener('change', taxInfoUpdateNextState);
+});
+
+document.getElementById('taxInfoNextBtn').addEventListener('click', function () {
+  const step1Active = document.getElementById('taxInfoStep1').classList.contains('active');
+  if (step1Active) {
+    taxInfoGoToStep('taxInfoStep2');
+  } else {
+    document.getElementById('taxInfoModal').style.display = 'none';
+    taxInfoGoToStep('taxInfoStep1');
+    document.querySelectorAll('input[name="taxInfoCountry"], input[name="taxInfoForm"]').forEach(i => i.checked = false);
+  }
+});
+
+function taxInfoCloseModal() {
+  document.getElementById('taxInfoModal').style.display = 'none';
+  taxInfoGoToStep('taxInfoStep1');
+  document.querySelectorAll('input[name="taxInfoCountry"], input[name="taxInfoForm"]').forEach(i => i.checked = false);
+}
+document.getElementById('taxInfoModalClose').addEventListener('click', taxInfoCloseModal);
+document.getElementById('taxInfoCancelBtn').addEventListener('click', taxInfoCloseModal);
+
+// ===== VAT custom country dropdown =====
+document.getElementById('vatCountryDropdownBtn')?.addEventListener('click', function (e) {
+  e.stopPropagation();
+  document.getElementById('vatCountryDropdownList').classList.toggle('open');
+});
+
+document.getElementById('vatCountryDropdownList')?.addEventListener('click', function (e) {
+  const item = e.target.closest('.tax-dropdown-item');
+  if (!item) return;
+
+  document.querySelectorAll('#vatCountryDropdownList .tax-dropdown-item').forEach(i => i.classList.remove('selected'));
+  item.classList.add('selected');
+
+  document.getElementById('vatCountryDropdownLabel').textContent = item.dataset.value;
+  document.getElementById('vatCountryDropdownList').classList.remove('open');
+
+  // keep a hidden value in sync for the existing validation code
+  vatSelectedCountry = item.dataset.value;
+  vatUpdateSubmitState();
+});
+
+document.addEventListener('click', function () {
+  document.getElementById('vatCountryDropdownList')?.classList.remove('open');
+});
+
+let vatSelectedCountry = '';
+
+// ===== VAT FLOW =====
+function vatGoToStep(stepId) {
+  document.querySelectorAll('#vatFlow .tax-flow-step').forEach(s => s.classList.remove('active'));
+  document.getElementById(stepId).classList.add('active');
+  document.getElementById('vatBackBtn').style.visibility = stepId === 'vatStep1' ? 'hidden' : 'visible';
+  vatUpdateSubmitState();
+}
+
+function vatUpdateSubmitState() {
+  const step1Active = document.getElementById('vatStep1').classList.contains('active');
+  const btn = document.getElementById('vatSubmitBtn');
+  if (step1Active) {
+    btn.disabled = !vatSelectedCountry;
+    btn.textContent = 'Next';
+  } else {
+    const name = document.getElementById('vatTaxpayerName').value.trim();
+    const vatId = document.getElementById('vatIdNumber').value.trim();
+    const line1 = document.getElementById('vatAddressLine1').value.trim();
+    btn.disabled = !(name && vatId && line1);
+    btn.textContent = 'Submit';
+  }
+}
+
+
+['vatTaxpayerName', 'vatIdNumber', 'vatAddressLine1', 'vatCity', 'vatPostcode'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', vatUpdateSubmitState);
+});
+
+// Sync the address country display with the Step 1 selection when entering Step 2
+document.getElementById('vatSubmitBtn').addEventListener('click', function () {
+  const step1Active = document.getElementById('vatStep1').classList.contains('active');
+  if (step1Active) {
+    document.getElementById('vatAddressCountryLabel').textContent = vatSelectedCountry;
+    vatGoToStep('vatStep2');
+  } else {
+    document.getElementById('vatFlow').style.display = 'none';
+    vatGoToStep('vatStep1');
+  }
+});
+
+document.getElementById('vatBackBtn').addEventListener('click', function () {
+  vatGoToStep('vatStep1');
+});
+
+document.getElementById('vatExitBtn').addEventListener('click', function () {
+  document.getElementById('vatFlow').style.display = 'none';
+  vatGoToStep('vatStep1');
+});
+
+document.addEventListener('click', function (e) {
+  const tab = e.target.closest('.ls-tab[data-paytab]');
+  if (!tab) return;
+  const parent = tab.closest('.as-panel');
+  if (!parent) return;
+
+  parent.querySelectorAll('.ls-tab[data-paytab]').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+
+  const tabName = tab.dataset.paytab;
+  const map = {
+    payments: 'asPayPaymentsTab',
+    payouts: 'asPayPayoutsTab',
+    servicefee: 'asPayServiceFeeTab',
+    donations: 'asPayDonationsTab'
+  };
+  Object.values(map).forEach(function (id) {
+    const el = parent.querySelector('#' + id);
+    if (el) el.style.display = 'none';
+  });
+  const active = parent.querySelector('#' + map[tabName]);
+  if (active) active.style.display = 'block';
+});
+
+// Enable Service fee Save button once a different option is picked
+document.querySelectorAll('input[name="serviceFeeOption"]').forEach(function (input) {
+  input.addEventListener('change', function () {
+    document.getElementById('serviceFeeSaveBtn').disabled = false;
+  });
+});
+
+// Enable Donation Save button once a percentage is picked
+document.querySelectorAll('input[name="donationPct"]').forEach(function (input) {
+  input.addEventListener('change', function () {
+    document.getElementById('donationSaveBtn').disabled = false;
+  });
+});
+
+// FAQ rows toggle chevron direction (visual only for now)
+document.addEventListener('click', function (e) {
+  const row = e.target.closest('.as-faq-row');
+  if (!row) return;
+  const icon = row.querySelector('i');
+  icon.classList.toggle('bi-chevron-down');
+  icon.classList.toggle('bi-chevron-up');
+});
+
+document.getElementById('openBookingSetupModalBtn')?.addEventListener('click', function () {
+  document.getElementById('bookingSetupModal').style.display = 'flex';
+});
+
+document.getElementById('bookingSetupModalClose')?.addEventListener('click', function () {
+  document.getElementById('bookingSetupModal').style.display = 'none';
+});
+
+// Enable "Add work email" once a valid-looking email is typed
+document.getElementById('workEmailInput')?.addEventListener('input', function () {
+  const val = this.value.trim();
+  document.getElementById('addWorkEmailBtn').disabled = !(val.includes('@') && val.includes('.'));
+});
+
+// Enable Save/Copy on custom profile URL once something is typed
+document.getElementById('customProfileUrlInput')?.addEventListener('input', function () {
+  const hasValue = this.value.trim().length > 0;
+  document.getElementById('proUrlSaveBtn').disabled = !hasValue;
+  document.getElementById('proUrlCopyBtn').disabled = !hasValue;
+});
+
+document.getElementById('proUrlCopyBtn')?.addEventListener('click', function () {
+  const val = document.getElementById('customProfileUrlInput').value.trim();
+  if (val) {
+    navigator.clipboard.writeText('Airbnb.co.in/p/' + val);
+  }
+});
+
