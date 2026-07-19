@@ -716,6 +716,13 @@ $(document).on("click", "#helpCentreItem", function () {
   $("body").css("overflow", "hidden");
 });
 
+// Help Centre (logged in)
+$(document).on("click", "#helpCentreItemLoggedIn", function () {
+  $("#menuDropdownLoggedIn").removeClass("open");
+  $("#helpCenter").show();
+  $("body").css("overflow", "hidden");
+});
+
 // Help Centre login button
 $("#helpLoginBtn").on("click", function () {
   $("#helpCenter").hide();
@@ -2883,3 +2890,540 @@ document.getElementById('proUrlCopyBtn')?.addEventListener('click', function () 
   }
 });
 
+/* ============================================
+   BECOME A HOST FLOW
+============================================ */
+const HF_STRUCTURE_TYPES = [
+  ["bi-house", "House"], ["bi-building", "Flat/apartment"], ["bi-archive", "Barn"],
+  ["bi-cup", "Bed & breakfast"], ["bi-water", "Boat"], ["bi-shield", "Cabin"],
+  ["bi-truck", "Campervan/motorhome"], ["bi-columns", "Casa particular"], ["bi-bank2", "Castle"],
+  ["bi-triangle", "Cave"], ["bi-box-seam", "Container"], ["bi-house-door", "Cycladic home"],
+  ["bi-house-gear", "Dammuso"], ["bi-house-door", "Dome"], ["bi-tree", "Earth home"],
+  ["bi-flower1", "Farm"], ["bi-house-heart", "Guest house"], ["bi-building", "Hotel"],
+  ["bi-water", "Houseboat"], ["bi-house", "Minsu"], ["bi-house-door", "Riad"],
+  ["bi-house", "Ryokan"], ["bi-house-door", "Shepherd's hut"], ["bi-triangle", "Tent"],
+  ["bi-house-door", "Tiny home"], ["bi-building", "Tower"], ["bi-tree", "Tree house"],
+  ["bi-house", "Trullo"], ["bi-house-gear", "Windmill"], ["bi-house-door", "Yurt"]
+];
+
+const hfState = {
+  step: "intro1",
+  structure: null,
+  privacy: null,
+  guests: 4,
+  bedrooms: 1,
+  beds: 1,
+  bathrooms: 1
+};
+
+
+function hfFormatToday() {
+  const d = new Date();
+  const day = d.getDate();
+  const month = d.toLocaleString('en-GB', { month: 'long' });
+  const year = d.getFullYear();
+  return `${day} ${month} ${year}`;
+}
+
+function hfBuildStructureGrid() {
+  const grid = document.getElementById('hfStructureGrid');
+  grid.innerHTML = '';
+  HF_STRUCTURE_TYPES.forEach(([icon, name]) => {
+    const card = document.createElement('div');
+    card.className = 'hf-type-card';
+    card.dataset.value = name;
+    card.innerHTML = `<i class="bi ${icon}"></i><span>${name}</span>`;
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.hf-type-card.selected').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      hfState.structure = name;
+      hfUpdateNextState();
+    });
+    grid.appendChild(card);
+  });
+}
+
+function hfOpenFlow() {
+  document.getElementById('hostFlowOverlay').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  document.getElementById('hfListingDate').textContent = `Your listing started on ${hfFormatToday()}`;
+  document.getElementById('hfWelcome').style.display = 'block';
+  document.getElementById('hfStepFlow').style.display = 'none';
+}
+
+function hfCloseFlow() {
+  document.getElementById('hostFlowOverlay').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+
+
+const HF_STEPS = [
+  "intro1", "structure", "privacy-type", "location", "precise-location", "basics",
+  "intro2", "amenities", "photos", "title", "highlights", "description",
+  "instant-book", "pricing", "discount", "legal", "know-your-customer"
+];
+const HF_STEP_GROUPS = {
+  "intro1":0,"structure":0,"privacy-type":0,"location":0,"precise-location":0,"basics":0,
+  "intro2":1,"amenities":1,"photos":1,"title":1,"highlights":1,"description":1,
+  "instant-book":2,"pricing":2,"discount":2,"legal":2,"know-your-customer":2
+};
+
+// ---- Amenities data ----
+const HF_AMENITIES = {
+  "Basics": [
+    ["bi-snow2", "Air conditioning"], ["bi-basket2", "Essentials", "Towels, bed sheets, soap and toilet paper"],
+    ["bi-box", "Fridge"], ["bi-thermometer-half", "Heating"], ["bi-droplet-half", "Hot water"],
+    ["bi-cup-hot", "Kitchen"], ["bi-tv", "TV"], ["bi-arrow-repeat", "Tumble dryer"],
+    ["bi-arrow-repeat", "Washing machine"], ["bi-wifi", "Wifi"]
+  ],
+  "Popular": [
+    ["bi-cup", "Coffee maker"], ["bi-egg-fried", "Cooking basics", "Pots and pans, oil, salt and pepper"],
+    ["bi-wind", "Hairdryer"], ["bi-bookmark", "Hangers"], ["bi-lightning", "Iron"], ["bi-droplet", "Shampoo"]
+  ],
+  "Features": [
+    ["bi-app", "Cot"], ["bi-laptop", "Dedicated workspace"], ["bi-ev-front", "EV charger"],
+    ["bi-p-square", "Free parking on premises"], ["bi-bicycle", "Gym"], ["bi-droplet-fill", "Hot tub"],
+    ["bi-fire", "Indoor fireplace"], ["bi-umbrella", "Outdoor furniture"], ["bi-water", "Pool"]
+  ],
+  "Location": [
+    ["bi-tsunami", "Beach access"], ["bi-water", "Waterfront"]
+  ],
+  "Safety": [
+    ["bi-shield-exclamation", "Carbon monoxide alarm"], ["bi-fire", "Smoke alarm"]
+  ]
+};
+const hfSelectedAmenities = new Set();
+
+function hfBuildAmenities() {
+  const wrap = document.getElementById('hfAmenitiesWrap');
+  wrap.innerHTML = '';
+  Object.entries(HF_AMENITIES).forEach(([section, items]) => {
+    const title = document.createElement('h2');
+    title.className = 'hf-amenity-section-title';
+    title.textContent = section;
+    wrap.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'hf-amenity-grid';
+    items.forEach(([icon, name, sub]) => {
+      const card = document.createElement('div');
+      card.className = 'hf-amenity-card';
+      card.dataset.name = name;
+      card.innerHTML = `<i class="bi ${icon}"></i><span class="hf-amenity-name">${name}</span>${sub ? `<span class="hf-amenity-sub">${sub}</span>` : ''}`;
+      card.addEventListener('click', () => {
+        card.classList.toggle('selected');
+        if (card.classList.contains('selected')) hfSelectedAmenities.add(name);
+        else hfSelectedAmenities.delete(name);
+      });
+      grid.appendChild(card);
+    });
+    wrap.appendChild(grid);
+  });
+}
+
+// ---- Photos ----
+let hfPhotos = []; // array of object URLs
+let hfPendingUploadFiles = [];
+
+function hfRenderPhotos() {
+  const empty = document.getElementById('hfPhotoEmpty');
+  const grid = document.getElementById('hfPhotoGrid');
+  const title = document.getElementById('hfPhotosTitle');
+  const desc = document.getElementById('hfPhotosDesc');
+
+  if (hfPhotos.length === 0) {
+    empty.style.display = 'block';
+    grid.style.display = 'none';
+    title.textContent = "Add some photos of your house";
+    desc.textContent = "You'll need 5 photos to get started. You can add more or make changes later.";
+  } else {
+    empty.style.display = 'none';
+    grid.style.display = 'grid';
+    title.textContent = hfPhotos.length < 5 ? "Choose at least 5 photos" : "Choose at least 5 photos";
+    desc.textContent = "Drag to reorder";
+
+    grid.innerHTML = '';
+    hfPhotos.forEach((url, i) => {
+      const tile = document.createElement('div');
+      tile.className = 'hf-photo-tile';
+      tile.innerHTML = `
+        ${i === 0 ? '<div class="hf-photo-cover-badge">Cover Photo</div>' : ''}
+        <img src="${url}" alt="">
+        <div class="hf-photo-tile-menu"><i class="bi bi-three-dots"></i></div>
+      `;
+      grid.appendChild(tile);
+    });
+    const addTile = document.createElement('div');
+    addTile.className = 'hf-photo-add-more-tile';
+    addTile.innerHTML = `<i class="bi bi-plus-lg" style="font-size:20px;"></i><span>Add more</span>`;
+    addTile.addEventListener('click', hfOpenUploadModal);
+    grid.appendChild(addTile);
+  }
+  hfUpdateNextState();
+}
+
+function hfOpenUploadModal() {
+  hfPendingUploadFiles = [];
+  document.getElementById('hfUploadModalOverlay').style.display = 'flex';
+  document.getElementById('hfUploadSelectedCount').textContent = 'No items selected';
+  document.getElementById('hfUploadUploadBtn').disabled = true;
+}
+function hfCloseUploadModal() {
+  document.getElementById('hfUploadModalOverlay').style.display = 'none';
+}
+
+document.getElementById('hfAddPhotosBtn').addEventListener('click', hfOpenUploadModal);
+document.getElementById('hfUploadModalClose').addEventListener('click', hfCloseUploadModal);
+document.getElementById('hfUploadDoneBtn').addEventListener('click', hfCloseUploadModal);
+document.getElementById('hfUploadModalAddMore').addEventListener('click', () => document.getElementById('hfPhotoFileInput').click());
+document.getElementById('hfUploadBrowseBtn').addEventListener('click', () => document.getElementById('hfPhotoFileInput').click());
+
+document.getElementById('hfPhotoFileInput').addEventListener('change', function () {
+  hfPendingUploadFiles = Array.from(this.files);
+  document.getElementById('hfUploadSelectedCount').textContent = `${hfPendingUploadFiles.length} item(s) selected`;
+  document.getElementById('hfUploadUploadBtn').disabled = hfPendingUploadFiles.length === 0;
+});
+
+document.getElementById('hfUploadUploadBtn').addEventListener('click', function () {
+  hfPendingUploadFiles.forEach(file => {
+    hfPhotos.push(URL.createObjectURL(file));
+  });
+  hfPendingUploadFiles = [];
+  document.getElementById('hfPhotoFileInput').value = '';
+  hfCloseUploadModal();
+  hfRenderPhotos();
+});
+
+// drag and drop
+const hfDropzone = document.getElementById('hfUploadDropzone');
+hfDropzone.addEventListener('dragover', e => { e.preventDefault(); hfDropzone.style.borderColor = '#222'; });
+hfDropzone.addEventListener('dragleave', () => { hfDropzone.style.borderColor = '#ddd'; });
+hfDropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  hfDropzone.style.borderColor = '#ddd';
+  hfPendingUploadFiles = Array.from(e.dataTransfer.files);
+  document.getElementById('hfUploadSelectedCount').textContent = `${hfPendingUploadFiles.length} item(s) selected`;
+  document.getElementById('hfUploadUploadBtn').disabled = hfPendingUploadFiles.length === 0;
+});
+
+// ---- Title ----
+document.getElementById('hfTitleInput').addEventListener('input', function () {
+  document.getElementById('hfTitleCharCount').textContent = this.value.length;
+  hfUpdateNextState();
+});
+
+// ---- Highlights ----
+const HF_HIGHLIGHTS = [
+  ["bi-emoji-smile", "Peaceful"], ["bi-lamp", "Unique"], ["bi-people", "Family-friendly"],
+  ["bi-building", "Stylish"], ["bi-geo-alt", "Central"], ["bi-arrows-angle-expand", "Spacious"]
+];
+const hfSelectedHighlights = new Set();
+function hfBuildHighlights() {
+  const grid = document.getElementById('hfHighlightsGrid');
+  grid.innerHTML = '';
+  HF_HIGHLIGHTS.forEach(([icon, name]) => {
+    const pill = document.createElement('div');
+    pill.className = 'hf-highlight-pill';
+    pill.innerHTML = `<i class="bi ${icon}"></i><span>${name}</span>`;
+    pill.addEventListener('click', () => {
+      if (pill.classList.contains('selected')) {
+        pill.classList.remove('selected');
+        hfSelectedHighlights.delete(name);
+      } else if (hfSelectedHighlights.size < 2) {
+        pill.classList.add('selected');
+        hfSelectedHighlights.add(name);
+      }
+    });
+    grid.appendChild(pill);
+  });
+}
+
+// ---- Description ----
+document.getElementById('hfDescriptionInput').addEventListener('input', function () {
+  document.getElementById('hfDescCharCount').textContent = this.value.length;
+  hfUpdateNextState();
+});
+
+
+function hfRenderStep() {
+  document.querySelectorAll('.hf-step').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.hf-step[data-step="${hfState.step}"]`).classList.add('active');
+
+  const idx = HF_STEPS.indexOf(hfState.step);
+  document.getElementById('hfBackBtn').disabled = idx === 0;
+
+  const currentGroup = HF_STEP_GROUPS[hfState.step];
+  const segs = document.querySelectorAll('.hf-progress-seg');
+  segs.forEach((seg, i) => {
+    if (i < currentGroup) {
+      seg.classList.add('filled');
+      seg.style.width = '100%'; // fully filled past groups
+    } else if (i === currentGroup) {
+      // partial fill within current group based on position in HF_STEPS
+      const groupStepIndices = HF_STEPS.filter(s => HF_STEP_GROUPS[s] === currentGroup);
+      const posInGroup = groupStepIndices.indexOf(hfState.step);
+      const pct = ((posInGroup + 1) / groupStepIndices.length) * 100;
+      seg.classList.add('filled');
+      seg.style.setProperty('--fill-pct', pct + '%');
+      seg.style.background = `linear-gradient(to right, #222 ${pct}%, #ddd ${pct}%)`;
+    } else {
+      seg.classList.remove('filled');
+      seg.style.background = '#ddd';
+    }
+  });
+
+  hfUpdateNextState();
+  window.scrollTo(0, 0);
+}
+
+function hfUpdateNextState() {
+  const nextBtn = document.getElementById('hfNextBtn');
+  if (hfState.step === "structure") {
+    nextBtn.disabled = !hfState.structure;
+  } else if (hfState.step === "privacy-type") {
+    nextBtn.disabled = !hfState.privacy;
+  } else if (hfState.step === "photos") {
+    nextBtn.disabled = hfPhotos.length < 5;
+  } else if (hfState.step === "title") {
+    nextBtn.disabled = document.getElementById('hfTitleInput').value.trim().length === 0;
+  } else if (hfState.step === "description") {
+    nextBtn.disabled = document.getElementById('hfDescriptionInput').value.trim().length === 0;
+  } else if (hfState.step === "know-your-customer") {
+    nextBtn.disabled = false; // or add real validation later
+  }
+  else {
+    nextBtn.disabled = false;
+  }
+}
+
+function hfGoToStepFlow() {
+  document.getElementById('hfWelcome').style.display = 'none';
+  document.getElementById('hfStepFlow').style.display = 'block';
+  hfState.step = "intro1";
+  hfBuildStructureGrid();
+  hfBuildAmenities();
+  hfBuildHighlights();
+  hfBuildDiscounts();
+  hfRenderPhotos();
+  hfRecalcPricing();
+  hfRenderStep();
+}
+
+document.getElementById('hfCreateNewListing').addEventListener('click', hfGoToStepFlow);
+document.getElementById('hfFinishListingCard').addEventListener('click', hfGoToStepFlow);
+document.getElementById('hfExitBtn').addEventListener('click', hfCloseFlow);
+document.getElementById('hfSaveExitBtn').addEventListener('click', hfCloseFlow);
+
+
+document.getElementById('hfBackBtn').addEventListener('click', () => {
+  const idx = HF_STEPS.indexOf(hfState.step);
+  if (idx > 0) {
+    hfState.step = HF_STEPS[idx - 1];
+    hfRenderStep();
+  }
+});
+
+document.getElementById('hfNextBtn').addEventListener('click', () => {
+  const idx = HF_STEPS.indexOf(hfState.step);
+  if (idx < HF_STEPS.length - 1) {
+    hfState.step = HF_STEPS[idx + 1];
+    hfRenderStep();
+  } else {
+    hfCloseFlow();
+    hfOpenHostingListingPage();
+  }
+});
+
+// Privacy type selection
+document.querySelectorAll('.hf-privacy-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.hf-privacy-card.selected').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    hfState.privacy = card.dataset.value;
+    hfUpdateNextState();
+  });
+});
+// default select "entire place" like the screenshot shows it pre-selected
+document.querySelector('.hf-privacy-card[data-value="entire"]').classList.add('selected');
+hfState.privacy = "entire";
+
+// Counters
+const HF_COUNT_MIN = { guests: 1, bedrooms: 0, beds: 1, bathrooms: 0.5 };
+document.querySelectorAll('.hf-counter-row').forEach(row => {
+  const key = row.dataset.count;
+  const valEl = row.querySelector('.hf-counter-val');
+  const minusBtn = row.querySelector('.hf-minus');
+  const plusBtn = row.querySelector('.hf-plus');
+
+  function refresh() {
+    valEl.textContent = hfState[key];
+    minusBtn.disabled = hfState[key] <= HF_COUNT_MIN[key];
+  }
+
+  minusBtn.addEventListener('click', () => {
+    if (hfState[key] > HF_COUNT_MIN[key]) {
+      hfState[key] -= 1;
+      refresh();
+    }
+  });
+  plusBtn.addEventListener('click', () => {
+    hfState[key] += 1;
+    refresh();
+  });
+  refresh();
+});
+
+// Precise location toggle (visual only, no logic needed downstream yet)
+document.getElementById('hfPreciseToggle').addEventListener('change', function () {
+  // hfState.preciseLocation = this.checked;
+});
+
+// Wire up the trigger from the logged-in menu
+document.getElementById('becomeHostMenuItemLoggedIn').addEventListener('click', function () {
+  menuDropdownLoggedIn.classList.remove('open');
+  hfOpenFlow();
+});
+
+
+// ---- Booking settings ----
+document.querySelectorAll('.hf-booking-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.hf-booking-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    hfState.bookingSetting = card.dataset.value;
+  });
+});
+
+// ---- Pricing state ----
+const hfPricing = { base: 1680, weekendPct: 5 };
+const SERVICE_FEE_RATE = 0.141;
+
+function hfFormatMoney(n) { return Math.round(n).toLocaleString('en-IN'); }
+
+function hfRecalcPricing() {
+  document.getElementById('hfBasePriceDisplay').textContent = hfFormatMoney(hfPricing.base);
+  const weekendAmt = hfPricing.base * (1 + hfPricing.weekendPct / 100);
+  document.getElementById('hfWeekendPctDisplay').textContent = (hfPricing.weekendPct >= 0 ? '+' : '') + hfPricing.weekendPct + '%';
+  document.getElementById('hfWeekendAmtDisplay').textContent = `₹${hfFormatMoney(weekendAmt)} for Fri and Sat`;
+}
+
+document.getElementById('hfBasePriceCard').addEventListener('click', () => {
+  document.getElementById('hfBasePriceModalOverlay').style.display = 'flex';
+  document.getElementById('hfBasePriceStepper').style.display = 'none';
+  hfSyncBasePriceModal();
+});
+document.getElementById('hfBasePriceModalClose').addEventListener('click', () => {
+  document.getElementById('hfBasePriceModalOverlay').style.display = 'none';
+});
+document.getElementById('hfBasePriceDone').addEventListener('click', () => {
+  document.getElementById('hfBasePriceModalOverlay').style.display = 'none';
+  hfRecalcPricing();
+});
+document.getElementById('hfBasePriceEditBtn').addEventListener('click', () => {
+  document.getElementById('hfBasePriceStepper').style.display = 'flex';
+});
+document.getElementById('hfBasePriceMinus').addEventListener('click', () => {
+  hfPricing.base = Math.max(500, hfPricing.base - 50);
+  hfSyncBasePriceModal();
+});
+document.getElementById('hfBasePricePlus').addEventListener('click', () => {
+  hfPricing.base += 50;
+  hfSyncBasePriceModal();
+});
+document.getElementById('hfGuestPriceToggle').addEventListener('click', () => {
+  const box = document.getElementById('hfPriceBreakdownBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+});
+function hfSyncBasePriceModal() {
+  document.getElementById('hfBasePriceModalVal').textContent = hfFormatMoney(hfPricing.base);
+  document.getElementById('hfBasePriceStepperVal').textContent = hfFormatMoney(hfPricing.base);
+  const fee = hfPricing.base * SERVICE_FEE_RATE;
+  const guestPrice = hfPricing.base + fee;
+  document.getElementById('hfGuestPriceVal').textContent = hfFormatMoney(guestPrice);
+  document.getElementById('hfBdBase').textContent = hfFormatMoney(hfPricing.base);
+  document.getElementById('hfBdFee').textContent = hfFormatMoney(fee);
+  document.getElementById('hfBdTotal').textContent = hfFormatMoney(guestPrice);
+  document.getElementById('hfBdEarn').textContent = hfFormatMoney(hfPricing.base - hfPricing.base * 0.03);
+}
+
+document.getElementById('hfWeekendCard').addEventListener('click', () => {
+  document.getElementById('hfWeekendModalOverlay').style.display = 'flex';
+  document.getElementById('hfWeekendSlider').value = hfPricing.weekendPct;
+  hfSyncWeekendModal();
+});
+document.getElementById('hfWeekendModalClose').addEventListener('click', () => {
+  document.getElementById('hfWeekendModalOverlay').style.display = 'none';
+});
+document.getElementById('hfWeekendDone').addEventListener('click', () => {
+  document.getElementById('hfWeekendModalOverlay').style.display = 'none';
+  hfRecalcPricing();
+});
+document.getElementById('hfWeekendSlider').addEventListener('input', function () {
+  hfPricing.weekendPct = parseInt(this.value);
+  hfSyncWeekendModal();
+});
+function hfSyncWeekendModal() {
+  const pct = hfPricing.weekendPct;
+  document.getElementById('hfWeekendPctBig').textContent = (pct >= 0 ? '+' : '') + pct + '%';
+  const amt = hfPricing.base * (1 + pct / 100);
+  document.getElementById('hfWeekendAmtBig').textContent = `₹${hfFormatMoney(amt)} for Fri and Sat`;
+}
+
+// ---- Discounts ----
+const HF_DISCOUNTS = [
+  { pct: "20%", title: "New listing promotion", sub: "Offer 20% off your first 3 bookings" },
+  { pct: "6%", title: "Last-minute discount", sub: "For stays booked 14 days or less before arrival" },
+  { pct: "10%", title: "Weekly discount", sub: "For stays of 7 nights or more" },
+  { pct: "20%", title: "Monthly discount", sub: "For stays of 28 nights or more" }
+];
+const hfDiscountsEnabled = new Set(HF_DISCOUNTS.map(d => d.title));
+
+function hfBuildDiscounts() {
+  const list = document.getElementById('hfDiscountList');
+  list.innerHTML = '';
+  HF_DISCOUNTS.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'hf-discount-card';
+    card.innerHTML = `
+      <div class="hf-discount-pct">${d.pct}</div>
+      <div><div class="hf-discount-title">${d.title}</div><div class="hf-discount-sub">${d.sub}</div></div>
+      <div class="hf-discount-check"><i class="bi bi-check-lg"></i></div>
+    `;
+    const check = card.querySelector('.hf-discount-check');
+    check.addEventListener('click', () => {
+      if (hfDiscountsEnabled.has(d.title)) {
+        hfDiscountsEnabled.delete(d.title);
+        check.style.background = '#fff';
+        check.style.border = '1px solid #ddd';
+        check.style.color = '#fff';
+      } else {
+        hfDiscountsEnabled.add(d.title);
+        check.style.background = '#222';
+        check.style.border = 'none';
+        check.style.color = '#fff';
+      }
+    });
+    list.appendChild(card);
+  });
+}
+
+// ---- Know your customer ----
+document.querySelectorAll('.hf-kyc-business-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.hf-kyc-business-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    hfState.hostingAsBusiness = btn.dataset.value;
+  });
+});
+
+// ---- Hosting listing page ----
+function hfOpenHostingListingPage() {
+  document.getElementById('hostingListingPage').style.display = 'block';
+  document.getElementById('hostingListingPhoto').src = hfPhotos[0] || '';
+  document.getElementById('hostingListingTitle').textContent = document.getElementById('hfTitleInput').value || 'Untitled listing';
+  document.getElementById('hostingListingDate').textContent = hfFormatToday();
+}
+document.getElementById('hostingSwitchBack').addEventListener('click', () => {
+  document.getElementById('hostingListingPage').style.display = 'none';
+});
