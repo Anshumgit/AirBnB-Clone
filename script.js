@@ -3424,6 +3424,271 @@ function hfOpenHostingListingPage() {
   document.getElementById('hostingListingTitle').textContent = document.getElementById('hfTitleInput').value || 'Untitled listing';
   document.getElementById('hostingListingDate').textContent = hfFormatToday();
 }
-document.getElementById('hostingSwitchBack').addEventListener('click', () => {
-  document.getElementById('hostingListingPage').style.display = 'none';
+const hostingSwitchBackBtn = document.getElementById('hostingSwitchBack');
+if (hostingSwitchBackBtn) {
+  hostingSwitchBackBtn.addEventListener('click', () => {
+    document.getElementById('hostingListingPage').style.display = 'none';
+  });
+}
+
+
+//conform and pay button (Reserve)
+document.querySelector('.po-reserve-btn').addEventListener('click', cpOpenPage);
+
+function cpOpenPage() {
+  document.getElementById('propertyOverlay').style.display = 'none';
+  document.getElementById('confirmPayPage').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+
+  document.getElementById('cpListingImg').src = document.getElementById('od-main-img').src;
+  document.getElementById('cpListingTitle').textContent = document.getElementById('od-title').textContent;
+  document.getElementById('cpListingRating').textContent = document.getElementById('od-rating2').textContent;
+}
+
+document.getElementById('cpBackBtn').addEventListener('click', () => {
+  document.getElementById('confirmPayPage').style.display = 'none';
+  document.getElementById('propertyOverlay').style.display = 'block';
 });
+
+
+//
+// ---- Step 2 (Proceed to payment) opens after step 1 ----
+document.getElementById('cpNextBtn').addEventListener('click', function () {
+  document.querySelector('.cp-step-card').innerHTML = `
+    <h3>1. Add a profile photo</h3>
+    <div class="cp-info-row" style="border:none; padding:0; margin:0;">
+      <div><div class="cp-info-label">Added successfully</div></div>
+      <button class="cp-change-btn">Change</button>
+    </div>
+  `;
+  const nextCard = document.querySelectorAll('.cp-step-card')[1];
+  nextCard.classList.remove('cp-step-collapsed');
+  nextCard.innerHTML = `
+    <h3>2. Proceed to payment</h3>
+    <p class="cp-step-desc">You'll be directed to Razorpay to complete payment.</p>
+    <hr class="cp-divider">
+    <p style="font-size:14px; margin-bottom:20px;">By selecting the button, I agree to the <a href="#">booking terms</a>.</p>
+    <button id="cpConfirmPayBtn" style="width:100%; background:linear-gradient(90deg,#E00B41,#D70466); color:#fff; border:none; border-radius:10px; padding:16px; font-weight:700; font-size:16px; cursor:pointer;">Confirm and pay</button>
+  `;
+  document.getElementById('cpConfirmPayBtn').addEventListener('click', cpStartPaymentFlow);
+});
+
+// ---- Phone number modal ----
+function cpStartPaymentFlow() {
+  document.getElementById('cpPhoneInput').value = '';
+  document.getElementById('cpPhoneConfirmBtn').disabled = true;
+  document.getElementById('cpPhoneModalOverlay').style.display = 'flex';
+}
+document.getElementById('cpPhoneModalClose').addEventListener('click', () => {
+  document.getElementById('cpPhoneModalOverlay').style.display = 'none';
+});
+document.getElementById('cpPhoneInput').addEventListener('input', function () {
+  this.value = this.value.replace(/\D/g, '').slice(0, 10);
+  document.getElementById('cpPhoneConfirmBtn').disabled = this.value.length !== 10;
+});
+document.getElementById('cpPhoneConfirmBtn').addEventListener('click', function () {
+  const phone = document.getElementById('cpPhoneInput').value;
+  document.getElementById('cpOtpPhoneDisplay').textContent = `+91 ${phone.slice(0,5)} ${phone.slice(5)}`;
+  document.getElementById('cpPhoneModalOverlay').style.display = 'none';
+  cpOpenOtpModal();
+});
+
+// ---- OTP modal ----
+function cpOpenOtpModal() {
+  document.querySelectorAll('.cp-otp-box').forEach(b => b.value = '');
+  document.getElementById('cpOtpContinueBtn').disabled = true;
+  document.getElementById('cpOtpModalOverlay').style.display = 'flex';
+  document.querySelector('.cp-otp-box').focus();
+}
+document.getElementById('cpOtpModalClose').addEventListener('click', () => {
+  document.getElementById('cpOtpModalOverlay').style.display = 'none';
+});
+const cpOtpBoxes = document.querySelectorAll('.cp-otp-box');
+cpOtpBoxes.forEach((box, i) => {
+  box.addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 1);
+    if (this.value && cpOtpBoxes[i + 1]) cpOtpBoxes[i + 1].focus();
+    const allFilled = Array.from(cpOtpBoxes).every(b => b.value.length === 1);
+    document.getElementById('cpOtpContinueBtn').disabled = !allFilled;
+  });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'Backspace' && !this.value && cpOtpBoxes[i - 1]) cpOtpBoxes[i - 1].focus();
+  });
+});
+document.getElementById('cpOtpResend').addEventListener('click', (e) => e.preventDefault());
+document.getElementById('cpOtpContinueBtn').addEventListener('click', function () {
+  document.getElementById('cpOtpModalOverlay').style.display = 'none';
+  cpShowLoading();
+});
+
+// ---- Loading ----
+function cpShowLoading() {
+  document.getElementById('cpLoadingOverlay').style.display = 'flex';
+  setTimeout(() => {
+    document.getElementById('cpLoadingOverlay').style.display = 'none';
+    cpOpenPaymentModal();
+  }, 2200);
+}
+
+// ---- Payment modal (fake Razorpay) ----
+let cpPayTimerInterval;
+function cpOpenPaymentModal() {
+  const total = document.getElementById('cpTotalAmt')?.textContent || '₹0.00';
+  document.getElementById('cpPayAmount').textContent = total;
+  document.getElementById('cpPayOverlay').style.display = 'flex';
+
+  document.querySelectorAll('.cp-pay-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.cp-pay-tab[data-tab="upi"]').classList.add('active');
+  document.querySelectorAll('.cp-pay-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('cpPayPanelUpi').classList.add('active');
+
+  cpStartTimers();
+}
+document.getElementById('cpPayClose').addEventListener('click', () => {
+  document.getElementById('cpPayOverlay').style.display = 'none';
+  clearInterval(cpPayTimerInterval);
+});
+document.querySelectorAll('.cp-pay-tab').forEach(tab => {
+  tab.addEventListener('click', function () {
+    document.querySelectorAll('.cp-pay-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelectorAll('.cp-pay-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('cpPayPanel' + this.dataset.tab.charAt(0).toUpperCase() + this.dataset.tab.slice(1)).classList.add('active');
+  });
+});
+
+function cpStartTimers() {
+  let qrSeconds = 10 * 60;
+  let footerSeconds = 15 * 60;
+  clearInterval(cpPayTimerInterval);
+  function fmt(s) {
+    const m = Math.floor(s / 60), sec = s % 60;
+    return `${m}:${sec.toString().padStart(2, '0')}`;
+  }
+  document.getElementById('cpPayQrTimer').textContent = fmt(qrSeconds);
+  document.getElementById('cpPayFooterTimer').textContent = fmt(footerSeconds);
+  cpPayTimerInterval = setInterval(() => {
+    qrSeconds--; footerSeconds--;
+    if (qrSeconds < 0) qrSeconds = 0;
+    if (footerSeconds < 0) { footerSeconds = 0; clearInterval(cpPayTimerInterval); }
+    document.getElementById('cpPayQrTimer').textContent = fmt(qrSeconds);
+    document.getElementById('cpPayFooterTimer').textContent = fmt(footerSeconds);
+  }, 1000);
+}
+
+document.getElementById('cpCardContinueBtn').addEventListener('click', function () {
+  document.getElementById('cpPayOverlay').style.display = 'none';
+  clearInterval(cpPayTimerInterval);
+  alert('Booking confirmed! (demo)');
+});
+
+
+document.getElementById('cpBankSearch').addEventListener('input', function () {
+  const query = this.value.trim().toLowerCase();
+  document.querySelectorAll('.cp-bank-row').forEach(row => {
+    row.style.display = row.dataset.bank.includes(query) ? 'flex' : 'none';
+  });
+});
+
+
+
+/* HOSTING DASHBOARD */
+function hdOpenDashboard() {
+  document.getElementById('hostingDashboard').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  document.getElementById('hdServiceFeeModal').style.display = 'flex';
+}
+
+// Wire up every existing "Switch to hosting" trigger
+['switchToHostingLink'].forEach(function (id) {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', function (e) {
+    e.preventDefault();
+    hdOpenDashboard();
+  });
+});
+
+document.getElementById('hdServiceFeeModalClose').addEventListener('click', function () {
+  document.getElementById('hdServiceFeeModal').style.display = 'none';
+});
+document.getElementById('hdServiceFeeGetStartedBtn').addEventListener('click', function () {
+  document.getElementById('hdServiceFeeModal').style.display = 'none';
+});
+
+document.getElementById('hostingDashLogo').addEventListener('click', function () {
+  document.getElementById('hostingDashboard').style.display = 'none';
+  document.body.style.overflow = '';
+});
+
+const switchToTravellingLink = document.getElementById('switchToTravellingLink');
+if (switchToTravellingLink) {
+  switchToTravellingLink.addEventListener('click', function () {
+    document.getElementById('hostingDashboard').style.display = 'none';
+    document.body.style.overflow = '';
+  });
+}
+
+// Today / Calendar tab switching
+document.querySelectorAll('.hd-tab[data-hdpanel]').forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    document.querySelectorAll('.hd-tab').forEach(t => {
+      t.classList.remove('active');
+      t.style.textDecoration = 'none';
+      t.style.color = '#717171';
+      t.style.fontWeight = '500';
+    });
+    this.classList.add('active');
+    this.style.textDecoration = 'underline';
+    this.style.textUnderlineOffset = '8px';
+    this.style.color = '#222';
+    this.style.fontWeight = '600';
+
+    document.getElementById('hdTodayPanel').style.display = this.dataset.hdpanel === 'today' ? 'block' : 'none';
+    document.getElementById('hdCalendarPanel').style.display = this.dataset.hdpanel === 'calendar' ? 'block' : 'none';
+    if (this.dataset.hdpanel === 'calendar') hdRenderCalendar();
+  });
+});
+
+/* ---- Calendar grid (June 2026, price mock data) ---- */
+function hdRenderCalendar() {
+  const grid = document.getElementById('hdCalGrid');
+  document.getElementById('hdCalMonthLabel').textContent = 'June';
+  grid.innerHTML = '';
+
+  const year = 2026, month = 5; // June
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const today = 20;
+
+  for (let i = 0; i < firstDay; i++) {
+    grid.appendChild(document.createElement('div'));
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cell = document.createElement('div');
+    const price = (d === 24 || d === 25 || d === 31) ? '₹1.7K' : '₹1.6K';
+    cell.style.cssText = 'border:1px solid #ebebeb; border-radius:8px; padding:10px; min-height:70px;';
+    cell.innerHTML = `<div style="font-weight:${d === today ? '700' : '500'};">
+        ${d === today ? `<span style="background:#E00B41;color:#fff;border-radius:50%;padding:2px 8px;">${d}</span>` : d}
+      </div><div style="margin-top:20px; font-size:14px;">${price}</div>`;
+    grid.appendChild(cell);
+  }
+}
+
+/* ---- Sidebar list <-> detail toggling ---- */
+document.querySelectorAll('.hd-side-row[data-detail]').forEach(function (row) {
+  row.addEventListener('click', function () {
+    document.getElementById('hdSideList').style.display = 'none';
+    document.getElementById('hdDetail' + capitalize(this.dataset.detail)).style.display = 'block';
+  });
+});
+
+document.querySelectorAll('.hd-detail-back').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.hd-side-detail').forEach(d => d.style.display = 'none');
+    document.getElementById('hdSideList').style.display = 'block';
+  });
+});
+
+function capitalize(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
