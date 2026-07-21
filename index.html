@@ -1357,7 +1357,7 @@
       box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
       text-align: center;
       margin: 80px;
-      height: 75%;
+      height: 85%;
     }
 
     .login-close {
@@ -1467,6 +1467,7 @@
 
     .login-input-wrapper {
       margin-bottom: 16px;
+      position: relative;
     }
 
     .login-input-wrapper .login-input {
@@ -1499,7 +1500,7 @@
     .lang-overlay {
       position: fixed;
       inset: 0;
-      z-index: 4000;
+      z-index: 9700;
       background: rgba(0, 0, 0, 0.5);
       display: flex;
       align-items: center;
@@ -2390,9 +2391,7 @@
 
 
 
-    /* ============================================
-   HELP CENTRE PAGE
-============================================ */
+    /* HELP CENTRE PAGE */
     #helpCenter {
       position: fixed;
       inset: 0;
@@ -5302,7 +5301,7 @@
     #messagesPage {
       position: fixed;
       inset: 0;
-      z-index: 5500;
+      z-index: 9700;
       background: #fff;
       overflow-y: auto;
     }
@@ -7512,7 +7511,7 @@
     #accountSettingsPage {
       position: fixed;
       inset: 0;
-      z-index: 8000;
+      z-index: 9700;
       background: #fff;
       overflow: hidden;
       display: flex;
@@ -10152,692 +10151,1547 @@
 
 
     /* //conform and pay */
-    #confirmPayPage { position: fixed; inset: 0; z-index: 9600; background: #fff; overflow-y: auto; }
-.cp-layout { display: grid; grid-template-columns: 1fr 420px; gap: 60px; max-width: 1100px; margin: 40px auto; padding: 0 24px; }
-.cp-back-row { display: flex; align-items: center; gap: 20px; margin-bottom: 32px; }
-.cp-back-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: #f7f7f7; cursor: pointer; font-size: 18px; }
-.cp-back-row h1 { font-size: 26px; font-weight: 700; }
-.cp-step-card { border: 1px solid #ddd; border-radius: 16px; padding: 32px; margin-bottom: 20px; }
-.cp-step-collapsed { padding: 20px 32px; }
-.cp-step-desc { color: #717171; margin: 12px 0 24px; line-height: 1.5; }
-.cp-photo-wrap { display: flex; flex-direction: column; align-items: center; margin: 20px 0; }
-.cp-avatar-circle {
-  width: 140px; height: 140px; border-radius: 50%; background: #fce8f0;
-  display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
-}
-.cp-avatar-circle i { font-size: 60px; color: #b3005e; }
-.cp-add-photo-btn {
-  display: flex; align-items: center; gap: 8px; border: 1px solid #ddd; border-radius: 999px;
-  background: #fff; padding: 10px 18px; font-weight: 600; cursor: pointer;
-}
-.cp-divider { border: none; border-top: 1px solid #eee; margin: 24px 0; }
-.cp-step-footer { display: flex; justify-content: flex-end; }
-.cp-next-btn { background: #222; color: #fff; border: none; border-radius: 8px; padding: 14px 28px; font-weight: 600; cursor: pointer; }
-
-.cp-rare-find {
-  background: #fce8f0; border-radius: 12px; padding: 16px 20px; font-weight: 600; margin-bottom: 20px;
-}
-.cp-summary-card { border: 1px solid #ddd; border-radius: 16px; padding: 24px; }
-.cp-summary-header { display: flex; gap: 16px; margin-bottom: 16px; }
-.cp-summary-header img { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; }
-.cp-summary-title { font-weight: 700; }
-.cp-summary-rating { font-size: 14px; color: #717171; margin-top: 4px; }
-.cp-nonrefundable { font-size: 14px; padding-bottom: 16px; border-bottom: 1px solid #eee; margin-bottom: 16px; }
-.cp-info-row {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-bottom: 16px; border-bottom: 1px solid #eee; margin-bottom: 16px;
-}
-.cp-info-label { font-weight: 700; }
-.cp-info-value { color: #222; margin-top: 4px; }
-.cp-change-btn {
-  border: none; background: #f7f7f7; border-radius: 8px; padding: 10px 16px;
-  font-weight: 600; text-decoration: underline; cursor: pointer;
-}
-.cp-price-section { margin-bottom: 12px; }
-.cp-price-row { display: flex; justify-content: space-between; text-decoration: underline; padding: 6px 0; }
-.cp-price-total-row {
-  display: flex; justify-content: space-between; font-weight: 700;
-  padding-top: 16px; border-top: 1px solid #eee; margin-top: 8px;
-}
-.cp-breakdown-link { display: block; margin-top: 8px; font-weight: 600; text-decoration: underline; color: #222; }
-
-.cp-modal-overlay {
-  display: none; position: fixed; inset: 0; z-index: 10200;
-  background: rgba(0,0,0,.6); align-items: center; justify-content: center;
-}
-.cp-modal { background: #fff; border-radius: 16px; padding: 32px; width: 480px; max-width: 92%; position: relative; }
-.cp-modal-wide { width: 900px; }
-.cp-modal-close { position: absolute; top: 24px; right: 24px; background: none; border: none; font-size: 18px; cursor: pointer; }
-.cp-modal h2 { font-size: 26px; font-weight: 700; margin-bottom: 24px; }
-.cp-checkin-time-row { display: flex; justify-content: space-between; align-items: center; }
-.cp-cal-header { display: flex; align-items: center; justify-content: space-between; margin: 20px 0; }
-.cp-cal-header button { background: none; border: none; font-size: 18px; cursor: pointer; }
-.cp-cal-months { display: flex; gap: 200px; font-weight: 700; font-size: 18px; }
-.cp-cal-grids { display: flex; gap: 40px; }
-.cp-cal-grid { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.cp-cal-day-label { text-align: center; font-size: 12px; color: #717171; font-weight: 700; padding: 6px 0; }
-.cp-cal-cell {
-  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
-  border-radius: 50%; cursor: pointer; font-size: 14px;
-}
-.cp-cal-cell.disabled { color: #ddd; cursor: not-allowed; }
-.cp-cal-cell.selected { background: #222; color: #fff; }
-.cp-modal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
-.cp-modal-footer a { font-weight: 600; text-decoration: underline; color: #222; }
-.cp-modal-footer button {
-  background: #222; color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-weight: 600; cursor: pointer;
-}
-
-.cp-guest-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid #eee; }
-.cp-guest-label { font-weight: 600; }
-.cp-guest-sub { color: #717171; font-size: 14px; }
-.cp-guest-sub-link { color: #222; font-size: 14px; text-decoration: underline; }
-.cp-guest-controls { display: flex; align-items: center; gap: 16px; }
-.cp-guest-controls button {
-  width: 32px; height: 32px; border-radius: 50%; border: 1px solid #b0b0b0; background: #fff; cursor: pointer;
-}
-
-
-.cp-otp-boxes { display: flex; gap: 12px; justify-content: center; margin-bottom: 4px; }
-.cp-otp-box {
-  width: 56px; height: 56px; border: 1px solid #b0b0b0; border-radius: 8px;
-  text-align: center; font-size: 22px; outline: none;
-}
-.cp-otp-box:focus { border-color: #222; }
-
-.cp-modal-footer button, .cp-modal button#cpOtpContinueBtn, .cp-modal button#cpPhoneConfirmBtn {
-  background: #222; color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-weight: 600; cursor: pointer;
-}
-.cp-modal button:disabled { background: #ddd; color: #999; cursor: not-allowed; }
-
-.cp-loading-overlay {
-  display: none; position: fixed; inset: 0; z-index: 10500; background: #fff;
-  align-items: center; justify-content: center; flex-direction: column; gap: 20px;
-}
-.cp-loading-dots { display: flex; gap: 8px; }
-.cp-loading-dots span {
-  width: 10px; height: 10px; border-radius: 50%; background: #222;
-  animation: cpDotBounce 1.2s infinite ease-in-out;
-}
-.cp-loading-dots span:nth-child(2) { animation-delay: 0.2s; }
-.cp-loading-dots span:nth-child(3) { animation-delay: 0.4s; }
-@keyframes cpDotBounce {
-  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-  40% { transform: scale(1); opacity: 1; }
-}
-.cp-loading-overlay p { font-size: 26px; font-weight: 700; text-align: center; line-height: 1.4; }
-
-.cp-pay-overlay {
-  display: none; position: fixed; inset: 0; z-index: 10600;
-  background: rgba(0,0,0,.6); align-items: center; justify-content: center;
-}
-
-.cp-pay-modal {
-  display: flex; width: 1000px; max-width: 94%; height: 600px;
-  border-radius: 14px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,.3);
-}
-.cp-pay-left {
-  width: 380px; flex-shrink: 0;
-  background: linear-gradient(160deg, #ff5a5f, #d70466);
-  padding: 32px; color: #fff; position: relative; overflow: hidden;
-  display: flex; flex-direction: column;
-}
-.cp-pay-price-box { background: #fff; border-radius: 10px; padding: 22px; color: #222; margin-bottom: 28px; }
-.cp-pay-price-label { font-size: 14px; color: #717171; margin-bottom: 8px; }
-.cp-pay-price-amt { font-size: 28px; font-weight: 700; }
-.cp-pay-brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; }
-.cp-pay-left::after {
-  content: "";
-  position: absolute; bottom: -40px; right: -40px;
-  width: 240px; height: 240px; border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-}
-.cp-pay-left::before {
-  content: "";
-  position: absolute; bottom: 60px; left: -30px;
-  width: 140px; height: 140px; border-radius: 50%;
-  background: rgba(255,255,255,0.06);
-}
-
-.cp-pay-right { flex: 1; background: #fff; display: flex; flex-direction: column; }
-.cp-pay-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 20px; border-bottom: 1px solid #eee; font-weight: 700;
-}
-.cp-pay-header button { background: none; border: none; font-size: 16px; cursor: pointer; margin-left: 12px; }
-.cp-pay-body { flex: 1; display: flex; }
-.cp-pay-tabs { width: 130px; background: #fce8ec; }
-.cp-pay-tab { padding: 16px 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
-.cp-pay-tab.active { background: #fff; }
-.cp-pay-content { flex: 1; padding: 24px 28px; overflow-y: auto; }
-.cp-pay-panel { display: none; }
-.cp-pay-panel.active { display: block; }
-.cp-pay-qr-title { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 16px; }
-.cp-pay-timer { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #717171; }
-.cp-pay-qr-box { display: flex; gap: 16px; align-items: center; }
-.cp-pay-qr-img {
-  width: 140px; height: 140px; border: 1px solid #ddd; border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-}
-.cp-pay-search {
-  display: flex; align-items: center; gap: 10px; border: 1px solid #ddd;
-  border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
-}
-.cp-pay-search input { border: none; outline: none; flex: 1; }
-.cp-bank-row {
-  display: flex; align-items: center; gap: 12px; padding: 14px 4px;
-  border-bottom: 1px solid #f0f0f0; cursor: pointer; font-size: 15px;
-}
-.cp-bank-row:hover { background: #f7f7f7; }
-.cp-bank-row i:last-child { margin-left: auto; color: #b0b0b0; }
-.cp-pay-footer {
-  background: #fff4e5; padding: 10px 20px; font-size: 13px; color: #a15c00;
-  display: flex; align-items: center; gap: 8px;
-}
-
-
-
-
-/* Card panel */
-.cp-card-title { font-weight: 700; font-size: 16px; margin-bottom: 20px; }
-.cp-card-field {
-  border: 1px solid #ddd; border-radius: 8px; margin-bottom: 12px; flex: 1;
-}
-.cp-card-field input {
-  width: 100%; border: none; outline: none; padding: 14px 16px;
-  font-size: 15px; background: transparent; box-sizing: border-box; border-radius: 8px;
-}
-.cp-card-field input:focus { outline: 2px solid #222; outline-offset: -1px; }
-.cp-card-row { display: flex; gap: 12px; }
-.cp-card-checkbox {
-  display: flex; align-items: center; gap: 10px; margin: 20px 0;
-  font-size: 14px; color: #444; cursor: pointer;
-}
-.cp-card-continue-btn {
-  width: 100%; background: #222; color: #fff; border: none; border-radius: 8px;
-  padding: 14px; font-weight: 600; font-size: 15px; cursor: pointer;
-}
-.cp-card-continue-btn:hover { background: #000; }
-
-/* Phone modal */
-.cp-phone-field-group {
-  border: 1px solid #ddd; border-radius: 10px; overflow: hidden; margin-bottom: 24px;
-}
-.cp-phone-field { border-bottom: 1px solid #ddd; position: relative; }
-.cp-phone-field:last-child { border-bottom: none; }
-.cp-phone-label {
-  display: block; font-size: 12px; color: #717171; padding: 10px 16px 0;
-}
-.cp-phone-field select {
-  width: 100%; border: none; outline: none; padding: 2px 16px 12px;
-  font-size: 16px; background: transparent; appearance: none;
-  font-weight: 500; cursor: pointer;
-}
-.cp-phone-field input[type="tel"] {
-  width: 100%; border: none; outline: none; padding: 16px;
-  font-size: 16px; background: transparent; box-sizing: border-box;
-}
-
-.cp-bank-group-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #717171;
-  margin: 20px 0 8px;
-}
-
-.cp-bank-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 14px;
-}
-
-
-/* ===== Root / Panel scaffolding ===== */
-.hd-root {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9600;
-  background: #fff;
-  overflow-y: auto;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #222;
-}
-
-.hd-panel { display: none; }
-.hd-panel.active { display: block; }
-
-.hd-container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px 24px 0;
-}
-
-/* ===== Navbar (centered) ===== */
-.hd-navbar {
-  border-bottom: 1px solid #ddd;
-}
-
-.hd-nav-inner {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 18px 40px;
-}
-
-.hd-nav-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  justify-self: start;
-}
-
-.hd-logo { height: 32px; width: auto; }
-
-.hd-brand {
-  font-size: 22px;
-  font-weight: 700;
-  color: #FF385C;
-  letter-spacing: -0.5px;
-}
-
-.hd-nav-center {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  justify-self: center;
-}
-
-.hd-tab {
-  font-size: 15px;
-  font-weight: 500;
-  color: #717171;
-  cursor: pointer;
-  padding-bottom: 4px;
-}
-
-.hd-tab.active {
-  font-weight: 600;
-  color: #222;
-  text-decoration: underline;
-  text-underline-offset: 10px;
-}
-
-.hd-nav-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  justify-self: end;
-}
-
-.hd-switch {
-  font-size: 14px;
-  font-weight: 600;
-  color: #222;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.hd-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #222;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.hd-menu a {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid #ddd;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #222;
-  text-decoration: none;
-}
-
-/* ===== Alert cards ===== */
-.hd-alert-row {
-  display: flex;
-  gap: 20px;
-  padding-top: 24px;
-  margin-bottom: 24px;
-}
-
-.hd-alert-card {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 16px 20px;
-  cursor: pointer;
-  background: #fff;
-}
-
-.hd-alert-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-
-.hd-icon-gold { background: #fdf0e0; }
-.hd-icon-pink { background: #fce8f0; color: #E00B41; }
-
-.hd-alert-title { font-weight: 700; font-size: 15px; }
-.hd-alert-sub { font-size: 14px; color: #717171; }
-
-/* ===== Today / empty state ===== */
-.hd-empty-state {
-  text-align: center;
-  padding: 40px 20px 60px;
-}
-
-.hd-toggle-pill {
-  display: inline-flex;
-  gap: 8px;
-  background: #f7f7f7;
-  border-radius: 999px;
-  padding: 6px;
-  margin-bottom: 60px;
-}
-
-.hd-toggle-btn {
-  background: none;
-  border: none;
-  border-radius: 999px;
-  padding: 10px 22px;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  color: #222;
-}
-
-.hd-toggle-active {
-  background: #222;
-  color: #fff;
-}
-
-.hd-empty-image {
-  width: 180px;
-  height: auto;
-  margin-bottom: 20px;
-}
-
-.hd-empty-title {
-  font-size: 26px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.hd-empty-text {
-  color: #717171;
-  font-size: 16px;
-}
-
-/* ===== Calendar layout ===== */
-.hd-calendar-layout {
-  display: flex;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 40px 60px;
-  gap: 40px;
-}
-
-.hd-calendar-main {
-  flex: 1;
-  padding-top: 8px;
-  min-width: 0;
-}
-
-.hd-calendar-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.hd-cal-month {
-  font-size: 34px;
-  font-weight: 700;
-}
-
-.hd-calendar-controls {
-  display: flex;
-  gap: 12px;
-}
-
-.hd-month-btn {
-  background: #f7f7f7;
-  border: none;
-  border-radius: 999px;
-  padding: 12px 22px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-.hd-grid-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid #ddd;
-  background: #fff;
-  cursor: pointer;
-}
-
-.hd-cal-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-  font-size: 14px;
-  color: #717171;
-  margin-bottom: 10px;
-}
-
-/* Bigger calendar cells */
-.hd-cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 10px;
-}
-
-.hd-cal-day {
-  min-height: 110px;
-  border: 1px solid #ebebeb;
-  border-radius: 12px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.hd-cal-day .hd-cal-date {
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.hd-cal-day .hd-cal-price {
-  font-size: 15px;
-  color: #222;
-}
-
-.hd-cal-day.hd-cal-today .hd-cal-date {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #E00B41;
-  color: #fff;
-}
-
-/* ===== Sidebar ===== */
-.hd-sidebar {
-  width: 420px;
-  flex-shrink: 0;
-  padding-top: 80px;
-  position: relative;
-  min-height: 400px;
-}
-
-.hd-side-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 22px 0;
-  border-bottom: 1px solid #ebebeb;
-  cursor: pointer;
-}
-
-.hd-side-title { font-weight: 700; font-size: 17px; }
-.hd-side-sub { color: #717171; font-size: 14px; margin-top: 2px; }
-
-.hd-side-detail { display: none; }
-
-.hd-detail-back {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid #ddd;
-  background: #fff;
-  cursor: pointer;
-  margin-bottom: 16px;
-}
-
-.hd-detail-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-.hd-detail-sub { color: #717171; font-size: 14px; margin-bottom: 24px; }
-
-.hd-detail-card {
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 16px;
-}
-
-.hd-detail-label { font-weight: 600; margin-bottom: 8px; }
-.hd-detail-value { font-size: 28px; font-weight: 700; }
-.hd-detail-value-sm { font-size: 20px; }
-.hd-detail-note { color: #717171; font-size: 14px; }
-.hd-detail-small { color: #717171; font-size: 13px; margin-top: 4px; }
-
-.hd-detail-inline {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-/* ===== Footer ===== */
-.hd-footer { border-top: none; }
-
-.hd-footer-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 40px 40px;
-}
-
-.hd-footer-links {
-  display: flex;
-  gap: 60px;
-  border-top: 1px solid #ddd;
-  padding-top: 40px;
-}
-
-.hd-footer-col h5 { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
-.hd-footer-col p { font-size: 14px; color: #717171; margin-bottom: 12px; }
-
-.hd-footer-copyright {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
-  color: #222;
-  padding-top: 16px;
-}
-
-.hd-footer-left, .hd-footer-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* ===== Service fee modal ===== */
-.hd-modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9700;
-  background: rgba(0, 0, 0, 0.5);
-  align-items: center;
-  justify-content: center;
-}
-
-.hd-modal-box {
-  background: #fff;
-  border-radius: 20px;
-  width: 600px;
-  max-width: 92%;
-  padding: 40px;
-  position: relative;
-  text-align: center;
-}
-
-.hd-modal-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.hd-modal-eyebrow { font-weight: 600; margin-bottom: 24px; }
-.hd-modal-emoji { font-size: 64px; margin-bottom: 24px; }
-.hd-modal-title { font-size: 28px; font-weight: 700; margin-bottom: 16px; }
-.hd-modal-text { color: #717171; font-size: 16px; margin-bottom: 32px; }
-
-.hd-modal-btn {
-  background: #222;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 16px 32px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* ===== Responsive ===== */
-@media (max-width: 1000px) {
-  .hd-calendar-layout { flex-direction: column; }
-  .hd-sidebar { width: 100%; padding-top: 24px; }
-  .hd-nav-center { gap: 20px; }
-}
+    #confirmPayPage {
+      position: fixed;
+      inset: 0;
+      z-index: 9600;
+      background: #fff;
+      overflow-y: auto;
+    }
+
+    .cp-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 60px;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .cp-back-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .cp-back-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #f7f7f7;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .cp-back-row h1 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .cp-step-card {
+      border: 1px solid #ddd;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+
+    .cp-step-collapsed {
+      padding: 20px 32px;
+    }
+
+    .cp-step-desc {
+      color: #717171;
+      margin: 12px 0 24px;
+      line-height: 1.5;
+    }
+
+    .cp-photo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .cp-avatar-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: #fce8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .cp-avatar-circle i {
+      font-size: 60px;
+      color: #b3005e;
+    }
+
+    .cp-add-photo-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #ddd;
+      border-radius: 999px;
+      background: #fff;
+      padding: 10px 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cp-divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 24px 0;
+    }
+
+    .cp-step-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .cp-next-btn {
+      background: #222;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 28px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cp-rare-find {
+      background: #fce8f0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .cp-summary-card {
+      border: 1px solid #ddd;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .cp-summary-header {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .cp-summary-header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .cp-summary-title {
+      font-weight: 700;
+    }
+
+    .cp-summary-rating {
+      font-size: 14px;
+      color: #717171;
+      margin-top: 4px;
+    }
+
+    .cp-nonrefundable {
+      font-size: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 16px;
+    }
+
+    .cp-info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 16px;
+    }
+
+    .cp-info-label {
+      font-weight: 700;
+    }
+
+    .cp-info-value {
+      color: #222;
+      margin-top: 4px;
+    }
+
+    .cp-change-btn {
+      border: none;
+      background: #f7f7f7;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .cp-price-section {
+      margin-bottom: 12px;
+    }
+
+    .cp-price-row {
+      display: flex;
+      justify-content: space-between;
+      text-decoration: underline;
+      padding: 6px 0;
+    }
+
+    .cp-price-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+      margin-top: 8px;
+    }
+
+    .cp-breakdown-link {
+      display: block;
+      margin-top: 8px;
+      font-weight: 600;
+      text-decoration: underline;
+      color: #222;
+    }
+
+    .cp-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10200;
+      background: rgba(0, 0, 0, .6);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cp-modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      width: 480px;
+      max-width: 92%;
+      position: relative;
+    }
+
+    .cp-modal-wide {
+      width: 900px;
+    }
+
+    .cp-modal-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .cp-modal h2 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .cp-checkin-time-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cp-cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0;
+    }
+
+    .cp-cal-header button {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .cp-cal-months {
+      display: flex;
+      gap: 200px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .cp-cal-grids {
+      display: flex;
+      gap: 40px;
+    }
+
+    .cp-cal-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cp-cal-day-label {
+      text-align: center;
+      font-size: 12px;
+      color: #717171;
+      font-weight: 700;
+      padding: 6px 0;
+    }
+
+    .cp-cal-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .cp-cal-cell.disabled {
+      color: #ddd;
+      cursor: not-allowed;
+    }
+
+    .cp-cal-cell.selected {
+      background: #222;
+      color: #fff;
+    }
+
+    .cp-modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .cp-modal-footer a {
+      font-weight: 600;
+      text-decoration: underline;
+      color: #222;
+    }
+
+    .cp-modal-footer button {
+      background: #222;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cp-guest-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cp-guest-label {
+      font-weight: 600;
+    }
+
+    .cp-guest-sub {
+      color: #717171;
+      font-size: 14px;
+    }
+
+    .cp-guest-sub-link {
+      color: #222;
+      font-size: 14px;
+      text-decoration: underline;
+    }
+
+    .cp-guest-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cp-guest-controls button {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #b0b0b0;
+      background: #fff;
+      cursor: pointer;
+    }
+
+
+    .cp-otp-boxes {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .cp-otp-box {
+      width: 56px;
+      height: 56px;
+      border: 1px solid #b0b0b0;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 22px;
+      outline: none;
+    }
+
+    .cp-otp-box:focus {
+      border-color: #222;
+    }
+
+    .cp-modal-footer button,
+    .cp-modal button#cpOtpContinueBtn,
+    .cp-modal button#cpPhoneConfirmBtn {
+      background: #222;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cp-modal button:disabled {
+      background: #ddd;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    .cp-loading-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10500;
+      background: #fff;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cp-loading-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cp-loading-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #222;
+      animation: cpDotBounce 1.2s infinite ease-in-out;
+    }
+
+    .cp-loading-dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .cp-loading-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes cpDotBounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+      }
+
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .cp-loading-overlay p {
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .cp-pay-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10600;
+      background: rgba(0, 0, 0, .6);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cp-pay-modal {
+      display: flex;
+      width: 1000px;
+      max-width: 94%;
+      height: 600px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, .3);
+    }
+
+    .cp-pay-left {
+      width: 380px;
+      flex-shrink: 0;
+      background: linear-gradient(160deg, #ff5a5f, #d70466);
+      padding: 32px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cp-pay-price-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 22px;
+      color: #222;
+      margin-bottom: 28px;
+    }
+
+    .cp-pay-price-label {
+      font-size: 14px;
+      color: #717171;
+      margin-bottom: 8px;
+    }
+
+    .cp-pay-price-amt {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .cp-pay-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .cp-pay-left::after {
+      content: "";
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .cp-pay-left::before {
+      content: "";
+      position: absolute;
+      bottom: 60px;
+      left: -30px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .cp-pay-right {
+      flex: 1;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cp-pay-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #eee;
+      font-weight: 700;
+    }
+
+    .cp-pay-header button {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      margin-left: 12px;
+    }
+
+    .cp-pay-body {
+      flex: 1;
+      display: flex;
+    }
+
+    .cp-pay-tabs {
+      width: 130px;
+      background: #fce8ec;
+    }
+
+    .cp-pay-tab {
+      padding: 16px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cp-pay-tab.active {
+      background: #fff;
+    }
+
+    .cp-pay-content {
+      flex: 1;
+      padding: 24px 28px;
+      overflow-y: auto;
+    }
+
+    .cp-pay-panel {
+      display: none;
+    }
+
+    .cp-pay-panel.active {
+      display: block;
+    }
+
+    .cp-pay-qr-title {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .cp-pay-timer {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      color: #717171;
+    }
+
+    .cp-pay-qr-box {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .cp-pay-qr-img {
+      width: 140px;
+      height: 140px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cp-pay-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+
+    .cp-pay-search input {
+      border: none;
+      outline: none;
+      flex: 1;
+    }
+
+    .cp-bank-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 4px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .cp-bank-row:hover {
+      background: #f7f7f7;
+    }
+
+    .cp-bank-row i:last-child {
+      margin-left: auto;
+      color: #b0b0b0;
+    }
+
+    .cp-pay-footer {
+      background: #fff4e5;
+      padding: 10px 20px;
+      font-size: 13px;
+      color: #a15c00;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+
+
+
+    /* Card panel */
+    .cp-card-title {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .cp-card-field {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .cp-card-field input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 14px 16px;
+      font-size: 15px;
+      background: transparent;
+      box-sizing: border-box;
+      border-radius: 8px;
+    }
+
+    .cp-card-field input:focus {
+      outline: 2px solid #222;
+      outline-offset: -1px;
+    }
+
+    .cp-card-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .cp-card-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #444;
+      cursor: pointer;
+    }
+
+    .cp-card-continue-btn {
+      width: 100%;
+      background: #222;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .cp-card-continue-btn:hover {
+      background: #000;
+    }
+
+    /* Phone modal */
+    .cp-phone-field-group {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .cp-phone-field {
+      border-bottom: 1px solid #ddd;
+      position: relative;
+    }
+
+    .cp-phone-field:last-child {
+      border-bottom: none;
+    }
+
+    .cp-phone-label {
+      display: block;
+      font-size: 12px;
+      color: #717171;
+      padding: 10px 16px 0;
+    }
+
+    .cp-phone-field select {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 2px 16px 12px;
+      font-size: 16px;
+      background: transparent;
+      appearance: none;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .cp-phone-field input[type="tel"] {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 16px;
+      font-size: 16px;
+      background: transparent;
+      box-sizing: border-box;
+    }
+
+    .cp-bank-group-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #717171;
+      margin: 20px 0 8px;
+    }
+
+    .cp-bank-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+
+    /* ===== Root / Panel scaffolding ===== */
+    .hd-root {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9600;
+      background: #fff;
+      overflow-y: auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #222;
+    }
+
+    .hd-panel {
+      display: none;
+    }
+
+    .hd-panel.active {
+      display: block;
+    }
+
+    .hd-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 24px 0;
+    }
+
+    /* ===== Navbar (centered) ===== */
+    .hd-navbar {
+      border-bottom: 1px solid #ddd;
+    }
+
+    .hd-nav-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 40px;
+    }
+
+    .hd-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      justify-self: start;
+    }
+
+    .hd-logo {
+      height: 32px;
+      width: auto;
+    }
+
+    .hd-brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: #FF385C;
+      letter-spacing: -0.5px;
+    }
+
+    .hd-nav-center {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      justify-self: center;
+    }
+
+    .hd-tab {
+      font-size: 15px;
+      font-weight: 500;
+      color: #717171;
+      cursor: pointer;
+      padding-bottom: 4px;
+    }
+
+    .hd-tab.active {
+      font-weight: 600;
+      color: #222;
+      text-decoration: underline;
+      text-underline-offset: 10px;
+    }
+
+    .hd-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-self: end;
+    }
+
+    .hd-switch {
+      font-size: 14px;
+      font-weight: 600;
+      color: #222;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .hd-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #222;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .hd-menu a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #222;
+      text-decoration: none;
+    }
+
+    /* ===== Alert cards ===== */
+    .hd-alert-row {
+      display: flex;
+      gap: 20px;
+      padding-top: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hd-alert-card {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      background: #fff;
+    }
+
+    .hd-alert-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .hd-icon-gold {
+      background: #fdf0e0;
+    }
+
+    .hd-icon-pink {
+      background: #fce8f0;
+      color: #E00B41;
+    }
+
+    .hd-alert-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .hd-alert-sub {
+      font-size: 14px;
+      color: #717171;
+    }
+
+    /* ===== Today / empty state ===== */
+    .hd-empty-state {
+      text-align: center;
+      padding: 40px 20px 60px;
+    }
+
+    .hd-toggle-pill {
+      display: inline-flex;
+      gap: 8px;
+      background: #f7f7f7;
+      border-radius: 999px;
+      padding: 6px;
+      margin-bottom: 60px;
+    }
+
+    .hd-toggle-btn {
+      background: none;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      color: #222;
+    }
+
+    .hd-toggle-active {
+      background: #222;
+      color: #fff;
+    }
+
+    .hd-empty-image {
+      width: 180px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+
+    .hd-empty-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hd-empty-text {
+      color: #717171;
+      font-size: 16px;
+    }
+
+    /* ===== Calendar layout ===== */
+    .hd-calendar-layout {
+      display: flex;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px 60px;
+      gap: 40px;
+    }
+
+    .hd-calendar-main {
+      flex: 1;
+      padding-top: 8px;
+      min-width: 0;
+    }
+
+    .hd-calendar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .hd-cal-month {
+      font-size: 34px;
+      font-weight: 700;
+    }
+
+    .hd-calendar-controls {
+      display: flex;
+      gap: 12px;
+    }
+
+    .hd-month-btn {
+      background: #f7f7f7;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .hd-grid-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .hd-cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 14px;
+      color: #717171;
+      margin-bottom: 10px;
+    }
+
+    /* Bigger calendar cells */
+    .hd-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+
+    .hd-cal-day {
+      min-height: 110px;
+      border: 1px solid #ebebeb;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .hd-cal-day .hd-cal-date {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .hd-cal-day .hd-cal-price {
+      font-size: 15px;
+      color: #222;
+    }
+
+    .hd-cal-day.hd-cal-today .hd-cal-date {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #E00B41;
+      color: #fff;
+    }
+
+    /* ===== Sidebar ===== */
+    .hd-sidebar {
+      width: 420px;
+      flex-shrink: 0;
+      padding-top: 80px;
+      position: relative;
+      min-height: 400px;
+    }
+
+    .hd-side-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 1px solid #ebebeb;
+      cursor: pointer;
+    }
+
+    .hd-side-title {
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .hd-side-sub {
+      color: #717171;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .hd-side-detail {
+      display: none;
+    }
+
+    .hd-detail-back {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: #fff;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .hd-detail-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hd-detail-sub {
+      color: #717171;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hd-detail-card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .hd-detail-label {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hd-detail-value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .hd-detail-value-sm {
+      font-size: 20px;
+    }
+
+    .hd-detail-note {
+      color: #717171;
+      font-size: 14px;
+    }
+
+    .hd-detail-small {
+      color: #717171;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .hd-detail-inline {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    /* ===== Footer ===== */
+    .hd-footer {
+      border-top: none;
+    }
+
+    .hd-footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px 40px;
+    }
+
+    .hd-footer-links {
+      display: flex;
+      gap: 60px;
+      border-top: 1px solid #ddd;
+      padding-top: 40px;
+    }
+
+    .hd-footer-col h5 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hd-footer-col p {
+      font-size: 14px;
+      color: #717171;
+      margin-bottom: 12px;
+    }
+
+    .hd-footer-copyright {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #222;
+      padding-top: 16px;
+    }
+
+    .hd-footer-left,
+    .hd-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ===== Service fee modal ===== */
+    .hd-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9700;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hd-modal-box {
+      background: #fff;
+      border-radius: 20px;
+      width: 600px;
+      max-width: 92%;
+      padding: 40px;
+      position: relative;
+      text-align: center;
+    }
+
+    .hd-modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .hd-modal-eyebrow {
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hd-modal-emoji {
+      font-size: 64px;
+      margin-bottom: 24px;
+    }
+
+    .hd-modal-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hd-modal-text {
+      color: #717171;
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+
+    .hd-modal-btn {
+      background: #222;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1000px) {
+      .hd-calendar-layout {
+        flex-direction: column;
+      }
+
+      .hd-sidebar {
+        width: 100%;
+        padding-top: 24px;
+      }
+
+      .hd-nav-center {
+        gap: 20px;
+      }
+    }
+
+    .cp-input-error,
+    #loginPhoneInput.cp-input-error {
+      border-color: #e00b41 !important;
+      outline: 1px solid #e00b41;
+    }
+
+    .cp-field-error-msg {
+      color: #c13515;
+      font-size: 13px;
+      margin-top: 6px;
+      min-height: 18px;
+      /* reserves space so nothing shifts when error appears/disappears */
+    }
+
+    #hdMenuPanel {
+      border-top-left-radius: 24px;
+      border-bottom-left-radius: 24px;
+    }
+
+    .ch-step { display: none; }
+    .ch-step.active { display: block; }
+
+
+    /* ==========================
+      REFER HOST PAGE
+    ========================== */
+
+    .refer-page{
+        display:none;
+        position:fixed;
+        inset:0;
+        z-index:9800;
+        background:#fff;
+        overflow-y:auto;
+    }
+
+    .refer-navbar{
+        border-bottom:1px solid #ebebeb;
+    }
+
+    #referHostLogo{
+        cursor:pointer;
+    }
+
+    .refer-logo{
+        height:30px;
+    }
+
+    .refer-nav-links{
+        display:flex;
+        align-items:center;
+        gap:32px;
+        margin-left:40px;
+    }
+
+    .refer-nav-links span{
+        color:#717171;
+        font-weight:500;
+        cursor:pointer;
+    }
+
+    .refer-nav-right{
+        margin-left:auto;
+    }
+
+    .refer-container{
+        max-width:1100px;
+        margin:auto;
+        padding:24px 60px 60px;
+        position:relative;
+    }
+
+    .refer-top-buttons{
+        display:flex;
+        justify-content:flex-end;
+        gap:12px;
+        margin-bottom:60px;
+    }
+
+    .refer-circle-btn{
+        width:44px;
+        height:44px;
+        border-radius:50%;
+        border:none;
+        background:#f2f2f2;
+        cursor:pointer;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+
+    .refer-circle-btn i{
+        font-size:18px;
+    }
+
+    .refer-pill-btn{
+        display:flex;
+        align-items:center;
+        gap:8px;
+        padding:12px 20px;
+        border:none;
+        border-radius:999px;
+        background:#f2f2f2;
+        font-weight:600;
+        cursor:pointer;
+    }
+
+    .refer-title{
+        font-size:56px;
+        font-weight:800;
+        text-align:center;
+        margin-bottom:60px;
+    }
+
+    .refer-cards{
+        display:flex;
+        gap:20px;
+        margin-bottom:32px;
+    }
+
+    .refer-type-card{
+        flex:1;
+        border:1px solid #ddd;
+        border-radius:16px;
+        padding:24px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        cursor:pointer;
+        transition:.25s;
+    }
+
+    .refer-type-card:hover{
+        border-color:#222;
+    }
+
+    .refer-type-card.selected{
+        border:2px solid #222;
+    }
+
+    .refer-card-title{
+        font-size:20px;
+        font-weight:700;
+        margin-bottom:6px;
+    }
+
+    .refer-card-text{
+        color:#717171;
+    }
+
+    .refer-card-icon{
+        font-size:36px;
+    }
+
+    .refer-share-wrapper{
+        display:flex;
+        justify-content:center;
+        margin-bottom:32px;
+    }
+
+    .refer-share-btn{
+        padding:18px 40px;
+        border:none;
+        border-radius:8px;
+        background:linear-gradient(90deg,#E00B41,#D70466);
+        color:#fff;
+        font-size:17px;
+        font-weight:700;
+        cursor:pointer;
+    }
+
+    .refer-note{
+        text-align:center;
+        color:#717171;
+        font-size:14px;
+    }
+
+    .refer-note a{
+        color:#222;
+        font-weight:600;
+        text-decoration:underline;
+    }
+
   </style>
 
 </head>
@@ -14409,7 +15263,7 @@
     <div class="menu-item">Find a co-host</div>
     <div class="menu-divider"></div>
 
-  <div class="menu-item" id="menuLoginItem">Log in or sign up</div>
+    <div class="menu-item" id="menuLoginItem">Log in or sign up</div>
   </div>
 
   <!-- LOGGED IN MENU -->
@@ -14445,13 +15299,13 @@
     </div>
 
     <div class="menu-divider"></div>
-    <div class="menu-item">Refer a host</div>
-    <div class="menu-item">Find a co-host</div>
+    <div class="menu-item" id="loggedInReferHostItem">Refer a host</div>
+<div class="menu-item" id="loggedInFindCoHostItem">Find a co-host</div>
     <div class="menu-divider"></div>
 
-  <div class="menu-item" id="menuLogoutItem">Log out</div>
+    <div class="menu-item" id="menuLogoutItem">Log out</div>
   </div>
-  
+
   <!-- After Clicking Help center-->
   <!-- Help Centre Page -->
   <div id="helpCenter" style="display:none;">
@@ -16011,332 +16865,362 @@
   <!-- end propertyOverlay -->
   <!-- end po-content -->
 
-        <!-- Confirm and Pay Page -->
-      <div id="confirmPayPage" style="display:none;">
-        <nav class="help-navbar">
-          <div class="help-nav-inner">
-            <div class="help-nav-left">
-              <img src="air-logo.png" alt="logo" class="help-logo">
-            </div>
-            <div class="help-nav-right">
-              <div class="help-avatar"><i class="bi bi-person-circle"></i></div>
-            </div>
-          </div>
-        </nav>
-
-        <div class="cp-layout">
-          <div class="cp-left">
-            <div class="cp-back-row">
-              <button class="cp-back-btn" id="cpBackBtn"><i class="bi bi-arrow-left"></i></button>
-              <h1>Confirm and pay</h1>
-            </div>
-
-            <div class="cp-step-card">
-              <h3>1. Add a profile photo</h3>
-              <p class="cp-step-desc">Hosts want to know who's staying at their place. Pick an image that shows your face. Hosts won't be able to see your profile photo until your reservation is confirmed.</p>
-              <div class="cp-photo-wrap">
-                <div class="cp-avatar-circle"><i class="bi bi-person-fill"></i></div>
-                <button class="cp-add-photo-btn"><i class="bi bi-camera"></i> Add photo</button>
-              </div>
-              <hr class="cp-divider">
-              <div class="cp-step-footer">
-                <button class="cp-next-btn" id="cpNextBtn">Next</button>
-              </div>
-            </div>
-
-            <div class="cp-step-card cp-step-collapsed">
-              <h3>2. Proceed to payment</h3>
-            </div>
-          </div>
-
-          <div class="cp-right">
-            <div class="cp-rare-find"><span>💎</span> Rare find! This place is usually booked</div>
-
-            <div class="cp-summary-card">
-              <div class="cp-summary-header">
-                <img id="cpListingImg" src="" alt="">
-                <div>
-                  <div class="cp-summary-title" id="cpListingTitle"></div>
-                  <div class="cp-summary-rating"><i class="bi bi-star-fill"></i> <span id="cpListingRating"></span> · <span id="cpListingFav">Guest favourite</span></div>
-                </div>
-              </div>
-
-              <p class="cp-nonrefundable">This reservation is non-refundable. <a href="#">Full policy</a></p>
-
-              <div class="cp-info-row">
-                <div>
-                  <div class="cp-info-label">Dates</div>
-                  <div class="cp-info-value" id="cpDatesValue"></div>
-                </div>
-                <button class="cp-change-btn" id="cpChangeDatesBtn">Change</button>
-              </div>
-
-              <div class="cp-info-row">
-                <div>
-                  <div class="cp-info-label">Guests</div>
-                  <div class="cp-info-value" id="cpGuestsValue">1 adult</div>
-                </div>
-                <button class="cp-change-btn" id="cpChangeGuestsBtn">Change</button>
-              </div>
-
-              <div class="cp-price-section">
-                <div class="cp-info-label" style="margin-bottom:12px;">Price details</div>
-                <div class="cp-price-row"><span id="cpNightsLabel">1 night x ₹2,900.00</span><span id="cpNightsAmt">₹2,900.00</span></div>
-                <div class="cp-price-row"><span>Taxes</span><span id="cpTaxAmt">₹145.00</span></div>
-              </div>
-
-              <div class="cp-price-total-row">
-                <span>Total <span style="text-decoration:underline;">INR</span></span>
-                <span id="cpTotalAmt">₹3,045.00</span>
-              </div>
-              <a href="#" class="cp-breakdown-link">Price breakdown</a>
-            </div>
-          </div>
+  <!-- Confirm and Pay Page -->
+  <div id="confirmPayPage" style="display:none;">
+    <nav class="help-navbar">
+      <div class="help-nav-inner">
+        <div class="help-nav-left">
+          <img src="air-logo.png" alt="logo" class="help-logo">
         </div>
-
-        <!-- Phone Verification Modal -->
-        <div class="cp-modal-overlay" id="cpPhoneModalOverlay">
-          <div class="cp-modal">
-            <button class="cp-modal-close" id="cpPhoneModalClose"><i class="bi bi-x-lg"></i></button>
-            <h2 style="font-size:24px;">You're almost done</h2>
-            <p class="cp-step-desc" style="margin-bottom:24px;">Add your phone number to continue. We'll use it to send you trip updates and notifications.</p>
-            <div class="cp-phone-field-group">
-              <div class="cp-phone-field">
-                <label class="cp-phone-label">Country/region</label>
-                <select id="cpPhoneCountry"><option>India (+91)</option></select>
-              </div>
-              <div class="cp-phone-field">
-                <input type="tel" id="cpPhoneInput" placeholder="Phone number" maxlength="10">
-              </div>
-            </div>
-            <div class="cp-modal-footer" style="justify-content:flex-end;">
-              <button id="cpPhoneConfirmBtn" disabled>Confirm</button>
-            </div>
-          </div>
+        <div class="help-nav-right">
+          <div class="help-avatar"><i class="bi bi-person-circle"></i></div>
         </div>
-
-        <!-- OTP Modal -->
-        <div class="cp-modal-overlay" id="cpOtpModalOverlay">
-          <div class="cp-modal" style="text-align:center;">
-            <button class="cp-modal-close" id="cpOtpModalClose"><i class="bi bi-x-lg"></i></button>
-            <h2 style="font-size:22px;">Confirm your number</h2>
-            <p class="cp-step-desc" style="margin-bottom:24px;">Enter the 4-digit code that Airbnb has just sent to <span id="cpOtpPhoneDisplay"></span>:</p>
-            <div class="cp-otp-boxes">
-              <input type="text" maxlength="1" class="cp-otp-box">
-              <input type="text" maxlength="1" class="cp-otp-box">
-              <input type="text" maxlength="1" class="cp-otp-box">
-              <input type="text" maxlength="1" class="cp-otp-box">
-            </div>
-            <button id="cpOtpContinueBtn" disabled style="width:100%; margin:20px 0;">Continue</button>
-            <p style="font-size:14px;">Didn't get a text? <a href="#" id="cpOtpResend">Send again</a></p>
-            <p style="margin-top:12px;"><a href="#">Call me instead</a></p>
-          </div>
-        </div>
-
-        <!-- Loading Overlay -->
-        <div class="cp-loading-overlay" id="cpLoadingOverlay">
-          <div class="cp-loading-dots"><span></span><span></span><span></span></div>
-          <p>We're getting<br>your reservation<br>ready</p>
-        </div>
-
-        <!-- Razorpay-style Payment Modal -->
-        <div class="cp-pay-overlay" id="cpPayOverlay">
-          <div class="cp-pay-modal">
-            <div class="cp-pay-left">
-              <div class="cp-pay-price-box">
-                <div class="cp-pay-price-label">Price Summary</div>
-                <div class="cp-pay-price-amt" id="cpPayAmount">₹0</div>
-              </div>
-              <div class="cp-pay-brand">
-                <i class="bi bi-airplane-fill" style="font-size:28px;"></i>
-                <span>Airbnb</span>
-              </div>
-            </div>
-            <div class="cp-pay-right">
-              <div class="cp-pay-header">
-                <span>Payment Options</span>
-                <div>
-                  <i class="bi bi-three-dots"></i>
-                  <button id="cpPayClose"><i class="bi bi-x-lg"></i></button>
-                </div>
-              </div>
-              <div class="cp-pay-body">
-                <div class="cp-pay-tabs">
-                  <div class="cp-pay-tab active" data-tab="upi">UPI</div>
-                  <div class="cp-pay-tab" data-tab="cards">Cards</div>
-                  <div class="cp-pay-tab" data-tab="netbanking">Netbanking</div>
-                </div>
-                <div class="cp-pay-content">
-
-                  <div class="cp-pay-panel active" id="cpPayPanelUpi">
-                    <div class="cp-pay-qr-title">UPI QR <span class="cp-pay-timer"><i class="bi bi-clock"></i> <span id="cpPayQrTimer">10:00</span></span></div>
-                    <div class="cp-pay-qr-box">
-                      <div class="cp-pay-qr-img"><i class="bi bi-qr-code" style="font-size:100px;"></i></div>
-                      <div>
-                        <p>Scan the QR using any UPI App</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="cp-pay-panel" id="cpPayPanelCards">
-                    <div class="cp-card-title">Add a new card</div>
-                    <div class="cp-card-field">
-                      <input type="text" placeholder="Card Number" maxlength="19">
-                    </div>
-                    <div class="cp-card-row">
-                      <div class="cp-card-field"><input type="text" placeholder="MM / YY" maxlength="5"></div>
-                      <div class="cp-card-field"><input type="text" placeholder="CVV" maxlength="3"></div>
-                    </div>
-                    <label class="cp-card-checkbox">
-                      <input type="checkbox"> Save this card as per RBI guidelines
-                    </label>
-                    <button id="cpCardContinueBtn" class="cp-card-continue-btn">Continue</button>
-                  </div>
-
-                  <div class="cp-pay-panel" id="cpPayPanelNetbanking">
-                    <div class="cp-pay-search">
-                      <i class="bi bi-search"></i>
-                      <input type="text" id="cpBankSearch" placeholder="Search for Banks">
-                    </div>
-
-                    <div class="cp-bank-group-title">Suggested Banks</div>
-                    <div class="cp-bank-row" data-bank="state bank of india">
-                      <div class="cp-bank-icon" style="background:#1a73e8;"><i class="bi bi-bank" style="color:#fff;"></i></div>
-                      <span>State Bank of India</span>
-                      <i class="bi bi-chevron-right"></i>
-                    </div>
-                    <div class="cp-bank-row" data-bank="hdfc bank">
-                      <div class="cp-bank-icon" style="background:#e8443c;"><i class="bi bi-bank" style="color:#fff;"></i></div>
-                      <span>HDFC Bank</span>
-                      <i class="bi bi-chevron-right"></i>
-                    </div>
-                    <div class="cp-bank-row" data-bank="icici bank">
-                      <div class="cp-bank-icon" style="background:#f47121;"><i class="bi bi-bank" style="color:#fff;"></i></div>
-                      <span>ICICI Bank</span>
-                      <i class="bi bi-chevron-right"></i>
-                    </div>
-                    <div class="cp-bank-row" data-bank="kotak mahindra bank">
-                      <div class="cp-bank-icon" style="background:#e6007e;"><i class="bi bi-bank" style="color:#fff;"></i></div>
-                      <span>Kotak Mahindra Bank</span>
-                      <i class="bi bi-chevron-right"></i>
-                    </div>
-                    <div class="cp-bank-row" data-bank="axis bank">
-                      <div class="cp-bank-icon" style="background:#97144d;"><i class="bi bi-bank" style="color:#fff;"></i></div>
-                      <span>Axis Bank</span>
-                      <i class="bi bi-chevron-right"></i>
-                    </div>
-
-                    <div class="cp-bank-group-title">All Banks</div>
-                    <div class="cp-bank-row" data-bank="airtel payments bank">
-                      <div class="cp-bank-icon" style="background:#e40000;"><i class="bi bi-bank" style="color:#fff;"></i></div>
-                      <span>Airtel Payments Bank</span>
-                      <i class="bi bi-chevron-right"></i>
-                    </div>
-                    <div class="cp-bank-row" data-bank="bank of baroda">
-                      <div class="cp-bank-icon" style="background:#f7941d;"><i class="bi bi-bank" style="color:#fff;"></i></div>
-                      <span>Bank of Baroda</span>
-                      <i class="bi bi-chevron-right"></i>
-                    </div>
-                    <div class="cp-bank-row" data-bank="punjab national bank">
-                      <div class="cp-bank-icon" style="background:#003b71;"><i class="bi bi-bank" style="color:#fff;"></i></div>
-                      <span>Punjab National Bank</span>
-                      <i class="bi bi-chevron-right"></i>
-                    </div>
-                    <div class="cp-bank-row" data-bank="yes bank">
-                      <div class="cp-bank-icon" style="background:#003087;"><i class="bi bi-bank" style="color:#fff;"></i></div>
-                      <span>Yes Bank</span>
-                      <i class="bi bi-chevron-right"></i>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-              <div class="cp-pay-footer"><i class="bi bi-clock-history"></i> This page will timeout in <span id="cpPayFooterTimer">15:00</span> minutes</div>
-            </div>
-          </div>
-        </div>
-
-
       </div>
+    </nav>
 
-      <!-- Change Dates Modal -->
-      <div class="cp-modal-overlay" id="cpDatesModalOverlay">
-        <div class="cp-modal cp-modal-wide">
-          <button class="cp-modal-close" id="cpDatesModalClose"><i class="bi bi-x-lg"></i></button>
-          <h2>Change dates</h2>
-          <div class="cp-checkin-time-row">
-            <div>
-              <div class="cp-info-label">Check-in time</div>
-              <div class="cp-info-value" id="cpCheckinTimeVal">12:00 pm – 2:00 pm</div>
-            </div>
-            <button class="cp-change-btn">Change</button>
+    <div class="cp-layout">
+      <div class="cp-left">
+        <div class="cp-back-row">
+          <button class="cp-back-btn" id="cpBackBtn"><i class="bi bi-arrow-left"></i></button>
+          <h1>Confirm and pay</h1>
+        </div>
+
+        <div class="cp-step-card">
+          <h3>1. Add a profile photo</h3>
+          <p class="cp-step-desc">Hosts want to know who's staying at their place. Pick an image that shows your face.
+            Hosts won't be able to see your profile photo until your reservation is confirmed.</p>
+          <div class="cp-photo-wrap">
+            <div class="cp-avatar-circle"><i class="bi bi-person-fill"></i></div>
+            <button class="cp-add-photo-btn"><i class="bi bi-camera"></i> Add photo</button>
           </div>
           <hr class="cp-divider">
-          <div class="cp-cal-header">
-            <button id="cpCalPrevMonth"><i class="bi bi-chevron-left"></i></button>
-            <div class="cp-cal-months">
-              <div class="cp-cal-month-label" id="cpCalMonthLabel1"></div>
-              <div class="cp-cal-month-label" id="cpCalMonthLabel2"></div>
-            </div>
-            <button id="cpCalNextMonth"><i class="bi bi-chevron-right"></i></button>
+          <div class="cp-step-footer">
+            <button class="cp-next-btn" id="cpNextBtn">Next</button>
           </div>
-          <div class="cp-cal-grids">
-            <div class="cp-cal-grid" id="cpCalGrid1"></div>
-            <div class="cp-cal-grid" id="cpCalGrid2"></div>
-          </div>
-          <div class="cp-modal-footer">
-            <a href="#" id="cpClearDates">Clear dates</a>
-            <button id="cpDatesSaveBtn">Save</button>
-          </div>
+        </div>
+
+        <div class="cp-step-card cp-step-collapsed">
+          <h3>2. Proceed to payment</h3>
         </div>
       </div>
 
-      <!-- Change Guests Modal -->
-      <div class="cp-modal-overlay" id="cpGuestsModalOverlay">
-        <div class="cp-modal">
-          <button class="cp-modal-close" id="cpGuestsModalClose"><i class="bi bi-x-lg"></i></button>
-          <h2>Change guests</h2>
-          <p class="cp-step-desc" style="margin-bottom:24px;">This place has a maximum of 3 guests, not including infants. If you're bringing more than 2 pets, please let your host know.</p>
+      <div class="cp-right">
+        <div class="cp-rare-find"><span>💎</span> Rare find! This place is usually booked</div>
 
-          <div class="cp-guest-row" data-count="adults">
-            <div><div class="cp-guest-label">Adults</div><div class="cp-guest-sub">Age 13+</div></div>
-            <div class="cp-guest-controls">
-              <button class="cp-guest-minus">−</button>
-              <span class="cp-guest-val">1</span>
-              <button class="cp-guest-plus">+</button>
-            </div>
-          </div>
-          <div class="cp-guest-row" data-count="children">
-            <div><div class="cp-guest-label">Children</div><div class="cp-guest-sub">Ages 2–12</div></div>
-            <div class="cp-guest-controls">
-              <button class="cp-guest-minus">−</button>
-              <span class="cp-guest-val">0</span>
-              <button class="cp-guest-plus">+</button>
-            </div>
-          </div>
-          <div class="cp-guest-row" data-count="infants">
-            <div><div class="cp-guest-label">Infants</div><div class="cp-guest-sub">Under 2</div></div>
-            <div class="cp-guest-controls">
-              <button class="cp-guest-minus">−</button>
-              <span class="cp-guest-val">0</span>
-              <button class="cp-guest-plus">+</button>
-            </div>
-          </div>
-          <div class="cp-guest-row" data-count="pets">
-            <div><div class="cp-guest-label">Pets</div><a href="#" class="cp-guest-sub-link">Bringing a service animal?</a></div>
-            <div class="cp-guest-controls">
-              <button class="cp-guest-minus">−</button>
-              <span class="cp-guest-val">0</span>
-              <button class="cp-guest-plus">+</button>
+        <div class="cp-summary-card">
+          <div class="cp-summary-header">
+            <img id="cpListingImg" src="" alt="">
+            <div>
+              <div class="cp-summary-title" id="cpListingTitle"></div>
+              <div class="cp-summary-rating"><i class="bi bi-star-fill"></i> <span id="cpListingRating"></span> · <span
+                  id="cpListingFav">Guest favourite</span></div>
             </div>
           </div>
 
-          <div class="cp-modal-footer">
-            <a href="#" id="cpGuestsCancel">Cancel</a>
-            <button id="cpGuestsSaveBtn">Save</button>
+          <p class="cp-nonrefundable">This reservation is non-refundable. <a href="#">Full policy</a></p>
+
+          <div class="cp-info-row">
+            <div>
+              <div class="cp-info-label">Dates</div>
+              <div class="cp-info-value" id="cpDatesValue"></div>
+            </div>
+            <button class="cp-change-btn" id="cpChangeDatesBtn">Change</button>
           </div>
+
+          <div class="cp-info-row">
+            <div>
+              <div class="cp-info-label">Guests</div>
+              <div class="cp-info-value" id="cpGuestsValue">1 adult</div>
+            </div>
+            <button class="cp-change-btn" id="cpChangeGuestsBtn">Change</button>
+          </div>
+
+          <div class="cp-price-section">
+            <div class="cp-info-label" style="margin-bottom:12px;">Price details</div>
+            <div class="cp-price-row"><span id="cpNightsLabel">1 night x ₹2,900.00</span><span
+                id="cpNightsAmt">₹2,900.00</span></div>
+            <div class="cp-price-row"><span>Taxes</span><span id="cpTaxAmt">₹145.00</span></div>
+          </div>
+
+          <div class="cp-price-total-row">
+            <span>Total <span style="text-decoration:underline;">INR</span></span>
+            <span id="cpTotalAmt">₹3,045.00</span>
+          </div>
+          <a href="#" class="cp-breakdown-link">Price breakdown</a>
         </div>
       </div>
+    </div>
+
+    <!-- Phone Verification Modal -->
+    <div class="cp-modal-overlay" id="cpPhoneModalOverlay">
+      <div class="cp-modal">
+        <button class="cp-modal-close" id="cpPhoneModalClose"><i class="bi bi-x-lg"></i></button>
+        <h2 style="font-size:24px;">You're almost done</h2>
+        <p class="cp-step-desc" style="margin-bottom:24px;">Add your phone number to continue. We'll use it to send you
+          trip updates and notifications.</p>
+        <div class="cp-phone-field-group">
+          <div class="cp-phone-field">
+            <label class="cp-phone-label">Country/region</label>
+            <select id="cpPhoneCountry">
+              <option>India (+91)</option>
+            </select>
+          </div>
+          <div class="cp-phone-field">
+            <input type="tel" id="cpPhoneInput" placeholder="Phone number" maxlength="10">
+          </div>
+        </div>
+        <div class="cp-modal-footer" style="justify-content:flex-end;">
+          <button id="cpPhoneConfirmBtn" disabled>Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTP Modal -->
+    <div class="cp-modal-overlay" id="cpOtpModalOverlay">
+      <div class="cp-modal" style="text-align:center;">
+        <button class="cp-modal-close" id="cpOtpModalClose"><i class="bi bi-x-lg"></i></button>
+        <h2 style="font-size:22px;">Confirm your number</h2>
+        <p class="cp-step-desc" style="margin-bottom:24px;">Enter the 4-digit code that Airbnb has just sent to <span
+            id="cpOtpPhoneDisplay"></span>:</p>
+        <div class="cp-otp-boxes">
+          <input type="text" maxlength="1" class="cp-otp-box">
+          <input type="text" maxlength="1" class="cp-otp-box">
+          <input type="text" maxlength="1" class="cp-otp-box">
+          <input type="text" maxlength="1" class="cp-otp-box">
+        </div>
+        <button id="cpOtpContinueBtn" disabled style="width:100%; margin:20px 0;">Continue</button>
+        <p style="font-size:14px;">Didn't get a text? <a href="#" id="cpOtpResend">Send again</a></p>
+        <p style="margin-top:12px;"><a href="#">Call me instead</a></p>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="cp-loading-overlay" id="cpLoadingOverlay">
+      <div class="cp-loading-dots"><span></span><span></span><span></span></div>
+      <p>We're getting<br>your reservation<br>ready</p>
+    </div>
+
+    <!-- Razorpay-style Payment Modal -->
+    <div class="cp-pay-overlay" id="cpPayOverlay">
+      <div class="cp-pay-modal">
+        <div class="cp-pay-left">
+          <div class="cp-pay-price-box">
+            <div class="cp-pay-price-label">Price Summary</div>
+            <div class="cp-pay-price-amt" id="cpPayAmount">₹0</div>
+          </div>
+          <div class="cp-pay-brand">
+            <i class="bi bi-airplane-fill" style="font-size:28px;"></i>
+            <span>Airbnb</span>
+          </div>
+        </div>
+        <div class="cp-pay-right">
+          <div class="cp-pay-header">
+            <span>Payment Options</span>
+            <div>
+              <i class="bi bi-three-dots"></i>
+              <button id="cpPayClose"><i class="bi bi-x-lg"></i></button>
+            </div>
+          </div>
+          <div class="cp-pay-body">
+            <div class="cp-pay-tabs">
+              <div class="cp-pay-tab active" data-tab="upi">UPI</div>
+              <div class="cp-pay-tab" data-tab="cards">Cards</div>
+              <div class="cp-pay-tab" data-tab="netbanking">Netbanking</div>
+            </div>
+            <div class="cp-pay-content">
+
+              <div class="cp-pay-panel active" id="cpPayPanelUpi">
+                <div class="cp-pay-qr-title">UPI QR <span class="cp-pay-timer"><i class="bi bi-clock"></i> <span
+                      id="cpPayQrTimer">10:00</span></span></div>
+                <div class="cp-pay-qr-box">
+                  <div class="cp-pay-qr-img"><i class="bi bi-qr-code" style="font-size:100px;"></i></div>
+                  <div>
+                    <p>Scan the QR using any UPI App</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cp-pay-panel" id="cpPayPanelCards">
+                <div class="cp-card-title">Add a new card</div>
+                <div class="cp-card-field">
+                  <input type="text" placeholder="Card Number" maxlength="19">
+                </div>
+                <div class="cp-card-row">
+                  <div class="cp-card-field"><input type="text" placeholder="MM / YY" maxlength="5"></div>
+                  <div class="cp-card-field"><input type="text" placeholder="CVV" maxlength="3"></div>
+                </div>
+                <label class="cp-card-checkbox">
+                  <input type="checkbox"> Save this card as per RBI guidelines
+                </label>
+                <button id="cpCardContinueBtn" class="cp-card-continue-btn">Continue</button>
+              </div>
+
+              <div class="cp-pay-panel" id="cpPayPanelNetbanking">
+                <div class="cp-pay-search">
+                  <i class="bi bi-search"></i>
+                  <input type="text" id="cpBankSearch" placeholder="Search for Banks">
+                </div>
+
+                <div class="cp-bank-group-title">Suggested Banks</div>
+                <div class="cp-bank-row" data-bank="state bank of india">
+                  <div class="cp-bank-icon" style="background:#1a73e8;"><i class="bi bi-bank" style="color:#fff;"></i>
+                  </div>
+                  <span>State Bank of India</span>
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+                <div class="cp-bank-row" data-bank="hdfc bank">
+                  <div class="cp-bank-icon" style="background:#e8443c;"><i class="bi bi-bank" style="color:#fff;"></i>
+                  </div>
+                  <span>HDFC Bank</span>
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+                <div class="cp-bank-row" data-bank="icici bank">
+                  <div class="cp-bank-icon" style="background:#f47121;"><i class="bi bi-bank" style="color:#fff;"></i>
+                  </div>
+                  <span>ICICI Bank</span>
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+                <div class="cp-bank-row" data-bank="kotak mahindra bank">
+                  <div class="cp-bank-icon" style="background:#e6007e;"><i class="bi bi-bank" style="color:#fff;"></i>
+                  </div>
+                  <span>Kotak Mahindra Bank</span>
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+                <div class="cp-bank-row" data-bank="axis bank">
+                  <div class="cp-bank-icon" style="background:#97144d;"><i class="bi bi-bank" style="color:#fff;"></i>
+                  </div>
+                  <span>Axis Bank</span>
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+
+                <div class="cp-bank-group-title">All Banks</div>
+                <div class="cp-bank-row" data-bank="airtel payments bank">
+                  <div class="cp-bank-icon" style="background:#e40000;"><i class="bi bi-bank" style="color:#fff;"></i>
+                  </div>
+                  <span>Airtel Payments Bank</span>
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+                <div class="cp-bank-row" data-bank="bank of baroda">
+                  <div class="cp-bank-icon" style="background:#f7941d;"><i class="bi bi-bank" style="color:#fff;"></i>
+                  </div>
+                  <span>Bank of Baroda</span>
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+                <div class="cp-bank-row" data-bank="punjab national bank">
+                  <div class="cp-bank-icon" style="background:#003b71;"><i class="bi bi-bank" style="color:#fff;"></i>
+                  </div>
+                  <span>Punjab National Bank</span>
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+                <div class="cp-bank-row" data-bank="yes bank">
+                  <div class="cp-bank-icon" style="background:#003087;"><i class="bi bi-bank" style="color:#fff;"></i>
+                  </div>
+                  <span>Yes Bank</span>
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="cp-pay-footer"><i class="bi bi-clock-history"></i> This page will timeout in <span
+              id="cpPayFooterTimer">15:00</span> minutes</div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <!-- Change Dates Modal -->
+  <div class="cp-modal-overlay" id="cpDatesModalOverlay">
+    <div class="cp-modal cp-modal-wide">
+      <button class="cp-modal-close" id="cpDatesModalClose"><i class="bi bi-x-lg"></i></button>
+      <h2>Change dates</h2>
+      <div class="cp-checkin-time-row">
+        <div>
+          <div class="cp-info-label">Check-in time</div>
+          <div class="cp-info-value" id="cpCheckinTimeVal">12:00 pm – 2:00 pm</div>
+        </div>
+        <button class="cp-change-btn">Change</button>
+      </div>
+      <hr class="cp-divider">
+      <div class="cp-cal-header">
+        <button id="cpCalPrevMonth"><i class="bi bi-chevron-left"></i></button>
+        <div class="cp-cal-months">
+          <div class="cp-cal-month-label" id="cpCalMonthLabel1"></div>
+          <div class="cp-cal-month-label" id="cpCalMonthLabel2"></div>
+        </div>
+        <button id="cpCalNextMonth"><i class="bi bi-chevron-right"></i></button>
+      </div>
+      <div class="cp-cal-grids">
+        <div class="cp-cal-grid" id="cpCalGrid1"></div>
+        <div class="cp-cal-grid" id="cpCalGrid2"></div>
+      </div>
+      <div class="cp-modal-footer">
+        <a href="#" id="cpClearDates">Clear dates</a>
+        <button id="cpDatesSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Guests Modal -->
+  <div class="cp-modal-overlay" id="cpGuestsModalOverlay">
+    <div class="cp-modal">
+      <button class="cp-modal-close" id="cpGuestsModalClose"><i class="bi bi-x-lg"></i></button>
+      <h2>Change guests</h2>
+      <p class="cp-step-desc" style="margin-bottom:24px;">This place has a maximum of 3 guests, not including infants.
+        If you're bringing more than 2 pets, please let your host know.</p>
+
+      <div class="cp-guest-row" data-count="adults">
+        <div>
+          <div class="cp-guest-label">Adults</div>
+          <div class="cp-guest-sub">Age 13+</div>
+        </div>
+        <div class="cp-guest-controls">
+          <button class="cp-guest-minus">−</button>
+          <span class="cp-guest-val">1</span>
+          <button class="cp-guest-plus">+</button>
+        </div>
+      </div>
+      <div class="cp-guest-row" data-count="children">
+        <div>
+          <div class="cp-guest-label">Children</div>
+          <div class="cp-guest-sub">Ages 2–12</div>
+        </div>
+        <div class="cp-guest-controls">
+          <button class="cp-guest-minus">−</button>
+          <span class="cp-guest-val">0</span>
+          <button class="cp-guest-plus">+</button>
+        </div>
+      </div>
+      <div class="cp-guest-row" data-count="infants">
+        <div>
+          <div class="cp-guest-label">Infants</div>
+          <div class="cp-guest-sub">Under 2</div>
+        </div>
+        <div class="cp-guest-controls">
+          <button class="cp-guest-minus">−</button>
+          <span class="cp-guest-val">0</span>
+          <button class="cp-guest-plus">+</button>
+        </div>
+      </div>
+      <div class="cp-guest-row" data-count="pets">
+        <div>
+          <div class="cp-guest-label">Pets</div><a href="#" class="cp-guest-sub-link">Bringing a service animal?</a>
+        </div>
+        <div class="cp-guest-controls">
+          <button class="cp-guest-minus">−</button>
+          <span class="cp-guest-val">0</span>
+          <button class="cp-guest-plus">+</button>
+        </div>
+      </div>
+
+      <div class="cp-modal-footer">
+        <a href="#" id="cpGuestsCancel">Cancel</a>
+        <button id="cpGuestsSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
 
 
   <!-- Become a Host Flow -->
@@ -18715,277 +19599,743 @@
   </div>
 
 
-    <!-- Switch to hosting -->
-    <!-- Hosting Dashboard (Today / Calendar) -->
-    <link rel="stylesheet" href="hosting-dashboard.css">
+  <!-- Switch to hosting -->
+  <!-- Hosting Dashboard (Today / Calendar) -->
+  <link rel="stylesheet" href="hosting-dashboard.css">
 
-    <div id="hostingDashboard" class="hd-root">
+  <div id="hostingDashboard" class="hd-root">
 
-      <nav class="hd-navbar">
-        <div class="hd-nav-inner">
-          <div class="hd-nav-left" id="hostingDashLogo">
-            <img src="air-logo.png" alt="Airbnb" class="hd-logo">
-            <span class="hd-brand">airbnb</span>
-          </div>
-          <div class="hd-nav-center">
-            <span class="hd-tab active" data-hdpanel="today">Today</span>
-            <span class="hd-tab" data-hdpanel="calendar">Calendar</span>
-            <span class="hd-tab">Listings</span>
-            <span class="hd-tab">Messages</span>
-          </div>
-          <div class="hd-nav-right">
-            <span class="hd-switch" id="switchToTravellingLink">Switch to travelling</span>
-            <div class="hd-avatar">Z</div>
-            <div class="hd-menu"><a href="#" onclick="return false;"><i class="bi bi-list"></i></a></div>
-          </div>
+    <nav class="hd-navbar">
+      <div class="hd-nav-inner">
+        <div class="hd-nav-left" id="hostingDashLogo">
+          <img src="air-logo.png" alt="Airbnb" class="hd-logo">
+
         </div>
-      </nav>
-
-      <!-- ===== TODAY PANEL ===== -->
-      <div class="hd-panel active" id="hdTodayPanel">
-        <div class="hd-container">
-          <div class="hd-alert-row">
-            <div class="hd-alert-card" id="hdServiceFeeCard">
-              <div class="hd-alert-icon hd-icon-gold">🏛️</div>
-              <div>
-                <div class="hd-alert-title">We're simplifying service fees</div>
-                <div class="hd-alert-sub">Action required by 13 October</div>
-              </div>
-            </div>
-            <div class="hd-alert-card">
-              <div class="hd-alert-icon hd-icon-pink">✔️</div>
-              <div>
-                <div class="hd-alert-title">Confirm a few key details</div>
-                <div class="hd-alert-sub">Required to publish</div>
-              </div>
-            </div>
-          </div>
+        <div class="hd-nav-center">
+          <span class="hd-tab active" data-hdpanel="today">Today</span>
+          <span class="hd-tab" data-hdpanel="calendar">Calendar</span>
+          <span class="hd-tab" data-hdpanel="listings">Listings</span>
+          <span class="hd-tab" id="hdMessagesTab">Messages</span>
         </div>
-
-        <div class="hd-empty-state">
-          <div class="hd-toggle-pill">
-            <button class="hd-toggle-btn hd-toggle-active">Today</button>
-            <button class="hd-toggle-btn">Upcoming</button>
-          </div>
-          <div>
-            <img src="images2/travelling_today.avif" alt="Travelling book" class="hd-empty-image">
-            <h2 class="hd-empty-title">You don't have any reservations</h2>
-            <p class="hd-empty-text">To get booked, you'll need to complete and publish your listing.</p>
-          </div>
+        <div class="hd-nav-right">
+          <span class="hd-switch" id="switchToTravellingLink">Switch to travelling</span>
+          <div class="hd-avatar">Z</div>
+          <div class="hd-menu"><a href="#" onclick="return false;"><i class="bi bi-list"></i></a></div>
         </div>
-
-        <div id="hdTodayFooterSlot"></div>
       </div>
+    </nav>
 
-      <!-- ===== CALENDAR PANEL ===== -->
-      <div class="hd-panel" id="hdCalendarPanel">
-        <div class="hd-container">
-          <div class="hd-alert-row">
-            <div class="hd-alert-card">
-              <div class="hd-alert-icon hd-icon-gold">🏛️</div>
-              <div>
-                <div class="hd-alert-title">We're simplifying service fees</div>
-                <div class="hd-alert-sub">Action required by 13 October</div>
-              </div>
-            </div>
-            <div class="hd-alert-card">
-              <div class="hd-alert-icon hd-icon-pink">✔️</div>
-              <div>
-                <div class="hd-alert-title">Confirm a few key details</div>
-                <div class="hd-alert-sub">Required to publish</div>
-              </div>
+    <!-- ===== TODAY PANEL ===== -->
+    <div class="hd-panel active" id="hdTodayPanel">
+      <div class="hd-container">
+        <div class="hd-alert-row">
+          <div class="hd-alert-card" id="hdServiceFeeCard">
+            <div class="hd-alert-icon hd-icon-gold">🏛️</div>
+            <div>
+              <div class="hd-alert-title">We're simplifying service fees</div>
+              <div class="hd-alert-sub">Action required by 13 October</div>
             </div>
           </div>
-        </div>
-
-        <div class="hd-calendar-layout">
-
-          <!-- Calendar grid -->
-          <div class="hd-calendar-main">
-            <div class="hd-calendar-head">
-              <h1 id="hdCalMonthLabel" class="hd-cal-month">June</h1>
-              <div class="hd-calendar-controls">
-                <button class="hd-month-btn">Month</button>
-                <button class="hd-grid-btn"><i class="bi bi-grid-3x3-gap"></i></button>
-              </div>
+          <div class="hd-alert-card">
+            <div class="hd-alert-icon hd-icon-pink">✔️</div>
+            <div>
+              <div class="hd-alert-title">Confirm a few key details</div>
+              <div class="hd-alert-sub">Required to publish</div>
             </div>
-            <div class="hd-cal-weekdays">
-              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-            </div>
-            <div id="hdCalGrid" class="hd-cal-grid"></div>
-          </div>
-
-          <!-- Sidebar: list <-> detail views -->
-          <div class="hd-sidebar">
-
-            <!-- LIST VIEW -->
-            <div id="hdSideList">
-              <div class="hd-side-row" data-detail="pricing">
-                <div>
-                  <div class="hd-side-title">Pricing</div>
-                  <div class="hd-side-sub">₹1,680 - ₹1,764 per night</div>
-                </div>
-                <i class="bi bi-chevron-right"></i>
-              </div>
-              <div class="hd-side-row" data-detail="discounts">
-                <div>
-                  <div class="hd-side-title">Discounts</div>
-                  <div class="hd-side-sub">10% weekly discount<br>20% monthly discount</div>
-                </div>
-                <i class="bi bi-chevron-right"></i>
-              </div>
-              <div class="hd-side-row" data-detail="availability">
-                <div>
-                  <div class="hd-side-title">Availability</div>
-                  <div class="hd-side-sub">1-365 night stays<br>Same-day advance notice</div>
-                </div>
-                <i class="bi bi-chevron-right"></i>
-              </div>
-            </div>
-
-            <!-- PRICING DETAIL -->
-            <div class="hd-side-detail" id="hdDetailPricing">
-              <button class="hd-detail-back"><i class="bi bi-arrow-left"></i></button>
-              <h2 class="hd-detail-title">Pricing</h2>
-              <p class="hd-detail-sub">These apply to all nights, unless you customise them by date.</p>
-
-              <div class="hd-detail-card">
-                <div class="hd-detail-label">Base price</div>
-                <div class="hd-detail-value">₹1,680</div>
-              </div>
-              <div class="hd-detail-card">
-                <div class="hd-detail-label">Weekend adjustment</div>
-                <div class="hd-detail-inline">
-                  <span class="hd-detail-value">+5%</span>
-                  <span class="hd-detail-note">₹1,764 for Fri and Sat</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- DISCOUNTS DETAIL -->
-            <div class="hd-side-detail" id="hdDetailDiscounts">
-              <button class="hd-detail-back"><i class="bi bi-arrow-left"></i></button>
-              <h2 class="hd-detail-title">Discounts</h2>
-              <p class="hd-detail-sub">These apply to all nights, unless you customise them by date.</p>
-
-              <div class="hd-detail-card">
-                <div class="hd-detail-label">Weekly</div>
-                <div class="hd-detail-note">For 7 nights or more</div>
-                <div class="hd-detail-value">10%</div>
-                <div class="hd-detail-small">Weekly average is ₹10,735</div>
-              </div>
-              <div class="hd-detail-card">
-                <div class="hd-detail-label">Monthly</div>
-                <div class="hd-detail-note">For 28 nights or more</div>
-                <div class="hd-detail-value">20%</div>
-                <div class="hd-detail-small">Monthly average is ₹40,858</div>
-              </div>
-            </div>
-
-            <!-- AVAILABILITY DETAIL -->
-            <div class="hd-side-detail" id="hdDetailAvailability">
-              <button class="hd-detail-back"><i class="bi bi-arrow-left"></i></button>
-              <h2 class="hd-detail-title">Availability</h2>
-              <p class="hd-detail-sub">These apply to all nights, unless you customise them by date.</p>
-
-              <div class="hd-detail-card">
-                <div class="hd-detail-label">Minimum nights</div>
-                <div class="hd-detail-value">1</div>
-              </div>
-              <div class="hd-detail-card">
-                <div class="hd-detail-label">Maximum nights</div>
-                <div class="hd-detail-value">365</div>
-              </div>
-              <div class="hd-detail-card">
-                <div class="hd-detail-label">Advance notice</div>
-                <div class="hd-detail-value hd-detail-value-sm">Same day</div>
-              </div>
-            </div>
-
           </div>
         </div>
       </div>
 
-      <div id="hdTodayFooterSlot">
-        <footer class="hd-footer">
-          <div class="hd-footer-inner">
-            <div class="hd-footer-links">
-              <div class="hd-footer-col">
-                <h5>Support</h5>
-                <p>Help Centre</p>
-                <p>Get help with a safety issue</p>
-                <p>AirCover</p>
-                <p>Anti-discrimination</p>
-                <p>Disability support</p>
-                <p>Cancellation options</p>
-                <p>Report neighbourhood concern</p>
-              </div>
-              <div class="hd-footer-col">
-                <h5>Hosting</h5>
-                <p>Airbnb your home</p>
-                <p>Airbnb your experience</p>
-                <p>Airbnb your service</p>
-                <p>AirCover for Hosts</p>
-                <p>Hosting resources</p>
-                <p>Community forum</p>
-                <p>Hosting responsibly</p>
-                <p>Join a free hosting class</p>
-                <p>Find a co-host</p>
-                <p>Refer a host</p>
-              </div>
-              <div class="hd-footer-col">
-                <h5>Airbnb</h5>
-                <p>2026 Summer Release</p>
-                <p>Newsroom</p>
-                <p>Careers</p>
-                <p>Investors</p>
-                <p>Airbnb.org emergency stays</p>
-              </div>
-            </div>
-            <hr>
-            <div class="hd-footer-copyright">
-              <div class="hd-footer-left">
-                <i class="bi bi-c-circle"></i>
-                <span>2026 Airbnb, Inc.</span>
-                <span>·</span><span>Privacy</span><span>·</span><span>Terms</span><span>·</span><span>Company details</span>
-              </div>
-              <div class="hd-footer-right">
-                <span><i class="bi bi-globe"></i> English (IN)</span>
-                <span><i class="bi bi-currency-rupee"></i> INR</span>
-                <i class="bi bi-facebook"></i><i class="bi bi-twitter-x"></i><i class="bi bi-instagram"></i>
-              </div>
-            </div>
-          </div>
-        </footer>
+      <div class="hd-empty-state">
+        <div class="hd-toggle-pill">
+          <button class="hd-toggle-btn hd-toggle-active">Today</button>
+          <button class="hd-toggle-btn">Upcoming</button>
+        </div>
+        <div>
+          <img src="images2/travelling_today.avif" alt="Travelling book" class="hd-empty-image">
+          <h2 class="hd-empty-title">You don't have any reservations</h2>
+          <p class="hd-empty-text">To get booked, you'll need to complete and publish your listing.</p>
+        </div>
       </div>
+
+      <div id="hdTodayFooterSlot"></div>
+
 
     </div>
 
-    <!-- Service Fee popup modal -->
-    <div id="hdServiceFeeModal" class="hd-modal-overlay">
-      <div class="hd-modal-box">
-        <button id="hdServiceFeeModalClose" class="hd-modal-close"><i class="bi bi-x-lg"></i></button>
-        <p class="hd-modal-eyebrow">Action required by 13 October</p>
-        <div class="hd-modal-emoji">💰</div>
-        <h2 class="hd-modal-title">We're simplifying service fees</h2>
-        <p class="hd-modal-text">To keep your earnings the same, you'll need to take action before 13 October.</p>
-        <button id="hdServiceFeeGetStartedBtn" class="hd-modal-btn">Get started</button>
+    <!-- ===== CALENDAR PANEL ===== -->
+    <div class="hd-panel" id="hdCalendarPanel">
+      <div class="hd-container">
+        <div class="hd-alert-row">
+          <div class="hd-alert-card">
+            <div class="hd-alert-icon hd-icon-gold">🏛️</div>
+            <div>
+              <div class="hd-alert-title">We're simplifying service fees</div>
+              <div class="hd-alert-sub">Action required by 13 October</div>
+            </div>
+          </div>
+          <div class="hd-alert-card">
+            <div class="hd-alert-icon hd-icon-pink">✔️</div>
+            <div>
+              <div class="hd-alert-title">Confirm a few key details</div>
+              <div class="hd-alert-sub">Required to publish</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hd-calendar-layout">
+
+        <!-- Calendar grid -->
+        <div class="hd-calendar-main">
+          <div class="hd-calendar-head">
+            <div style="display:flex; align-items:center; gap:16px;">
+              <button id="hdCalPrevBtn"
+                style="width:36px; height:36px; border-radius:50%; border:1px solid #ddd; background:#fff; cursor:pointer;"><i
+                  class="bi bi-chevron-left"></i></button>
+              <h1 id="hdCalMonthLabel" style="font-size:32px; font-weight:700; min-width:160px;">June</h1>
+              <button id="hdCalNextBtn"
+                style="width:36px; height:36px; border-radius:50%; border:1px solid #ddd; background:#fff; cursor:pointer;"><i
+                  class="bi bi-chevron-right"></i></button>
+            </div>
+            <div class="hd-calendar-controls">
+              <button class="hd-month-btn">Month</button>
+              <button class="hd-grid-btn"><i class="bi bi-grid-3x3-gap"></i></button>
+            </div>
+          </div>
+          <div class="hd-cal-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="hdCalGrid" class="hd-cal-grid"></div>
+        </div>
+
+        <!-- Sidebar: list <-> detail views -->
+        <div class="hd-sidebar">
+
+          <!-- LIST VIEW -->
+          <div id="hdSideList">
+            <div class="hd-side-row" data-detail="pricing">
+              <div>
+                <div class="hd-side-title">Pricing</div>
+                <div class="hd-side-sub">₹1,680 - ₹1,764 per night</div>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </div>
+            <div class="hd-side-row" data-detail="discounts">
+              <div>
+                <div class="hd-side-title">Discounts</div>
+                <div class="hd-side-sub">10% weekly discount<br>20% monthly discount</div>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </div>
+            <div class="hd-side-row" data-detail="availability">
+              <div>
+                <div class="hd-side-title">Availability</div>
+                <div class="hd-side-sub">1-365 night stays<br>Same-day advance notice</div>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </div>
+          </div>
+
+          <!-- PRICING DETAIL -->
+          <div class="hd-side-detail" id="hdDetailPricing">
+            <button class="hd-detail-back"><i class="bi bi-arrow-left"></i></button>
+            <h2 class="hd-detail-title">Pricing</h2>
+            <p class="hd-detail-sub">These apply to all nights, unless you customise them by date.</p>
+
+            <div class="hd-detail-card">
+              <div class="hd-detail-label">Base price</div>
+              <div class="hd-detail-value">₹1,680</div>
+            </div>
+            <div class="hd-detail-card">
+              <div class="hd-detail-label">Weekend adjustment</div>
+              <div class="hd-detail-inline">
+                <span class="hd-detail-value">+5%</span>
+                <span class="hd-detail-note">₹1,764 for Fri and Sat</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DISCOUNTS DETAIL -->
+          <div class="hd-side-detail" id="hdDetailDiscounts">
+            <button class="hd-detail-back"><i class="bi bi-arrow-left"></i></button>
+            <h2 class="hd-detail-title">Discounts</h2>
+            <p class="hd-detail-sub">These apply to all nights, unless you customise them by date.</p>
+
+            <div class="hd-detail-card">
+              <div class="hd-detail-label">Weekly</div>
+              <div class="hd-detail-note">For 7 nights or more</div>
+              <div class="hd-detail-value">10%</div>
+              <div class="hd-detail-small">Weekly average is ₹10,735</div>
+            </div>
+            <div class="hd-detail-card">
+              <div class="hd-detail-label">Monthly</div>
+              <div class="hd-detail-note">For 28 nights or more</div>
+              <div class="hd-detail-value">20%</div>
+              <div class="hd-detail-small">Monthly average is ₹40,858</div>
+            </div>
+          </div>
+
+          <!-- AVAILABILITY DETAIL -->
+          <div class="hd-side-detail" id="hdDetailAvailability">
+            <button class="hd-detail-back"><i class="bi bi-arrow-left"></i></button>
+            <h2 class="hd-detail-title">Availability</h2>
+            <p class="hd-detail-sub">These apply to all nights, unless you customise them by date.</p>
+
+            <div class="hd-detail-card">
+              <div class="hd-detail-label">Minimum nights</div>
+              <div class="hd-detail-value">1</div>
+            </div>
+            <div class="hd-detail-card">
+              <div class="hd-detail-label">Maximum nights</div>
+              <div class="hd-detail-value">365</div>
+            </div>
+            <div class="hd-detail-card">
+              <div class="hd-detail-label">Advance notice</div>
+              <div class="hd-detail-value hd-detail-value-sm">Same day</div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
+    <!-- ===== LISTINGS PANEL ===== -->
+    <div class="hd-panel" id="hdListingsPanel" style="display:none;">
+      <div style="display:flex; align-items:center; justify-content:center; height:60vh;">
+        <h1 style="font-size:28px; font-weight:700; text-align:center;">Create your listing</h1>
+      </div>
+    </div>
+
+    <div id="hdTodayFooterSlot">
+      <footer class="hd-footer">
+        <div class="hd-footer-inner">
+          <div class="hd-footer-links">
+            <div class="hd-footer-col">
+              <h5>Support</h5>
+              <p>Help Centre</p>
+              <p>Get help with a safety issue</p>
+              <p>AirCover</p>
+              <p>Anti-discrimination</p>
+              <p>Disability support</p>
+              <p>Cancellation options</p>
+              <p>Report neighbourhood concern</p>
+            </div>
+            <div class="hd-footer-col">
+              <h5>Hosting</h5>
+              <p>Airbnb your home</p>
+              <p>Airbnb your experience</p>
+              <p>Airbnb your service</p>
+              <p>AirCover for Hosts</p>
+              <p>Hosting resources</p>
+              <p>Community forum</p>
+              <p>Hosting responsibly</p>
+              <p>Join a free hosting class</p>
+              <p>Find a co-host</p>
+              <p>Refer a host</p>
+            </div>
+            <div class="hd-footer-col">
+              <h5>Airbnb</h5>
+              <p>2026 Summer Release</p>
+              <p>Newsroom</p>
+              <p>Careers</p>
+              <p>Investors</p>
+              <p>Airbnb.org emergency stays</p>
+            </div>
+          </div>
+          <hr>
+          <div class="hd-footer-copyright">
+            <div class="hd-footer-left">
+              <i class="bi bi-c-circle"></i>
+              <span>2026 Airbnb, Inc.</span>
+              <span>·</span><span>Privacy</span><span>·</span><span>Terms</span><span>·</span><span>Company
+                details</span>
+            </div>
+            <div class="hd-footer-right">
+              <span><i class="bi bi-globe"></i> English (IN)</span>
+              <span><i class="bi bi-currency-rupee"></i> INR</span>
+              <i class="bi bi-facebook"></i><i class="bi bi-twitter-x"></i><i class="bi bi-instagram"></i>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <!-- Service Fee popup modal -->
+  <div id="hdServiceFeeModal" class="hd-modal-overlay">
+    <div class="hd-modal-box">
+      <button id="hdServiceFeeModalClose" class="hd-modal-close"><i class="bi bi-x-lg"></i></button>
+      <p class="hd-modal-eyebrow">Action required by 13 October</p>
+      <div class="hd-modal-emoji">💰</div>
+      <h2 class="hd-modal-title">We're simplifying service fees</h2>
+      <p class="hd-modal-text">To keep your earnings the same, you'll need to take action before 13 October.</p>
+      <button id="hdServiceFeeGetStartedBtn" class="hd-modal-btn">Get started</button>
+    </div>
+  </div>
 
 
 
   </div>
   <!-- end propertyOverlay -->
 
-  <script src="script.js"></script>
 
-  <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U="
+  <!-- Hosting Menu Slide-in -->
+  <div id="hdMenuOverlay" style="display:none; position:fixed; inset:0; z-index:9800; background:rgba(0,0,0,0.3);">
+    <div id="hdMenuPanel"
+      style="position:absolute; top:0; right:0; width:520px; max-width:92vw; height:100%; background:#fff; box-shadow:-4px 0 24px rgba(0,0,0,0.15); overflow-y:auto; transform:translateX(100%); transition:transform 0.3s ease;">
+
+      <div id="hdMenuMainView" style="padding:16px 40px 40px;">
+        <h1 style="font-size:34px; font-weight:700; margin-bottom:24px;">Menu</h1>
+
+        <div style="background:#f5f0e8; border-radius:20px; padding:32px; text-align:center; margin-bottom:24px;">
+          <div
+            style="display:flex; justify-content:center; gap:-10px; margin-bottom:20px; position:relative; height:140px;">
+            <img src="images2/profile/gaurav.jpg" alt=""
+              style="width:110px; height:110px; object-fit:cover; border-radius:12px; border:4px solid #fff; position:absolute; left:calc(50% - 110px); top:0; transform:rotate(-4deg); box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+            <img src="images2/profile/arbaazhussainseoexpert_1776883192_833.jpg" alt=""
+              style="width:110px; height:110px; object-fit:cover; border-radius:12px; border:4px solid #fff; position:absolute; left:calc(50% - 10px); top:20px; transform:rotate(4deg); box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+          </div>
+          <h2 style="font-size:22px; font-weight:700; margin-bottom:8px;">New to Airbnb?</h2>
+          <p style="color:#717171; font-size:15px; margin-bottom:20px; line-height:1.5;">Discover tips and best
+            practices shared by top-rated hosts.</p>
+          <button
+            style="width:100%; background:#fff; border:1px solid #222; border-radius:8px; padding:14px; font-weight:600; cursor:pointer;">Get
+            started</button>
+        </div>
+
+        <div class="hd-menu-item" id="hdMenuAccountSettingsItem"
+          style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-gear" style="font-size:20px;"></i> Account settings
+        </div>
+        <div class="hd-menu-item" id="hdMenuLangItem"
+          style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-globe" style="font-size:20px;"></i> Languages &amp; currency
+        </div>
+        <div class="hd-menu-item"
+          style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-journal-bookmark" style="font-size:20px;"></i> Hosting resources
+        </div>
+        <div class="hd-menu-item" id="hdMenuHelpItem"
+          style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-question-circle" style="font-size:20px;"></i> Get help
+        </div>
+        <div class="hd-menu-item"
+          style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-person-arms-up" style="font-size:20px;"></i> Find a co-host
+        </div>
+        <div class="hd-menu-item" id="hdMenuCreateListingItem"
+          style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-plus-lg" style="font-size:20px;"></i> Create a new listing
+        </div>
+        <div class="hd-menu-item" id="hdMenuReferHostItem" style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-people" style="font-size:20px;"></i> Refer a host
+        </div>
+
+        <hr style="border:none; border-top:1px solid #ebebeb; margin:16px 0;">
+
+        <div class="hd-menu-item" id="hdMenuLogoutItem"
+          style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-box-arrow-right" style="font-size:20px;"></i> Log out
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:24px 24px 0;">
+        <button id="hdMenuBackBtn"
+          style="display:none; width:40px; height:40px; border-radius:50%; border:1px solid #ddd; background:#fff; cursor:pointer;"><i
+            class="bi bi-arrow-left"></i></button>
+        <div style="display:flex; gap:12px; margin-left:auto;">
+          <button
+            style="width:40px; height:40px; border-radius:50%; border:none; background:#f2f2f2; cursor:pointer;"><i
+              class="bi bi-bell"></i></button>
+          <button id="hdMenuCloseBtn"
+            style="width:40px; height:40px; border-radius:50%; border:none; background:#f2f2f2; cursor:pointer;"><i
+              class="bi bi-x-lg"></i></button>
+        </div>
+      </div>
+
+
+      <!-- Hosting resources sub-panel -->
+      <div id="hdMenuResourcesView" style="display:none; padding:16px 40px 40px;">
+        <h1 style="font-size:34px; font-weight:700; margin-bottom:24px;">Hosting resources</h1>
+
+        <div class="hd-resource-card" style="display:flex; align-items:center; justify-content:space-between; border:1px solid #ddd; border-radius:16px; padding:20px; margin-bottom:16px; cursor:pointer;">
+          <div>
+            <div style="font-weight:700; font-size:17px; margin-bottom:4px;">Resource Centre</div>
+            <div style="color:#717171; font-size:14px;">Discover hosting tips, news and best practices.</div>
+          </div>
+          <div style="font-size:32px; flex-shrink:0; margin-left:16px;">📚</div>
+        </div>
+
+        <div class="hd-resource-card" style="display:flex; align-items:center; justify-content:space-between; border:1px solid #ddd; border-radius:16px; padding:20px; margin-bottom:16px; cursor:pointer;">
+          <div>
+            <div style="font-weight:700; font-size:17px; margin-bottom:4px;">Community Centre</div>
+            <div style="color:#717171; font-size:14px;">Chat online with hosts from around the globe.</div>
+          </div>
+          <div style="font-size:32px; flex-shrink:0; margin-left:16px;">💬</div>
+        </div>
+
+        <div class="hd-resource-card" style="display:flex; align-items:center; justify-content:space-between; border:1px solid #ddd; border-radius:16px; padding:20px; margin-bottom:16px; cursor:pointer;">
+          <div>
+            <div style="font-weight:700; font-size:17px; margin-bottom:4px;">Host Clubs</div>
+            <div style="color:#717171; font-size:14px;">Meet and connect with other hosts in your area.</div>
+          </div>
+          <div style="font-size:32px; flex-shrink:0; margin-left:16px;">🧑‍🤝‍🧑</div>
+        </div>
+
+        <div class="hd-resource-card" style="display:flex; align-items:center; justify-content:space-between; border:1px solid #ddd; border-radius:16px; padding:20px; cursor:pointer;">
+          <div>
+            <div style="font-weight:700; font-size:17px; margin-bottom:4px;">Hosting classes</div>
+            <div style="color:#717171; font-size:14px;">Join a free hosting webinar led by top-performing Superhosts.</div>
+          </div>
+          <div style="font-size:32px; flex-shrink:0; margin-left:16px;">📓</div>
+        </div>
+      </div>
+
+      <!-- Get help sub-panel -->
+      <div id="hdMenuGetHelpView" style="display:none; padding:16px 40px 40px;">
+        <h1 style="font-size:34px; font-weight:700; margin-bottom:24px;">Get help</h1>
+
+        <div class="hd-help-row" style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-question-circle" style="font-size:20px;"></i> Visit the Help Centre
+        </div>
+        <div class="hd-help-row" style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-shield-check" style="font-size:20px;"></i> Get help with a safety issue
+        </div>
+        <div class="hd-help-row" style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-people" style="font-size:20px;"></i> Report neighbourhood concern
+        </div>
+        <div class="hd-help-row" style="display:flex; align-items:center; gap:16px; padding:18px 0; cursor:pointer; font-size:16px; font-weight:600;">
+          <i class="bi bi-pencil" style="font-size:20px;"></i> Give us feedback
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+
+  <!-- Find a Co-host Page (first screen only) -->
+  <div id="findCoHostPage" style="display:none; position:fixed; inset:0; z-index:9800; background:#fff; overflow-y:auto;">
+    <nav style="display:flex; align-items:center; justify-content:space-between; padding:24px 60px; border-bottom:1px solid #ebebeb;">
+      <img src="air-logo.png" alt="Airbnb" style="height:30px;">
+      <button id="findCoHostExitBtn" style="border:1px solid #222; border-radius:999px; background:#fff; padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer;">Exit</button>
+    </nav>
+
+    <div style="max-width:900px; margin:0; padding:40px 60px 120px;" id="chStepBody">
+
+      <!-- Step 0: intro (your existing first screen) -->
+      <div class="ch-step active" data-chstep="intro">
+        <h1 style="font-size:34px; font-weight:700; margin-bottom:16px;">Find someone to help you host</h1>
+        <p style="color:#717171; font-size:17px; margin-bottom:48px; max-width:600px;">Get help managing your home and guests from a co-host – a top-rated Airbnb host.</p>
+
+        <div style="display:flex; align-items:flex-start; gap:20px; margin-bottom:32px;">
+          <div style="font-size:32px;">📋</div>
+          <div>
+            <div style="font-weight:700; font-size:17px; margin-bottom:4px;">Choose the help you need</div>
+            <div style="color:#717171; font-size:15px;">Let a co-host handle everything, or choose from a list of services.</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:20px; margin-bottom:32px;">
+          <div style="font-size:32px;">🔑</div>
+          <div>
+            <div style="font-weight:700; font-size:17px; margin-bottom:4px;">Get on-site support</div>
+            <div style="color:#717171; font-size:15px;">Co-hosts can be at your home to help when you need it.</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:20px;">
+          <div style="font-size:32px;">🖼️</div>
+          <div>
+            <div style="font-weight:700; font-size:17px; margin-bottom:4px;">Make the most of your home</div>
+            <div style="color:#717171; font-size:15px;">Get help styling your space, taking photos and writing a catchy description.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: which listing -->
+      <div class="ch-step" data-chstep="listing" >
+        <h1 style="font-size:30px; font-weight:700; margin-bottom:32px;">Which listing do you need help with?</h1>
+
+
+        <div class="ch-listing-card" data-value="new" style="display:flex; align-items:center; gap:16px; border:1px solid #ddd; border-radius:12px; padding:16px; cursor:pointer;">
+          <div style="width:56px; height:56px; border-radius:8px; background:#f2f2f2; display:flex; align-items:center; justify-content:center; font-size:22px;">+</div>
+          <div style="font-weight:600;">New listing</div>
+        </div>
+      </div>
+
+      <!-- Step 2: location -->
+      <div class="ch-step" data-chstep="location" >
+        <h1 style="font-size:30px; font-weight:700; margin-bottom:32px;">Where's your place located?</h1>
+        <div style="border-radius:16px; overflow:hidden; border:1px solid #ddd; position:relative; height:600px;">
+          <iframe id="chMapIframe" src="https://maps.google.com/maps?q=Nagpur,Maharashtra,India&z=13&output=embed" style="width:100%; height:100%; border:0;" loading="lazy"></iframe>
+          <div style="position:absolute; top:20px; left:20px; right:20px;">
+            <div style="background:#fff; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,0.15); display:flex; align-items:center; gap:12px; padding:16px 24px;">
+              <i class="bi bi-geo-alt-fill"></i>
+              <input type="text" id="chLocationInput" placeholder="Enter your location" style="border:none; outline:none; font-size:16px; flex:1;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: type of help -->
+      <div class="ch-step" data-chstep="helptype" >
+        <h1 style="font-size:30px; font-weight:700; margin-bottom:32px;">Choose the type of help you need</h1>
+
+        <div class="ch-help-card" data-value="full" style="border:1px solid #ddd; border-radius:12px; padding:20px; margin-bottom:20px; display:flex; align-items:center; gap:16px; cursor:pointer;">
+          <div style="font-size:28px;">🏠</div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">Full-service support</div>
+            <div style="color:#717171; font-size:14px;">Everything needed to manage a home and care for guests.</div>
+          </div>
+        </div>
+
+        <p style="font-weight:600; margin-bottom:16px;">Or choose individual services</p>
+
+        <div class="ch-help-card" data-value="listing-setup" style="border:1px solid #ddd; border-radius:12px; padding:20px; margin-bottom:16px; display:flex; align-items:center; gap:16px; cursor:pointer;">
+          <div style="font-size:28px;">💡</div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">Listing setup</div>
+            <div style="color:#717171; font-size:14px;">Custom help with home setup and online listing creation.</div>
+          </div>
+        </div>
+
+        <div class="ch-help-card" data-value="onsite-support" style="border:1px solid #ddd; border-radius:12px; padding:20px; margin-bottom:16px; display:flex; align-items:center; gap:16px; cursor:pointer;">
+          <div style="font-size:28px;">🔍</div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">On-site guest support</div>
+            <div style="color:#717171; font-size:14px;">In-person help available to guests during their stay.</div>
+          </div>
+        </div>
+
+        <div class="ch-help-card" data-value="guest-messaging" style="border:1px solid #ddd; border-radius:12px; padding:20px; margin-bottom:16px; display:flex; align-items:center; gap:16px; cursor:pointer;">
+          <div style="font-size:28px;">💬</div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">Guest messaging</div>
+            <div style="color:#717171; font-size:14px;">Responses to every message before, during or after a stay.</div>
+          </div>
+        </div>
+
+        <div class="ch-help-card" data-value="pricing-availability" style="border:1px solid #ddd; border-radius:12px; padding:20px; margin-bottom:16px; display:flex; align-items:center; gap:16px; cursor:pointer;">
+          <div style="font-size:28px;">🏛️</div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">Pricing &amp; availability</div>
+            <div style="color:#717171; font-size:14px;">Guidance on pricing and calendar settings.</div>
+          </div>
+        </div>
+
+        <div class="ch-help-card" data-value="booking-requests" style="border:1px solid #ddd; border-radius:12px; padding:20px; margin-bottom:16px; display:flex; align-items:center; gap:16px; cursor:pointer;">
+          <div style="font-size:28px;">📅</div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">Booking requests</div>
+            <div style="color:#717171; font-size:14px;">Timely replies to new booking requests.</div>
+          </div>
+        </div>
+
+        <div class="ch-help-card" data-value="cleaning" style="border:1px solid #ddd; border-radius:12px; padding:20px; margin-bottom:16px; display:flex; align-items:center; gap:16px; cursor:pointer;">
+          <div style="font-size:28px;">🧹</div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">Cleaning</div>
+            <div style="color:#717171; font-size:14px;">Full turnover between guests to keep things sparkling.</div>
+          </div>
+        </div>
+
+        <div class="ch-help-card" data-value="listing-photography" style="border:1px solid #ddd; border-radius:12px; padding:20px; display:flex; align-items:center; gap:16px; cursor:pointer;">
+          <div style="font-size:28px;">📷</div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">Listing photography</div>
+            <div style="color:#717171; font-size:14px;">High-quality photos of every room.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: message -->
+      <div class="ch-step" data-chstep="message" >
+        <h1 style="font-size:30px; font-weight:700; margin-bottom:32px;">Write a message to let co-hosts know the details</h1>
+        <textarea id="chMessageInput" maxlength="300" rows="8" style="width:100%; border:1px solid #222; border-radius:12px; padding:20px; font-size:16px; resize:vertical; box-sizing:border-box; outline:none;"></textarea>
+        <div style="margin-top:8px; color:#717171; font-size:14px;">
+          Optional<br>
+          <span id="chMessageCharsLeft">300</span> characters available
+        </div>
+      </div>
+
+    </div>
+
+    <div style="position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ebebeb; padding:20px 60px; display:flex; justify-content:space-between; align-items:center;">
+      <button id="chBackBtn" style="background:none; border:none; font-weight:600; text-decoration:underline; cursor:pointer; font-size:16px;">Back</button>
+      <button id="chNextBtn" disabled style="background:#dddddd; color:#a0a0a0; border:none; border-radius:8px; padding:14px 32px; font-size:16px; font-weight:600; cursor:not-allowed;">Next</button>
+    </div>
+  </div>
+
+  <!-- Refer a Host Page -->
+  <div id="referHostPage" class="refer-page">
+
+    <nav class="hd-navbar refer-navbar">
+      <div class="help-nav-inner">
+
+        <div class="help-nav-left" id="referHostLogo">
+          <img src="air-logo.png" alt="Airbnb" class="refer-logo">
+        </div>
+
+        <div class="refer-nav-links">
+          <span>Today</span>
+          <span>Calendar</span>
+          <span>Listings</span>
+          <span>Messages</span>
+        </div>
+
+        <div class="help-nav-right refer-nav-right">
+          <span class="trips-switch-host">Switch to travelling</span>
+          <div class="trips-avatar">Z</div>
+          <div class="menu">
+            <a href="#" onclick="return false;">
+              <i class="bi bi-list"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+
+    <div class="refer-container">
+
+      <div class="refer-top-buttons">
+        <button id="referQrBtn" class="refer-circle-btn">
+          <i class="bi bi-qr-code"></i>
+        </button>
+
+        <button id="referCustomiseLinkBtn" class="refer-pill-btn">
+          <i class="bi bi-pencil"></i>
+          Customise link
+        </button>
+      </div>
+
+      <h1 class="refer-title">
+        Refer a host, earn cash
+      </h1>
+
+      <div class="refer-cards">
+
+        <div class="refer-type-card selected" data-type="home">
+          <div>
+            <div class="refer-card-title">Home</div>
+            <div class="refer-card-text">
+              You'll earn ₹1,930 INR – ₹10,131 INR
+            </div>
+          </div>
+
+          <div class="refer-card-icon">🏠</div>
+        </div>
+
+        <div class="refer-type-card" data-type="experience">
+          <div>
+            <div class="refer-card-title">Experience</div>
+            <div class="refer-card-text">
+              You'll earn ₹4,824 INR
+            </div>
+          </div>
+
+          <div class="refer-card-icon">🎈</div>
+        </div>
+
+        <div class="refer-type-card" data-type="service">
+          <div>
+            <div class="refer-card-title">Service</div>
+            <div class="refer-card-text">
+              You'll earn ₹9,648 INR
+            </div>
+          </div>
+
+          <div class="refer-card-icon">🛎️</div>
+        </div>
+
+      </div>
+
+      <div class="refer-share-wrapper">
+        <button id="referShareBtn" class="refer-share-btn">
+          Share referral link
+        </button>
+      </div>
+
+      <p class="refer-note">
+        Eligible locations & listing types only. Amounts expire on 19 Sept 2026.
+        <a href="#">Terms apply</a> ·
+        <a href="#">How referrals work</a>
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Share Referral Link Modal -->
+  <div id="referShareModal" style="display:none; position:fixed; inset:0; z-index:9900; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+    <div style="background:#fff; border-radius:20px; width:600px; max-width:92%; padding:40px; position:relative;">
+      <button id="referShareModalClose" style="position:absolute; top:24px; right:24px; background:none; border:none; font-size:18px; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+      <h2 style="font-size:26px; font-weight:700; margin-bottom:24px;">Share your referral link</h2>
+
+      <div style="display:flex; align-items:center; gap:16px; border:1px solid #ddd; border-radius:12px; padding:16px; margin-bottom:24px;">
+        <div style="font-size:32px;">🧑‍🤝‍🧑</div>
+        <div style="font-weight:600; font-size:17px;">You'd be a great Airbnb host!</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div class="refer-share-option" data-action="copy" style="display:flex; align-items:center; gap:12px; border:1px solid #ddd; border-radius:12px; padding:16px 20px; cursor:pointer; font-weight:600;"><i class="bi bi-files"></i> Copy Link</div>
+        <div class="refer-share-option" style="display:flex; align-items:center; gap:12px; border:1px solid #ddd; border-radius:12px; padding:16px 20px; cursor:pointer; font-weight:600;"><i class="bi bi-envelope"></i> Email</div>
+        <div class="refer-share-option" style="display:flex; align-items:center; gap:12px; border:1px solid #ddd; border-radius:12px; padding:16px 20px; cursor:pointer; font-weight:600;"><i class="bi bi-chat-dots"></i> Messages</div>
+        <div class="refer-share-option" style="display:flex; align-items:center; gap:12px; border:1px solid #ddd; border-radius:12px; padding:16px 20px; cursor:pointer; font-weight:600;"><i class="bi bi-whatsapp"></i> WhatsApp</div>
+        <div class="refer-share-option" style="display:flex; align-items:center; gap:12px; border:1px solid #ddd; border-radius:12px; padding:16px 20px; cursor:pointer; font-weight:600;"><i class="bi bi-messenger"></i> Messenger</div>
+        <div class="refer-share-option" style="display:flex; align-items:center; gap:12px; border:1px solid #ddd; border-radius:12px; padding:16px 20px; cursor:pointer; font-weight:600;"><i class="bi bi-facebook"></i> Facebook</div>
+        <div class="refer-share-option" style="display:flex; align-items:center; gap:12px; border:1px solid #ddd; border-radius:12px; padding:16px 20px; cursor:pointer; font-weight:600;"><i class="bi bi-twitter-x"></i> Twitter</div>
+        <div class="refer-share-option" style="display:flex; align-items:center; gap:12px; border:1px solid #ddd; border-radius:12px; padding:16px 20px; cursor:pointer; font-weight:600;"><i class="bi bi-three-dots"></i> More options</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customise Link Modal -->
+  <div id="referCustomLinksModal" style="display:none; position:fixed; inset:0; z-index:9900; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+    <div style="background:#fff; border-radius:20px; width:560px; max-width:92%; padding:40px; position:relative; text-align:center;">
+      <button id="referCustomLinksModalClose" style="position:absolute; top:24px; right:24px; background:none; border:none; font-size:18px; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+      <h2 style="font-size:26px; font-weight:700; margin-bottom:8px;">Custom links</h2>
+      <p style="color:#717171; margin-bottom:32px;">Create up to 3 more homes referral links.</p>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; border:1px solid #ddd; border-radius:12px; padding:20px; margin-bottom:16px; text-align:left;">
+        <div>airbnb.co.in/rp/<br><strong>zanshumm2</strong></div>
+        <button id="referCopyCustomLinkBtn" style="background:none; border:none; cursor:pointer; font-size:18px;"><i class="bi bi-files"></i></button>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; border:1px solid #ddd; border-radius:12px; padding:20px; cursor:pointer; text-align:left;">
+        <div style="font-weight:600;">Create a link</div>
+        <i class="bi bi-plus-lg"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div id="referQrModal" style="display:none; position:fixed; inset:0; z-index:9900; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+    <div style="background:#fff; border-radius:20px; width:520px; max-width:92%; max-height:85vh; overflow-y:auto; padding:40px; position:relative; text-align:center;">
+      <button id="referQrModalClose" style="position:absolute; top:24px; right:24px; background:none; border:none; font-size:18px; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+      <h2 style="font-size:24px; font-weight:700; margin-bottom:12px;">Your referral code</h2>
+      <p style="color:#717171; margin-bottom:32px;">Have your friend scan this code with their device's camera to get started.</p>
+
+      <div style="width:280px; height:280px; margin:0 auto 32px; background:#fff; border-radius:20px; box-shadow:0 4px 20px rgba(0,0,0,0.1); display:flex; align-items:center; justify-content:center; padding:20px;">
+        <svg id="referQrSvg" viewBox="0 0 29 29" width="240" height="240"></svg>
+      </div>
+
+      <button style="width:100%; background:#222; color:#fff; border:none; border-radius:8px; padding:16px; font-weight:700; font-size:16px; cursor:pointer; margin-bottom:12px;">Save</button>
+      <button id="referQrShareBtn" style="width:100%; background:#f2f2f2; border:none; border-radius:8px; padding:16px; font-weight:700; font-size:16px; cursor:pointer;">Share</button>
+    </div>
+  </div>
+
+  
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script src="script.js"></script>
+  <!-- <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U="
     crossorigin="anonymous"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"></script>
+    crossorigin="anonymous"></script> -->
 </body>
 
 </html>

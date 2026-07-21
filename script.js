@@ -1300,6 +1300,7 @@ if (messagesPageLogo) {
   messagesPageLogo.addEventListener('click', function () {
     document.getElementById('messagesPage').style.display = 'none';
     document.body.style.overflow = '';
+    document.getElementById('hostingDashboard').style.display = 'block'; // add this line
   });
 }
 
@@ -3230,8 +3231,16 @@ document.getElementById('hfNextBtn').addEventListener('click', () => {
     hfState.step = HF_STEPS[idx + 1];
     hfRenderStep();
   } else {
+    // Flow complete — save the listing
+    const titleInput = document.getElementById('hfTitleInput');
+    hfCreatedListings.push({
+      title: titleInput ? titleInput.value.trim() : 'Untitled listing',
+      coverPhoto: (typeof hfPhotos !== 'undefined' && hfPhotos.length > 0) ? hfPhotos[0] : '',
+      type: hfState.structure || 'Home',
+      location: 'Nagpur, India' // static for now, matches your demo address
+    });
+    hfRenderListingsPanel();
     hfCloseFlow();
-    hfOpenHostingListingPage();
   }
 });
 
@@ -3561,13 +3570,13 @@ function cpStartTimers() {
   let qrSeconds = 10 * 60;
   let footerSeconds = 15 * 60;
   clearInterval(cpPayTimerInterval);
-  function fmt(s) {
+  function fmt(s) {//600 = 10:00
     const m = Math.floor(s / 60), sec = s % 60;
     return `${m}:${sec.toString().padStart(2, '0')}`;
   }
   document.getElementById('cpPayQrTimer').textContent = fmt(qrSeconds);
   document.getElementById('cpPayFooterTimer').textContent = fmt(footerSeconds);
-  cpPayTimerInterval = setInterval(() => {
+  cpPayTimerInterval = setInterval(() => { // decrese the timer
     qrSeconds--; footerSeconds--;
     if (qrSeconds < 0) qrSeconds = 0;
     if (footerSeconds < 0) { footerSeconds = 0; clearInterval(cpPayTimerInterval); }
@@ -3608,17 +3617,27 @@ function hdOpenDashboard() {
   });
 });
 
-document.getElementById('hdServiceFeeModalClose').addEventListener('click', function () {
-  document.getElementById('hdServiceFeeModal').style.display = 'none';
-});
-document.getElementById('hdServiceFeeGetStartedBtn').addEventListener('click', function () {
-  document.getElementById('hdServiceFeeModal').style.display = 'none';
-});
+const hdServiceFeeModalClose = document.getElementById('hdServiceFeeModalClose');
+if (hdServiceFeeModalClose) {
+  hdServiceFeeModalClose.addEventListener('click', function () {
+    document.getElementById('hdServiceFeeModal').style.display = 'none';
+  });
+}
 
-document.getElementById('hostingDashLogo').addEventListener('click', function () {
-  document.getElementById('hostingDashboard').style.display = 'none';
-  document.body.style.overflow = '';
-});
+const hdServiceFeeGetStartedBtn = document.getElementById('hdServiceFeeGetStartedBtn');
+if (hdServiceFeeGetStartedBtn) {
+  hdServiceFeeGetStartedBtn.addEventListener('click', function () {
+    document.getElementById('hdServiceFeeModal').style.display = 'none';
+  });
+}
+
+const hostingDashLogo = document.getElementById('hostingDashLogo');
+if (hostingDashLogo) {
+  hostingDashLogo.addEventListener('click', function () {
+    document.getElementById('hostingDashboard').style.display = 'none';
+    document.body.style.overflow = '';
+  });
+}
 
 const switchToTravellingLink = document.getElementById('switchToTravellingLink');
 if (switchToTravellingLink) {
@@ -3645,33 +3664,77 @@ document.querySelectorAll('.hd-tab[data-hdpanel]').forEach(function (tab) {
 
     document.getElementById('hdTodayPanel').style.display = this.dataset.hdpanel === 'today' ? 'block' : 'none';
     document.getElementById('hdCalendarPanel').style.display = this.dataset.hdpanel === 'calendar' ? 'block' : 'none';
+    document.getElementById('hdListingsPanel').style.display = this.dataset.hdpanel === 'listings' ? 'block' : 'none';
     if (this.dataset.hdpanel === 'calendar') hdRenderCalendar();
+    if (this.dataset.hdpanel === 'listings') hfRenderListingsPanel();
   });
 });
 
-/* ---- Calendar grid (June 2026, price mock data) ---- */
+const hdMessagesTab = document.getElementById('hdMessagesTab');
+if (hdMessagesTab) {
+  hdMessagesTab.addEventListener('click', function () {
+    document.getElementById('messagesPage').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  });
+}
+
+/* ---- Calendar grid ---- */
+/* ---- Calendar grid — navigable month view ---- */
+let hdCalYear = 2026;
+let hdCalMonth = 5; // June (0-indexed)
+
+const HD_MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function hdGetPriceForDay(year, month, day) {
+  // simple deterministic mock pricing so it feels "real" and varies by date
+  const seed = (year + month * 31 + day) % 10;
+  if (seed >= 8) return '₹1.8K';
+  if (seed >= 5) return '₹1.7K';
+  return '₹1.6K';
+}
+
 function hdRenderCalendar() {
   const grid = document.getElementById('hdCalGrid');
-  document.getElementById('hdCalMonthLabel').textContent = 'June';
+  document.getElementById('hdCalMonthLabel').textContent = HD_MONTH_NAMES[hdCalMonth] + ' ' + hdCalYear;
   grid.innerHTML = '';
 
-  const year = 2026, month = 5; // June
-  const firstDay = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const today = 20;
+  const firstDay = new Date(hdCalYear, hdCalMonth, 1).getDay();
+  const daysInMonth = new Date(hdCalYear, hdCalMonth + 1, 0).getDate();
+
+  const today = new Date(2026, 5, 20); // fixed "today" reference to match your app's demo date
+  const isCurrentMonth = (hdCalYear === today.getFullYear() && hdCalMonth === today.getMonth());
 
   for (let i = 0; i < firstDay; i++) {
     grid.appendChild(document.createElement('div'));
   }
   for (let d = 1; d <= daysInMonth; d++) {
     const cell = document.createElement('div');
-    const price = (d === 24 || d === 25 || d === 31) ? '₹1.7K' : '₹1.6K';
+    const price = hdGetPriceForDay(hdCalYear, hdCalMonth, d);
+    const isToday = isCurrentMonth && d === today.getDate();
     cell.style.cssText = 'border:1px solid #ebebeb; border-radius:8px; padding:10px; min-height:70px;';
-    cell.innerHTML = `<div style="font-weight:${d === today ? '700' : '500'};">
-        ${d === today ? `<span style="background:#E00B41;color:#fff;border-radius:50%;padding:2px 8px;">${d}</span>` : d}
+    cell.innerHTML = `<div style="font-weight:${isToday ? '700' : '500'};">
+        ${isToday ? `<span style="background:#E00B41;color:#fff;border-radius:50%;padding:2px 8px;">${d}</span>` : d}
       </div><div style="margin-top:20px; font-size:14px;">${price}</div>`;
     grid.appendChild(cell);
   }
+}
+
+const hdCalPrevBtn = document.getElementById('hdCalPrevBtn');
+if (hdCalPrevBtn) {
+  hdCalPrevBtn.addEventListener('click', function () {
+    hdCalMonth--;
+    if (hdCalMonth < 0) { hdCalMonth = 11; hdCalYear--; }
+    hdRenderCalendar();
+  });
+}
+
+const hdCalNextBtn = document.getElementById('hdCalNextBtn');
+if (hdCalNextBtn) {
+  hdCalNextBtn.addEventListener('click', function () {
+    hdCalMonth++;
+    if (hdCalMonth > 11) { hdCalMonth = 0; hdCalYear++; }
+    hdRenderCalendar();
+  });
 }
 
 /* ---- Sidebar list <-> detail toggling ---- */
@@ -3692,3 +3755,663 @@ document.querySelectorAll('.hd-detail-back').forEach(function (btn) {
 function capitalize(s) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+
+$(function () {
+
+  // ---- Reusable validators ----
+  function isValidIndianPhone(num) {
+    return /^[6-9]\d{9}$/.test(num.trim());
+  }
+  function isValidGmail(email) {
+    return /^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email.trim());
+  }
+
+  function showFieldError($input, message) {
+    $input.addClass('cp-input-error');
+    let $err = $input.next('.cp-field-error-msg');
+    if (!$err.length) {
+      $err = $('<div class="cp-field-error-msg"></div>').insertAfter($input);
+    }
+    $err.text(message).show();
+  }
+  function clearFieldError($input) {
+    $input.removeClass('cp-input-error');
+    $input.next('.cp-field-error-msg').hide();
+  }
+
+  // ============================================
+  // 1. LOGIN OVERLAY — phone/email field
+  // ============================================
+  $('#loginPhoneInput').on('input', function () {
+    const val = $(this).val().trim();
+    const isEmail = val.includes('@');
+
+    if (val === '') {
+      clearFieldError($(this));
+      return;
+    }
+
+    if (isEmail) {
+      isValidGmail(val) ? clearFieldError($(this)) : showFieldError($(this), 'Please enter a valid Gmail address (must end with @gmail.com)');
+      return;
+    }
+
+    // Only treat as a phone attempt if it's pure digits
+    if (/^\d+$/.test(val)) {
+      if (val.length === 10) {
+        isValidIndianPhone(val) ? clearFieldError($(this)) : showFieldError($(this), 'Enter a valid 10-digit Indian mobile number (starts with 6-9)');
+      } else {
+        clearFieldError($(this)); // no error while still typing
+      }
+    } else {
+      clearFieldError($(this));
+    }
+  });
+
+  const loginContinueBtnEl = document.getElementById('loginContinueBtn');
+  if (loginContinueBtnEl) {
+    loginContinueBtnEl.addEventListener('click', function (e) {
+      const val = $('#loginPhoneInput').val().trim();
+      const isEmail = val.includes('@');
+      let valid = false;
+
+      if (isEmail) {
+        valid = isValidGmail(val);
+        if (!valid) showFieldError($('#loginPhoneInput'), 'Please enter a valid Gmail address (must end with @gmail.com)');
+      } else {
+        valid = isValidIndianPhone(val);
+        if (!valid) showFieldError($('#loginPhoneInput'), 'Enter a valid 10-digit Indian mobile number (starts with 6-9)');
+      }
+
+      if (!valid) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+  }
+
+  // ============================================
+  // 2. CONFIRM & PAY — phone number modal (cpPhoneInput)
+  // ============================================
+  $('#cpPhoneInput').on('input', function () {
+    const val = $(this).val();
+    if (val.length === 10) {
+      isValidIndianPhone(val) ? clearFieldError($(this)) : showFieldError($(this), 'Enter a valid Indian mobile number (starts with 6-9)');
+    } else {
+      clearFieldError($(this));
+    }
+    const valid = val.length === 10 && isValidIndianPhone(val);
+    $('#cpPhoneConfirmBtn').prop('disabled', !valid);
+  });
+
+  $('#cpPhoneConfirmBtn').on('click', function (e) {
+    const val = $('#cpPhoneInput').val().trim();
+    const valid = val.length === 10 && isValidIndianPhone(val);
+    if (!valid) {
+      showFieldError($('#cpPhoneInput'), 'Enter a valid 10-digit Indian mobile number (starts with 6-9)');
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  });
+
+  // ============================================
+  // 3. BECOME A HOST — Know Your Customer email (if added later)
+  // ============================================
+  $(document).on('input', '#hfKycEmail', function () {
+    const val = $(this).val().trim();
+    if (val === '') { clearFieldError($(this)); return; }
+    isValidGmail(val) ? clearFieldError($(this)) : showFieldError($(this), 'Please enter a valid Gmail address (must end with @gmail.com)');
+  });
+
+});
+
+
+/* ---- Hosting Dashboard slide-in Menu ---- */
+const hdMenuBtn = document.querySelector('#hostingDashboard .hd-menu');
+const hdMenuOverlay = document.getElementById('hdMenuOverlay');
+const hdMenuPanel = document.getElementById('hdMenuPanel');
+const hdMenuCloseBtn = document.getElementById('hdMenuCloseBtn');
+
+function hdOpenMenu() {
+  hdMenuOverlay.style.display = 'block';
+  // force reflow so the transition actually plays
+  void hdMenuPanel.offsetWidth;
+  hdMenuPanel.style.transform = 'translateX(0)';
+}
+
+function hdCloseMenu() {
+  hdMenuPanel.style.transform = 'translateX(100%)';
+  setTimeout(function () {
+    hdMenuOverlay.style.display = 'none';
+  }, 300);
+}
+
+if (hdMenuBtn) {
+  hdMenuBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    hdOpenMenu();
+  });
+}
+
+if (hdMenuCloseBtn) {
+  hdMenuCloseBtn.addEventListener('click', hdCloseMenu);
+}
+
+if (hdMenuOverlay) {
+  hdMenuOverlay.addEventListener('click', function (e) {
+    if (e.target === hdMenuOverlay) hdCloseMenu();
+  });
+}
+
+// Languages & currency reuses your existing lang overlay
+const hdMenuAccountSettingsItem = document.getElementById('hdMenuAccountSettingsItem');
+if (hdMenuAccountSettingsItem) {
+  hdMenuAccountSettingsItem.addEventListener('click', function () {
+    hdCloseMenu();
+    document.getElementById('accountSettingsPage').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  });
+} else {
+  console.warn('hdMenuAccountSettingsItem not found — check the id is on the HTML element');
+}
+
+// Return to hosting dashboard when the language modal closes (instead of nothing/homepage)
+const closeLangModalBtn = document.getElementById('closeLangModal');
+if (closeLangModalBtn) {
+  closeLangModalBtn.addEventListener('click', function () {
+    if (document.getElementById('hostingDashboard').style.display !== 'none') {
+      // no-op, dashboard already showing underneath since we never hid it
+    }
+  });
+}
+
+
+/* ---- Menu sub-panel navigation ---- */
+function hdMenuShowView(viewId) {
+  ['hdMenuMainView', 'hdMenuResourcesView', 'hdMenuGetHelpView'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = (id === viewId) ? 'block' : 'none';
+  });
+  const backBtn = document.getElementById('hdMenuBackBtn');
+  if (backBtn) backBtn.style.display = (viewId === 'hdMenuMainView') ? 'none' : 'block';
+}
+
+const hdMenuBackBtn = document.getElementById('hdMenuBackBtn');
+if (hdMenuBackBtn) {
+  hdMenuBackBtn.addEventListener('click', function () {
+    hdMenuShowView('hdMenuMainView');
+  });
+}
+
+// find your existing "Hosting resources" row and wire it
+document.querySelectorAll('#hdMenuMainView .hd-menu-item').forEach(function (item) {
+  if (item.textContent.trim().includes('Hosting resources')) {
+    item.addEventListener('click', function () {
+      hdMenuShowView('hdMenuResourcesView');
+    });
+  }
+});
+
+// find your existing "Get help" row and wire it
+const hdMenuHelpItem = document.getElementById('hdMenuHelpItem');
+if (hdMenuHelpItem) {
+  hdMenuHelpItem.removeEventListener('click', hdMenuHelpItem._oldHandler); // safe if none attached before
+  hdMenuHelpItem.addEventListener('click', function () {
+    hdMenuShowView('hdMenuGetHelpView');
+  });
+}
+
+// Reset to main view whenever menu is reopened
+const originalHdOpenMenu = hdOpenMenu;
+hdOpenMenu = function () {
+  hdMenuShowView('hdMenuMainView');
+  originalHdOpenMenu();
+};
+
+/* ---- Find a co-host page ---- */
+document.querySelectorAll('#hdMenuMainView .hd-menu-item').forEach(function (item) {
+  if (item.textContent.trim().includes('Find a co-host')) {
+    item.addEventListener('click', function () {
+      hdCloseMenu();
+      document.getElementById('findCoHostPage').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    });
+  }
+});
+
+const findCoHostExitBtn = document.getElementById('findCoHostExitBtn');
+if (findCoHostExitBtn) {
+  findCoHostExitBtn.addEventListener('click', function () {
+    document.getElementById('findCoHostPage').style.display = 'none';
+    document.body.style.overflow = '';
+  });
+}
+
+document.getElementById('hdMenuReferHostItem').addEventListener('click', function () {
+  hdCloseMenu();
+  document.getElementById('hostingDashboard').style.display = 'none';
+  document.getElementById('referHostPage').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+});
+
+
+
+/* ============================================
+   FIND A CO-HOST FLOW
+============================================ */
+const CH_STEPS = ["intro", "listing", "location", "helptype", "message"];
+const chState = { step: "intro", listing: null, location: null, helpType: null, message: "" };
+
+function chRenderStep() {
+  document.querySelectorAll('.ch-step').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.ch-step[data-chstep="${chState.step}"]`).classList.add('active');
+  document.getElementById('chBackBtn').style.visibility = (chState.step === 'intro') ? 'hidden' : 'visible';
+  chUpdateNextState();
+  document.getElementById('findCoHostPage').scrollTop = 0;
+}
+
+function chUpdateNextState() {
+  const nextBtn = document.getElementById('chNextBtn');
+  let valid = true;
+  let label = 'Next';
+
+  if (chState.step === 'intro') {
+    valid = true;
+    label = 'Get started';
+  } else if (chState.step === 'listing') {
+    valid = !!chState.listing;
+  } else if (chState.step === 'location') {
+    valid = !!chState.location;
+  } else if (chState.step === 'helptype') {
+    valid = !!chState.helpType;
+  } else if (chState.step === 'message') {
+    valid = true; // optional field
+    label = 'Submit';
+  }
+
+  nextBtn.textContent = label;
+  nextBtn.disabled = !valid;
+  nextBtn.style.background = valid ? '#222' : '#dddddd';
+  nextBtn.style.color = valid ? '#fff' : '#a0a0a0';
+  nextBtn.style.cursor = valid ? 'pointer' : 'not-allowed';
+}
+
+document.getElementById('chNextBtn').addEventListener('click', function () {
+  const idx = CH_STEPS.indexOf(chState.step);
+  if (idx < CH_STEPS.length - 1) {
+    chState.step = CH_STEPS[idx + 1];
+    chRenderStep();
+  } else {
+    // Submit — final step
+    document.getElementById('findCoHostPage').style.display = 'none';
+    document.body.style.overflow = '';
+    alert('Request sent to co-hosts!'); // replace with real submit logic later
+  }
+});
+
+document.getElementById('chBackBtn').addEventListener('click', function () {
+  const idx = CH_STEPS.indexOf(chState.step);
+  if (idx > 0) {
+    chState.step = CH_STEPS[idx - 1];
+    chRenderStep();
+  }
+});
+
+// Listing selection
+document.querySelectorAll('.ch-listing-card').forEach(function (card) {
+  card.addEventListener('click', function () {
+    document.querySelectorAll('.ch-listing-card').forEach(c => {
+      c.classList.remove('selected');
+      c.style.borderColor = '#ddd';
+      c.style.borderWidth = '1px';
+    });
+    card.classList.add('selected');
+    card.style.borderColor = '#222';
+    card.style.borderWidth = '2px';
+    chState.listing = card.dataset.value;
+    chUpdateNextState();
+  });
+});
+
+// Location input
+const chLocationInput = document.getElementById('chLocationInput');
+if (chLocationInput) {
+  chLocationInput.addEventListener('input', function () {
+    chState.location = this.value.trim() || null;
+    chUpdateNextState();
+  });
+  chLocationInput.addEventListener('change', function () {
+    if (this.value.trim()) {
+      document.getElementById('chMapIframe').src =
+        `https://maps.google.com/maps?q=${encodeURIComponent(this.value.trim())}&z=13&output=embed`;
+    }
+  });
+}
+
+// Help type selection
+document.querySelectorAll('.ch-help-card').forEach(function (card) {
+  card.addEventListener('click', function () {
+    document.querySelectorAll('.ch-help-card').forEach(c => {
+      c.classList.remove('selected');
+      c.style.borderColor = '#ddd';
+      c.style.borderWidth = '1px';
+    });
+    card.classList.add('selected');
+    card.style.borderColor = '#222';
+    card.style.borderWidth = '2px';
+    chState.helpType = card.dataset.value;
+    chUpdateNextState();
+  });
+});
+
+// Message textarea
+const chMessageInput = document.getElementById('chMessageInput');
+if (chMessageInput) {
+  chMessageInput.addEventListener('input', function () {
+    chState.message = this.value;
+    document.getElementById('chMessageCharsLeft').textContent = 300 - this.value.length;
+  });
+}
+
+// Entry point from hosting menu
+document.querySelectorAll('#hdMenuMainView .hd-menu-item').forEach(function (item) {
+  if (item.textContent.trim().includes('Find a co-host')) {
+    item.addEventListener('click', function () {
+      hdCloseMenu();
+      chState.step = 'intro';
+      chState.listing = null;
+      chState.location = null;
+      chState.helpType = null;
+      chState.message = '';
+      document.getElementById('findCoHostPage').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+      chRenderStep();
+    });
+  }
+});
+
+document.getElementById('findCoHostExitBtn').addEventListener('click', function () {
+  document.getElementById('findCoHostPage').style.display = 'none';
+  document.body.style.overflow = '';
+});
+
+// Safety net: ensure button state is correct even if opened outside the normal entry point
+// Safety net: since script.js loads at the end of <body>, the DOM is already ready — call directly
+if (document.getElementById('findCoHostPage')) {
+  chRenderStep();
+}
+
+
+
+
+/* ============================================
+   REFER A HOST
+============================================ */
+document.getElementById('hdMenuReferHostItem').addEventListener('click', function () {
+  hdCloseMenu();
+  document.getElementById('hostingDashboard').style.display = 'none';
+  document.getElementById('referHostPage').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+});
+
+document.getElementById('referHostLogo').addEventListener('click', function () {
+  document.getElementById('referHostPage').style.display = 'none';
+  document.body.style.overflow = '';
+  document.getElementById('hostingDashboard').style.display = 'block';
+});
+
+// Type card selection
+document.querySelectorAll('.refer-type-card').forEach(function (card) {
+  card.addEventListener('click', function () {
+    document.querySelectorAll('.refer-type-card').forEach(c => {
+      c.classList.remove('selected');
+      c.style.borderColor = '#ddd';
+      c.style.borderWidth = '1px';
+    });
+    card.classList.add('selected');
+    card.style.borderColor = '#222';
+    card.style.borderWidth = '2px';
+  });
+});
+
+// Share modal
+document.getElementById('referShareBtn').addEventListener('click', function () {
+  document.getElementById('referShareModal').style.display = 'flex';
+});
+document.getElementById('referShareModalClose').addEventListener('click', function () {
+  document.getElementById('referShareModal').style.display = 'none';
+});
+document.querySelectorAll('.refer-share-option').forEach(function (opt) {
+  opt.addEventListener('click', function () {
+    if (opt.dataset.action === 'copy') {
+      navigator.clipboard?.writeText('https://airbnb.co.in/rp/zanshumm2');
+    }
+  });
+});
+
+// Customise link modal
+document.getElementById('referCustomiseLinkBtn').addEventListener('click', function () {
+  document.getElementById('referCustomLinksModal').style.display = 'flex';
+});
+document.getElementById('referCustomLinksModalClose').addEventListener('click', function () {
+  document.getElementById('referCustomLinksModal').style.display = 'none';
+});
+document.getElementById('referCopyCustomLinkBtn').addEventListener('click', function () {
+  navigator.clipboard?.writeText('https://airbnb.co.in/rp/zanshumm2');
+});
+
+// QR modal
+document.getElementById('referQrBtn').addEventListener('click', function () {
+  referRenderQr();
+  document.getElementById('referQrModal').style.display = 'flex';
+});
+document.getElementById('referQrModalClose').addEventListener('click', function () {
+  document.getElementById('referQrModal').style.display = 'none';
+});
+document.getElementById('referQrShareBtn').addEventListener('click', function () {
+  navigator.clipboard?.writeText('https://airbnb.co.in/rp/zanshumm2');
+});
+
+// Close modals on backdrop click
+[['referShareModal'], ['referCustomLinksModal'], ['referQrModal']].forEach(function ([id]) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', function (e) {
+    if (e.target === el) el.style.display = 'none';
+  });
+});
+
+/* Simple deterministic fake QR pattern — 29x29 grid, no image embedded */
+function referRenderQr() {
+  const svg = document.getElementById('referQrSvg');
+  const size = 29;
+  let cells = '';
+  let seed = 42;
+  function rand() {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    return (seed % 100) / 100;
+  }
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      // finder patterns (corners) drawn solid to look QR-like
+      const inTopLeft = x < 7 && y < 7;
+      const inTopRight = x >= size - 7 && y < 7;
+      const inBottomLeft = x < 7 && y >= size - 7;
+      let filled;
+      if (inTopLeft || inTopRight || inBottomLeft) {
+        const lx = inTopRight ? x - (size - 7) : x;
+        const ly = inBottomLeft ? y - (size - 7) : y;
+        filled = (lx === 0 || lx === 6 || ly === 0 || ly === 6 || (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4));
+      } else {
+        filled = rand() > 0.55;
+      }
+      if (filled) {
+        cells += `<rect x="${x}" y="${y}" width="1" height="1" fill="#000"/>`;
+      }
+    }
+  }
+  svg.innerHTML = `<rect x="0" y="0" width="${size}" height="${size}" fill="#fff"/>` + cells;
+}
+
+
+
+
+/* ============================================
+   HOSTED LISTINGS STORE (in-memory, resets on refresh)
+============================================ */
+const hfCreatedListings = [];
+
+function hfRenderListingsPanel() {
+  const panel = document.getElementById('hdListingsPanel');
+  if (!panel) return;
+
+  if (hfCreatedListings.length === 0) {
+    panel.innerHTML = `<div style="display:flex; align-items:center; justify-content:center; height:60vh;">
+      <h1 style="font-size:28px; font-weight:700; text-align:center;">Create your listing</h1>
+    </div>`;
+    return;
+  }
+
+  let html = `<div style="padding:24px 60px;">
+    <h1 style="font-size:32px; font-weight:700; margin-bottom:24px;">Your listing</h1>
+    <div style="display:flex; flex-wrap:wrap; gap:24px;">`;
+
+  hfCreatedListings.forEach(function (listing) {
+    html += `
+      <div style="width:480px;">
+        <div style="position:relative; border-radius:20px; overflow:hidden; height:360px; background:#f2f2f2;">
+          <div style="position:absolute; top:12px; left:12px; background:#fff; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:600; z-index:2;">Action required</div>
+          <img src="${listing.coverPhoto || ''}" alt="" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div style="font-weight:700; margin-top:12px;">${listing.title || 'Untitled listing'}</div>
+        <div style="color:#717171; font-size:14px;">${listing.type || 'Home'} in ${listing.location || 'your area'}</div>
+      </div>`;
+  });
+
+  html += `</div></div>`;
+  panel.innerHTML = html;
+}
+
+
+const loggedInReferHostItem = document.getElementById('loggedInReferHostItem');
+if (loggedInReferHostItem) {
+  loggedInReferHostItem.addEventListener('click', function () {
+    menuDropdownLoggedIn.classList.remove('open');
+    document.getElementById('referHostPage').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  });
+}
+
+const loggedInFindCoHostItem = document.getElementById('loggedInFindCoHostItem');
+if (loggedInFindCoHostItem) {
+  loggedInFindCoHostItem.addEventListener('click', function () {
+    menuDropdownLoggedIn.classList.remove('open');
+    chState.step = 'intro';
+    chState.listing = null;
+    chState.location = null;
+    chState.helpType = null;
+    chState.message = '';
+    document.getElementById('findCoHostPage').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    chRenderStep();
+  });
+}
+
+
+
+/* ============================================
+   PER-CARD PRICE & RATING GENERATOR
+============================================ */
+(function () {
+  // Deterministic pseudo-random generator so refreshing the page
+  // doesn't change prices/ratings for the same card position
+  function seededRandom(seed) {
+    let x = Math.sin(seed) * 10000;
+    return x - Math.floor(x);
+  }
+
+  document.querySelectorAll('.property-card').forEach(function (card, index) {
+    // Skip "see all" cards if they accidentally match this selector
+    if (!card.querySelector('.price')) return;
+
+    const seed = index + 1;
+
+    // Price: random between ₹6,000 and ₹55,000, rounded to nearest 100
+    const rawPrice = 6000 + seededRandom(seed) * 49000;
+    const price = Math.round(rawPrice / 100) * 100;
+
+    // Rating: random between 4.60 and 5.00
+    const rawRating = 4.6 + seededRandom(seed * 7.3) * 0.4;
+    const rating = rawRating.toFixed(2);
+
+    // Store on the element for reuse when opening detail page
+    card.dataset.genPrice = price;
+    card.dataset.genRating = rating;
+
+    // Update visible price text (keeps the ₹ icon, just changes the number)
+    const priceEl = card.querySelector('.price');
+    if (priceEl) {
+      const icon = priceEl.querySelector('i');
+      priceEl.innerHTML = '';
+      if (icon) priceEl.appendChild(icon);
+      priceEl.appendChild(document.createTextNode(price.toLocaleString('en-IN')));
+    }
+
+    // Update visible rating text
+    const ratingEl = card.querySelector('.rating');
+    if (ratingEl) {
+      // Rebuild while preserving the dot + star icons
+      const dotIcon = ratingEl.querySelector('.bi-dot');
+      const starIcon = ratingEl.querySelector('.bi-star-fill');
+      ratingEl.innerHTML = '';
+      if (dotIcon) ratingEl.appendChild(dotIcon);
+      if (starIcon) ratingEl.appendChild(starIcon);
+      ratingEl.appendChild(document.createTextNode(' ' + rating));
+    }
+  });
+})();
+
+
+document.querySelectorAll('.property-card').forEach(function (card) {
+  card.addEventListener('click', function (e) {
+    if (e.target.closest('.heart-icon')) return; // don't open on heart click
+
+    const price = card.dataset.price || card.dataset.genPrice;
+    const rating = card.dataset.rating || card.dataset.genRating;
+
+    // Populate the detail overlay's price fields
+    const nightlyPrice = parseInt(price, 10);
+    document.getElementById('od-price').textContent = '₹' + nightlyPrice.toLocaleString('en-IN');
+
+    const oldPrice = Math.round(nightlyPrice * 1.3 / 100) * 100; // fake "was" price for strikethrough
+    document.getElementById('od-old-price').textContent = '₹' + oldPrice.toLocaleString('en-IN');
+
+    document.getElementById('od-rating2').textContent = rating;
+    document.getElementById('poGuestFavRating').textContent = rating;
+    document.getElementById('poRevScore').textContent = rating;
+
+    // Booking card price breakdown (2 nights example, matches your screenshot layout)
+    const subtotal = nightlyPrice * 2;
+    const cleaningFee = 3500;
+    const serviceFee = Math.round(subtotal * 0.084); // ~8.4% like your example
+    const total = subtotal + cleaningFee + serviceFee;
+
+    document.querySelector('.po-price-row span:first-child').textContent = `₹${nightlyPrice.toLocaleString('en-IN')} × 2 nights`;
+    document.querySelectorAll('.po-price-row')[0].querySelector('span:last-child').textContent = '₹' + subtotal.toLocaleString('en-IN');
+    document.querySelectorAll('.po-price-row')[1].querySelector('span:last-child').textContent = '₹' + cleaningFee.toLocaleString('en-IN');
+    document.querySelectorAll('.po-price-row')[2].querySelector('span:last-child').textContent = '₹' + serviceFee.toLocaleString('en-IN');
+    document.querySelector('.po-price-total span:last-child').textContent = '₹' + total.toLocaleString('en-IN');
+
+    document.getElementById('propertyOverlay').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+
+$(document).on('click', '.msg-convo-item', function () {
+  if (window.innerWidth <= 767) {
+    $('.msg-layout').addClass('mobile-thread-open');
+  }
+});
+$('#msgThreadBackBtn').on('click', function () {
+  $('.msg-layout').removeClass('mobile-thread-open');
+});
